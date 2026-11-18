@@ -1,8 +1,8 @@
 import numpy as np
 
-from src.layers import Dense
-from src.models import Sequential
-from src.regularization import L2Regularization
+from src.nn.layers import Dense
+from src.nn.models import Sequential
+from src.nn.regularization import L2Regularization
 
 
 def test_l2_regularization_calculates_penalty_and_updates_weight_gradients():

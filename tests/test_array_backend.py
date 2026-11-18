@@ -3,9 +3,9 @@ import pytest
 from types import SimpleNamespace
 
 from src.core.backend import NumpyBackend, get_backend
-from src.activations import ReLU, Softmax
-from src.losses import MulticlassCrossEntropy
-from src.layers import Dense
+from src.nn.activations import ReLU, Softmax
+from src.nn.losses import MulticlassCrossEntropy
+from src.nn.layers import Dense
 
 
 def test_numpy_backend_preserves_array_operations():

@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.losses import BinaryCrossEntropy
+from src.nn.losses import BinaryCrossEntropy
 
 
 def test_binary_cross_entropy_forward_matches_known_value():

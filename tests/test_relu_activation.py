@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.activations import ReLU
+from src.nn.activations import ReLU
 
 
 def test_relu_forward_zeroes_negative_values():

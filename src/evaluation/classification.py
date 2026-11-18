@@ -5,9 +5,9 @@ from dataclasses import dataclass
 import numpy as np
 
 from src.core.types import Array
-from src.losses.multiclass_cross_entropy import MulticlassCrossEntropy
-from src.metrics.classification import multiclass_accuracy
-from src.models.sequential import Sequential
+from src.nn.losses.multiclass_cross_entropy import MulticlassCrossEntropy
+from src.evaluation.metrics import multiclass_accuracy
+from src.nn.models.sequential import Sequential
 
 
 @dataclass(frozen=True)

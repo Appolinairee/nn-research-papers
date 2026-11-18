@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.activations import Dropout
+from src.nn.activations import Dropout
 
 
 def test_dropout_scales_surviving_activations_during_training():

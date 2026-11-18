@@ -1,11 +1,11 @@
 import numpy as np
 
-from src.activations import ReLU, Softmax
-from src.layers import Dense
-from src.losses import MulticlassCrossEntropy
-from src.models import Sequential
-from src.optim import SGD
-from src.training.sequential import train_multiclass_classifier
+from src.nn.activations import ReLU, Softmax
+from src.nn.layers import Dense
+from src.nn.losses import MulticlassCrossEntropy
+from src.nn.models import Sequential
+from src.nn.optim import SGD
+from src.nn.training.sequential import train_multiclass_classifier
 
 
 def test_multiclass_sequential_forward_preserves_shape():

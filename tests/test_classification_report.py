@@ -1,9 +1,9 @@
 import numpy as np
 
-from src.activations import Softmax
+from src.nn.activations import Softmax
 from src.evaluation.classification import classification_report
-from src.layers import Dense
-from src.models import Sequential
+from src.nn.layers import Dense
+from src.nn.models import Sequential
 
 
 def test_classification_report_returns_macro_metrics_and_confusion_matrix():

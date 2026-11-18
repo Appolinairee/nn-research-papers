@@ -6,7 +6,7 @@ import numpy as np
 
 from src.core.backend import NumpyBackend
 from src.core.types import Array
-from src.optim import Adam, SGD
+from src.nn.optim import Adam, SGD
 
 @dataclass
 class Dense:

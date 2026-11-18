@@ -1,18 +1,18 @@
-from src.activations import Dropout, ReLU, Softmax
+from src.nn.activations import Dropout, ReLU, Softmax
 from src.experiments.nsl_kdd import (
     NSLKDDModelConfig,
     build_nsl_kdd_cross_entropy,
     build_nsl_kdd_loss,
     build_nsl_kdd_model,
 )
-from src.losses import MulticlassCrossEntropy
-from src.layers import Dense
+from src.nn.losses import MulticlassCrossEntropy
+from src.nn.layers import Dense
 from src.experiments.nsl_kdd import build_nsl_kdd_losses
-from src.losses import MulticlassFocalLoss
+from src.nn.losses import MulticlassFocalLoss
 from src.experiments.nsl_kdd import extract_penultimate_activation
-from src.layers import Dense
-from src.activations import ReLU, Softmax
-from src.models import Sequential
+from src.nn.layers import Dense
+from src.nn.activations import ReLU, Softmax
+from src.nn.models import Sequential
 import numpy as np
 import json
 from pathlib import Path

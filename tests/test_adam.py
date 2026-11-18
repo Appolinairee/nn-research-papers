@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.optim import Adam
+from src.nn.optim import Adam
 
 
 def test_adam_applies_bias_corrected_update():

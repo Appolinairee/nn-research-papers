@@ -1,11 +1,11 @@
 import numpy as np
 
-from src.activations import Softmax
-from src.layers import Dense
-from src.losses import MulticlassCrossEntropy
-from src.models import Sequential
-from src.optim import SGD
-from src.training.sequential import train_multiclass_classifier
+from src.nn.activations import Softmax
+from src.nn.layers import Dense
+from src.nn.losses import MulticlassCrossEntropy
+from src.nn.models import Sequential
+from src.nn.optim import SGD
+from src.nn.training.sequential import train_multiclass_classifier
 
 
 def test_training_stops_after_validation_patience():

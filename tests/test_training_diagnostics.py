@@ -1,9 +1,9 @@
 import numpy as np
 
-from src.activations import ReLU
-from src.layers import Dense
-from src.models import Sequential
-from src.training.diagnostics import collect_diagnostics
+from src.nn.activations import ReLU
+from src.nn.layers import Dense
+from src.nn.models import Sequential
+from src.nn.training.diagnostics import collect_diagnostics
 
 
 def test_collect_diagnostics_reports_weights_gradients_and_relu_zeros():

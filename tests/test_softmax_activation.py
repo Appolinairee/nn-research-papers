@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.activations import Softmax
+from src.nn.activations import Softmax
 
 
 def test_softmax_forward_returns_probabilities_per_row():

@@ -1,7 +1,7 @@
 import pytest
 
-from src.optim import SGD
-from src.optim.scheduler import ReduceLROnPlateau
+from src.nn.optim import SGD
+from src.nn.optim.scheduler import ReduceLROnPlateau
 
 
 def test_reduce_lr_on_plateau_waits_for_patience():

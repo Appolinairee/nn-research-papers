@@ -1,10 +1,10 @@
 import numpy as np
 
-from src.activations import ReLU, Softmax
+from src.nn.activations import ReLU, Softmax
 from src.evaluation.classification import evaluate_multiclass
-from src.layers import Dense
-from src.losses import MulticlassCrossEntropy
-from src.models import Sequential
+from src.nn.layers import Dense
+from src.nn.losses import MulticlassCrossEntropy
+from src.nn.models import Sequential
 
 
 def test_evaluate_multiclass_returns_loss_and_accuracy():
@@ -21,7 +21,7 @@ def test_evaluate_multiclass_returns_loss_and_accuracy():
 
 
 def test_history_best_epoch_uses_validation_loss():
-    from src.training.history import TrainingHistory, EpochMetrics
+    from src.nn.training.history import TrainingHistory, EpochMetrics
 
     history = TrainingHistory(
         [
@@ -34,9 +34,9 @@ def test_history_best_epoch_uses_validation_loss():
 
 
 def test_training_loss_includes_regularization_penalty():
-    from src.optim import SGD
-    from src.regularization import L2Regularization
-    from src.training.sequential import train_multiclass_classifier
+    from src.nn.optim import SGD
+    from src.nn.regularization import L2Regularization
+    from src.nn.training.sequential import train_multiclass_classifier
 
     model = Sequential([Dense(input_dim=2, output_dim=2, seed=0), Softmax()])
     X = np.array([[1.0, 0.0], [0.0, 1.0]])

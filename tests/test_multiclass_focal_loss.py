@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.losses import MulticlassFocalLoss
+from src.nn.losses import MulticlassFocalLoss
 
 
 def test_multiclass_focal_loss_reduces_the_weight_of_easy_examples():

@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.activations import Sigmoid
+from src.nn.activations import Sigmoid
 
 
 def test_sigmoid_layer_forward_returns_probabilities():

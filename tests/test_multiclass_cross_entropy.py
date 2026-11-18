@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.losses import MulticlassCrossEntropy
+from src.nn.losses import MulticlassCrossEntropy
 
 
 def test_multiclass_cross_entropy_forward_matches_known_value():

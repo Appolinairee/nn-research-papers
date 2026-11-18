@@ -1,9 +1,9 @@
 import numpy as np
 
-from src.activations import sigmoid
-from src.layers import SingleNeuron
-from src.optim import SGD
-from src.training.single_neuron import (
+from src.nn.activations import sigmoid
+from src.nn.layers import SingleNeuron
+from src.nn.optim import SGD
+from src.nn.training.single_neuron import (
     TrainingStep,
     build_batches,
     run_single_neuron_training,

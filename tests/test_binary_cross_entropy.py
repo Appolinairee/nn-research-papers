@@ -1,4 +1,4 @@
-from src.losses import bernoulli_nll
+from src.nn.losses import bernoulli_nll
 
 
 def test_bernoulli_nll_rewards_good_prediction():

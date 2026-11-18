@@ -1,7 +1,7 @@
 import numpy as np
 
-from src.layers.dense import Dense
-from src.optim import SGD
+from src.nn.layers.dense import Dense
+from src.nn.optim import SGD
 
 
 def _finite_difference_parameter_gradients(layer, X, dZ, epsilon=1e-6):

@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.layers.single_neuron import (
+from src.nn.layers.single_neuron import (
     SingleNeuron,
     dataset_cost,
     gradient_step,
@@ -9,7 +9,7 @@ from src.layers.single_neuron import (
     predict_label,
     predict_proba,
 )
-from src.optim import SGD
+from src.nn.optim import SGD
 
 
 def _finite_difference_gradients(X, y, w, b, epsilon=1e-6):

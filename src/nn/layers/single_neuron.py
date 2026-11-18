@@ -4,10 +4,10 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from src.activations.sigmoid import sigmoid
+from src.nn.activations.sigmoid import sigmoid
 from src.core.types import Array
-from src.losses.binary_cross_entropy import dataset_binary_cross_entropy
-from src.optim.sgd import SGD
+from src.nn.losses.binary_cross_entropy import dataset_binary_cross_entropy
+from src.nn.optim.sgd import SGD
 
 
 def linear_score(x: Array, w: Array, b: float) -> float:

@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.metrics import multiclass_accuracy
+from src.evaluation import multiclass_accuracy
 
 
 def test_multiclass_accuracy_uses_argmax():

@@ -1,11 +1,11 @@
 import numpy as np
 
-from src.activations import ReLU, Sigmoid
-from src.layers import Dense
-from src.losses import BinaryCrossEntropy
-from src.models import Sequential
-from src.optim import SGD
-from src.training.sequential import train_binary_classifier
+from src.nn.activations import ReLU, Sigmoid
+from src.nn.layers import Dense
+from src.nn.losses import BinaryCrossEntropy
+from src.nn.models import Sequential
+from src.nn.optim import SGD
+from src.nn.training.sequential import train_binary_classifier
 
 
 def test_sequential_forward_preserves_batch_shape():

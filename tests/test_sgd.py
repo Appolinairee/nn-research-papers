@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.optim import SGD, sgd_step
+from src.nn.optim import SGD, sgd_step
 
 
 def test_sgd_step_updates_vector_parameter():

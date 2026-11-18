@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.activations import sigmoid
+from src.nn.activations import sigmoid
 
 
 def test_sigmoid_maps_zero_to_half():
