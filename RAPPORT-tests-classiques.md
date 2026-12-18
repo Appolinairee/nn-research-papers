@@ -122,11 +122,11 @@ SMOTE, au contraire, change la forme des lois normales elles-mêmes, ce qui expl
 
 Rappel des deux critiques de notre synthèse intermédiaire à Mulyanto et al. (2021) :
 
-1. **Il manque une référence pondérée.** La Focal Loss combine deux mécanismes :
-   - une pondération α des classes ;
-   - une modulation γ qui réduit le poids des exemples faciles.
+1. **Il manque une référence pondérée.** La Focal Loss contient deux ingrédients :
+   - un poids α par classe ;
+   - une modulation γ, qui réduit le poids des exemples déjà bien classés.
 
-   Sans entropie croisée pondérée (CE pondérée) en comparaison, on ne sait pas lequel des deux produit le gain. Nos tests montrent, sur des modèles classiques, que **la pondération seule déplace déjà beaucoup les rappels** (UNSW-NB15 : quatre classes passent de 0 % à des rappels de 5 à 82 %). Un gain attribué à la Focal Loss peut donc venir en bonne partie de α. La comparaison CE, CE pondérée, Focal Loss sur un même réseau reste nécessaire pour trancher : ces tests ne la remplacent pas.
+   Dans l'article, α vaut 0,25 (en binaire : 0,25 pour les attaques, 0,75 pour le trafic normal). Ce α ne rééquilibre donc pas les classes selon leur taille : la Focal Loss de l'article teste surtout γ. Or nos tests montrent, sur des modèles classiques, que **rééquilibrer les classes déplace déjà beaucoup les rappels** (UNSW-NB15 : quatre classes passent de 0 % à des rappels de 5 à 82 %). Sans CE pondérée en comparaison, on ne sait donc pas si γ fait mieux qu'une simple pondération des classes. C'est ce que teste l'expérience sur réseau (`notebooks/reseau.py`, plan 2 × 2 : γ = 0 ou 2, poids de l'article ou rééquilibrés) ; ces tests classiques ne la remplacent pas.
 2. **Il manque le rappel par classe.** Nos tableaux le donnent pour chaque variante, et montrent qu'il raconte une histoire différente des moyennes (§ 4.2).
 
 Ces chiffres servent aussi de **ligne de base**, c'est-à-dire de score qu'un réseau de neurones doit battre pour justifier sa complexité.

@@ -58,3 +58,12 @@ Total : 3 jeux × 2 tâches × 2 modèles × (1 + 1 + 3) = **60 entraînements**
 - En binaire sur Bot-IoT, la classe rare est le trafic **normal** (quelques centaines de lignes contre des millions d'attaques) : SMOTE y fabrique des millions de lignes « normales » à partir de quelques centaines.
 - Le test de NSL-KDD contient des attaques jamais vues à l'entraînement : une partie de l'erreur vient de la nouveauté, pas du déséquilibre.
 - Modèles sans réglage : les scores sont des lignes de base, pas les meilleurs possibles.
+
+## 7. Compléments lancés le 18/12 (au soir)
+
+| Expérience | Ce qu'elle teste | Où | État |
+|---|---|---|---|
+| Réglage de C (LinearSVC) | Un modèle linéaire mieux réglé change-t-il les conclusions ? C choisi parmi 0,001 à 10 sur une validation (20 % de l'entraînement, F1 macro), puis mesure unique sur le test | mode `reglage_c` de `notebooks/tests_classiques.py`, sorties `reglage_c/<jeu>/` | lancé sur Kaggle (CPU) |
+| Réseau de neurones, plan 2 × 2 | Sépare γ (modulation de la Focal Loss) et le rééquilibrage des classes : `ce`, `ce_ponderee`, `focale` (α = 0,25 comme l'article), `focale_ponderee` ; DNN de l'article, 3 graines, arrêt anticipé | `notebooks/reseau.py`, sorties `reseau/<jeu>/` | lancé sur Kaggle (GPU T4) |
+
+Le chargement, le prétraitement et les mesures sont partagés par tous les notebooks (`notebooks/commun.py`) : les trois familles de résultats sont donc directement comparables.
