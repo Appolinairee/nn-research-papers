@@ -82,7 +82,9 @@ def trouver(motif):
 # - **NSL-KDD** : `KDDTrain+` / `KDDTest+`. 41 caractéristiques, 5 catégories (normal, DoS,
 #   Probe, R2L, U2R). Attention : le test contient des types d'attaques absents de
 #   l'entraînement ; ils sont rangés dans leur famille (DoS, Probe, R2L, U2R).
-# - **UNSW-NB15** : `training-set` / `testing-set` officiels. 10 catégories (normal + 9 attaques).
+# - **UNSW-NB15** : `training-set` / `testing-set` officiels (175 341 et 82 332 lignes). Dans
+#   la copie Kaggle utilisée, les deux noms sont inversés : le chargeur rétablit le bon
+#   découpage. 10 catégories (normal + 9 attaques).
 # - **Bot-IoT** : version « 5 % » avec les 10 meilleures caractéristiques retenues par les
 #   auteurs du jeu, plus le protocole. L'article annonce 15 caractéristiques, ce qui correspond
 #   à ces 10 plus 5 identifiants de flux (protocole, adresses IP et ports source et
@@ -160,6 +162,12 @@ def lire_tableau(chemin):
 def charger_unsw():
     tr = lire_tableau(trouver(r"UNSW_NB15_training-set\.(csv|parquet)"))
     te = lire_tableau(trouver(r"UNSW_NB15_testing-set\.(csv|parquet)"))
+    if len(tr) < len(te):
+        # Erreur connue de certaines copies : les deux noms de fichiers sont inversés.
+        # Le découpage officiel compte 175 341 lignes d'entraînement et 82 332 de test.
+        print(f"[info] noms inversés ({len(tr)} lignes dans 'training', {len(te)} dans "
+              "'testing') : on rétablit le découpage officiel")
+        tr, te = te, tr
     for df in (tr, te):
         df["attack_cat"] = df["attack_cat"].fillna("Normal").astype(str).str.strip()
         df.loc[df["attack_cat"] == "", "attack_cat"] = "Normal"

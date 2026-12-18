@@ -1,5 +1,5 @@
 {
-  "id": "NOM_UTILISATEUR/tests-classiques-botiot",
+  "id": "ephramawaga/tests-classiques-bot-iot",
   "title": "Tests classiques Bot-IoT",
   "code_file": "tests-classiques-botiot.ipynb",
   "language": "python",
@@ -9,7 +9,7 @@
   "enable_tpu": false,
   "enable_internet": false,
   "dataset_sources": [
-    "vigneshvenkateswaran/bot-iot-5-data"
+    "alagapie/bot-iot"
   ],
   "competition_sources": [],
   "kernel_sources": []

@@ -17,9 +17,9 @@ SOURCE = RACINE / "notebooks" / "tests_classiques.py"
 
 # Jeux de données Kaggle utilisés (miroirs publics des fichiers officiels).
 JEUX = {
-    "nslkdd": {"titre": "NSL-KDD", "sources": ["hassan06/nslkdd"]},
-    "unsw": {"titre": "UNSW-NB15", "sources": ["mrwellsdavid/unsw-nb15"]},
-    "botiot": {"titre": "Bot-IoT", "sources": ["vigneshvenkateswaran/bot-iot-5-data"]},
+    "nslkdd": {"titre": "NSL-KDD", "slug": "nsl-kdd", "sources": ["hassan06/nslkdd"]},
+    "unsw": {"titre": "UNSW-NB15", "slug": "unsw-nb15", "sources": ["mrwellsdavid/unsw-nb15"]},
+    "botiot": {"titre": "Bot-IoT", "slug": "bot-iot", "sources": ["alagapie/bot-iot"]},
 }
 
 
@@ -52,7 +52,7 @@ def main():
         nom = f"tests-classiques-{jeu}"
         (dossier / f"{nom}.ipynb").write_text(json.dumps(nb, ensure_ascii=False, indent=1),
                                               encoding="utf-8")
-        meta = {"id": f"{utilisateur}/{nom}",
+        meta = {"id": f"{utilisateur}/tests-classiques-{info['slug']}",
                 "title": f"Tests classiques {info['titre']}",
                 "code_file": f"{nom}.ipynb", "language": "python", "kernel_type": "notebook",
                 "is_private": True, "enable_gpu": False, "enable_tpu": False,
