@@ -1,11 +1,13 @@
-"""Construit un notebook Kaggle par jeu de données à partir de notebooks/tests_classiques.py.
+"""Construit les notebooks Kaggle à partir de notebooks/tests_classiques.py.
 
 Usage : python outils/construire_notebooks.py <nom_utilisateur_kaggle>
 
 Le fichier source est découpé en cellules aux marqueurs « # %% » (code) et
-« # %% [markdown] » (texte). Seule la ligne « JEU = ... » change d'un notebook à l'autre.
-Chaque notebook va dans kaggle/<jeu>/ avec son kernel-metadata.json, prêt pour
-« kaggle kernels push -p kaggle/<jeu> ».
+« # %% [markdown] » (texte). Seules les lignes « JEU = ... » et « MODE = ... » changent d'un
+notebook à l'autre. Deux familles, une par mode :
+- grille    : kaggle/<jeu>/           -> notebook Kaggle tests-classiques-<jeu>
+- reglage_c : kaggle/<jeu>-reglage-c/ -> notebook Kaggle reglage-c-<jeu>
+Chaque dossier contient son kernel-metadata.json, prêt pour « kaggle kernels push -p <dossier> ».
 """
 import json
 import re
@@ -38,22 +40,32 @@ def cellules(texte):
     return sortie
 
 
+MODES = {
+    "grille": {"dossier": "{jeu}", "nom": "tests-classiques-{jeu}",
+               "slug": "tests-classiques-{slug}", "titre": "Tests classiques {titre}"},
+    "reglage_c": {"dossier": "{jeu}-reglage-c", "nom": "reglage-c-{jeu}",
+                  "slug": "reglage-c-{slug}", "titre": "Reglage C {titre}"},
+}
+
+
 def main():
     utilisateur = sys.argv[1] if len(sys.argv) > 1 else "NOM_UTILISATEUR"
     texte = SOURCE.read_text(encoding="utf-8")
-    for jeu, info in JEUX.items():
+    for (jeu, info), (mode, m) in [(j, mo) for j in JEUX.items() for mo in MODES.items()]:
+        champs = {"jeu": jeu, "slug": info["slug"], "titre": info["titre"]}
         t = re.sub(r'^JEU = "\w+"', f'JEU = "{jeu}"', texte, count=1, flags=re.M)
+        t = re.sub(r'^MODE = "\w+"', f'MODE = "{mode}"', t, count=1, flags=re.M)
         nb = {"cells": cellules(t), "nbformat": 4, "nbformat_minor": 5,
               "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3",
                                           "language": "python"},
                            "language_info": {"name": "python"}}}
-        dossier = RACINE / "kaggle" / jeu
+        dossier = RACINE / "kaggle" / m["dossier"].format(**champs)
         dossier.mkdir(parents=True, exist_ok=True)
-        nom = f"tests-classiques-{jeu}"
+        nom = m["nom"].format(**champs)
         (dossier / f"{nom}.ipynb").write_text(json.dumps(nb, ensure_ascii=False, indent=1),
                                               encoding="utf-8")
-        meta = {"id": f"{utilisateur}/tests-classiques-{info['slug']}",
-                "title": f"Tests classiques {info['titre']}",
+        meta = {"id": f"{utilisateur}/" + m["slug"].format(**champs),
+                "title": m["titre"].format(**champs),
                 "code_file": f"{nom}.ipynb", "language": "python", "kernel_type": "notebook",
                 "is_private": True, "enable_gpu": False, "enable_tpu": False,
                 "enable_internet": False, "dataset_sources": info["sources"],

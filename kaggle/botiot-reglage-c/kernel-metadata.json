@@ -1,0 +1,16 @@
+{
+  "id": "ephramawaga/reglage-c-bot-iot",
+  "title": "Reglage C Bot-IoT",
+  "code_file": "reglage-c-botiot.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "alagapie/bot-iot"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

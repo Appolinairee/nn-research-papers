@@ -1,0 +1,16 @@
+{
+  "id": "ephramawaga/reglage-c-unsw-nb15",
+  "title": "Reglage C UNSW-NB15",
+  "code_file": "reglage-c-unsw.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "mrwellsdavid/unsw-nb15"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

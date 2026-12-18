@@ -1,0 +1,16 @@
+{
+  "id": "ephramawaga/reglage-c-nsl-kdd",
+  "title": "Reglage C NSL-KDD",
+  "code_file": "reglage-c-nslkdd.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "hassan06/nslkdd"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
