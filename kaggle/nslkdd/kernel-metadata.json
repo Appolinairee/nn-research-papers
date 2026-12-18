@@ -1,0 +1,16 @@
+{
+  "id": "NOM_UTILISATEUR/tests-classiques-nslkdd",
+  "title": "Tests classiques NSL-KDD",
+  "code_file": "tests-classiques-nslkdd.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "hassan06/nslkdd"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

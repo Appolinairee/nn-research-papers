@@ -1,0 +1,16 @@
+{
+  "id": "NOM_UTILISATEUR/tests-classiques-botiot",
+  "title": "Tests classiques Bot-IoT",
+  "code_file": "tests-classiques-botiot.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "vigneshvenkateswaran/bot-iot-5-data"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
