@@ -1,0 +1,7 @@
+tache,modele,variante,C,DoS,Probe,R2L,U2R,attaque,normal
+binaire,LinearSVC,ponderation,10.0,,,,,0.6242,0.9242
+binaire,LinearSVC,smote,10.0,,,,,0.6222,0.9246
+binaire,LinearSVC,standard,10.0,,,,,0.6206,0.9252
+multiclasse,LinearSVC,ponderation,10.0,0.7861,0.6741,0.1122,0.4328,,0.9234
+multiclasse,LinearSVC,smote,10.0,0.8077,0.7256,0.3346,0.4925,,0.9078
+multiclasse,LinearSVC,standard,10.0,0.7895,0.6617,0.0353,0.2836,,0.9278

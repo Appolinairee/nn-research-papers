@@ -1,0 +1,9 @@
+tache,variante,Analysis,Backdoor,DoS,Exploits,Fuzzers,Generic,Normal,Reconnaissance,Shellcode,Worms,attaque,normal
+binaire,ce,,,,,,,,,,,0.9736,0.7293
+binaire,ce_ponderee,,,,,,,,,,,0.9588,0.7795
+binaire,focale,,,,,,,,,,,0.9418,0.8417
+binaire,focale_ponderee,,,,,,,,,,,0.9564,0.7923
+multiclasse,ce,0.0079,0.064,0.1195,0.8788,0.466,0.966,0.7671,0.8016,0.597,0.1439,,
+multiclasse,ce_ponderee,0.1999,0.4391,0.3694,0.4963,0.6286,0.9617,0.5876,0.8382,0.8333,0.8106,,
+multiclasse,focale,0.0089,0.1092,0.1137,0.8429,0.509,0.9647,0.7385,0.8069,0.5891,0.197,,
+multiclasse,focale_ponderee,0.192,0.4082,0.4052,0.5008,0.6448,0.9614,0.5876,0.844,0.7919,0.8106,,

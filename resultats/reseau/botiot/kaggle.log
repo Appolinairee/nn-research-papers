@@ -1,0 +1,53 @@
+[{"stream_name":"stderr","time":6.929284436,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.929324767,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.865151229,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.865201988,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.86520953,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.865214042,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.47378437,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.473829671,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.473835453,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.473839451,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":18.652909069,"data":"Python 3.13.16 | scikit-learn 1.6.1\n"}
+,{"stream_name":"stdout","time":19.14805257,"data":"Bot-IoT : fichiers 5 % complets, découpage stratifié 80/20 (graine 42), comme le découpage officiel\n"}
+,{"stream_name":"stdout","time":41.598841576,"data":"botiot : 2934817 lignes d'entraînement, 733705 de test, 11 caractéristiques (23 s)\n"}
+,{"stream_name":"stdout","time":42.665535525,"data":"binaire : IR = 7 682\n"}
+,{"stream_name":"stdout","time":42.665588542,"data":"multiclasse : IR = 24 465\n"}
+,{"stream_name":"stdout","time":48.860514151,"data":"Matrice d'entraînement : (2934817, 15) | test : (733705, 15)\n"}
+,{"stream_name":"stdout","time":54.25095778,"data":"Validation : entraînement (2347853, 15) | validation (586964, 15)\n"}
+,{"stream_name":"stdout","time":54.583107526,"data":"Calcul sur : cuda Tesla T4\n"}
+,{"stream_name":"stdout","time":60.420698571,"data":"Vérifications réussies (écart maximal Adam à la main / PyTorch : 8.3e-15)\n"}
+,{"stream_name":"stdout","time":105.579961189,"data":"binaire     ce               graine=0 | epoch 9/19 | F1 macro test=0.9394 fausses alertes=0.0842 | 40 s\n"}
+,{"stream_name":"stdout","time":152.07154247,"data":"binaire     ce               graine=1 | epoch 11/21 | F1 macro test=0.9433 fausses alertes=0.0526 | 43 s\n"}
+,{"stream_name":"stdout","time":191.818211367,"data":"binaire     ce               graine=2 | epoch 7/17 | F1 macro test=0.9343 fausses alertes=0.0947 | 37 s\n"}
+,{"stream_name":"stdout","time":247.872918103,"data":"binaire     ce_ponderee      graine=0 | epoch 15/25 | F1 macro test=0.7797 fausses alertes=0.0105 | 53 s\n"}
+,{"stream_name":"stdout","time":288.637658047,"data":"binaire     ce_ponderee      graine=1 | epoch 8/18 | F1 macro test=0.7378 fausses alertes=0.0211 | 38 s\n"}
+,{"stream_name":"stdout","time":347.839618299,"data":"binaire     ce_ponderee      graine=2 | epoch 17/27 | F1 macro test=0.7581 fausses alertes=0.0000 | 56 s\n"}
+,{"stream_name":"stdout","time":397.501889028,"data":"binaire     focale           graine=0 | epoch 12/22 | F1 macro test=0.9384 fausses alertes=0.0632 | 47 s\n"}
+,{"stream_name":"stdout","time":442.451340749,"data":"binaire     focale           graine=1 | epoch 10/20 | F1 macro test=0.9187 fausses alertes=0.1053 | 42 s\n"}
+,{"stream_name":"stdout","time":500.098331321,"data":"binaire     focale           graine=2 | epoch 16/26 | F1 macro test=0.9444 fausses alertes=0.0737 | 55 s\n"}
+,{"stream_name":"stdout","time":543.063914669,"data":"binaire     focale_ponderee  graine=0 | epoch 9/19 | F1 macro test=0.6730 fausses alertes=0.1053 | 40 s\n"}
+,{"stream_name":"stdout","time":596.71061513,"data":"binaire     focale_ponderee  graine=1 | epoch 14/24 | F1 macro test=0.7520 fausses alertes=0.0211 | 50 s\n"}
+,{"stream_name":"stdout","time":631.365354363,"data":"binaire     focale_ponderee  graine=2 | epoch 5/15 | F1 macro test=0.7007 fausses alertes=0.0000 | 31 s\n"}
+,{"stream_name":"stdout","time":717.5690498,"data":"multiclasse ce               graine=0 | epoch 28/38 | F1 macro test=0.9359 fausses alertes=0.0316 | 79 s\n"}
+,{"stream_name":"stdout","time":817.468702027,"data":"multiclasse ce               graine=1 | epoch 35/45 | F1 macro test=0.9353 fausses alertes=0.1789 | 93 s\n"}
+,{"stream_name":"stdout","time":872.111759258,"data":"multiclasse ce               graine=2 | epoch 13/23 | F1 macro test=0.9129 fausses alertes=0.1053 | 48 s\n"}
+,{"stream_name":"stdout","time":951.433974226,"data":"multiclasse ce_ponderee      graine=0 | epoch 25/35 | F1 macro test=0.7541 fausses alertes=0.0211 | 73 s\n"}
+,{"stream_name":"stdout","time":1040.195928842,"data":"multiclasse ce_ponderee      graine=1 | epoch 30/40 | F1 macro test=0.7918 fausses alertes=0.0105 | 83 s\n"}
+,{"stream_name":"stdout","time":1127.34660989,"data":"multiclasse ce_ponderee      graine=2 | epoch 29/39 | F1 macro test=0.7646 fausses alertes=0.0105 | 81 s\n"}
+,{"stream_name":"stdout","time":1202.811131087,"data":"multiclasse focale           graine=0 | epoch 23/33 | F1 macro test=0.9214 fausses alertes=0.1053 | 69 s\n"}
+,{"stream_name":"stdout","time":1286.374759297,"data":"multiclasse focale           graine=1 | epoch 27/37 | F1 macro test=0.9303 fausses alertes=0.0316 | 77 s\n"}
+,{"stream_name":"stdout","time":1343.047133634,"data":"multiclasse focale           graine=2 | epoch 14/24 | F1 macro test=0.9063 fausses alertes=0.1789 | 50 s\n"}
+,{"stream_name":"stdout","time":1413.888889118,"data":"multiclasse focale_ponderee  graine=0 | epoch 21/31 | F1 macro test=0.7584 fausses alertes=0.0000 | 64 s\n"}
+,{"stream_name":"stdout","time":1466.07980795,"data":"multiclasse focale_ponderee  graine=1 | epoch 12/22 | F1 macro test=0.6659 fausses alertes=0.0000 | 46 s\n"}
+,{"stream_name":"stdout","time":1541.297753845,"data":"multiclasse focale_ponderee  graine=2 | epoch 23/33 | F1 macro test=0.7272 fausses alertes=0.0000 | 69 s\n"}
+,{"stream_name":"stdout","time":1541.388210817,"data":"Terminé en 25.4 min. Fichiers dans /kaggle/working/reseau/botiot\n"}
+,{"stream_name":"stderr","time":1546.86492624,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1546.86496175,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1547.031469509,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1547.031496093,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1547.851661371,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1547.937856979,"data":"[NbConvertApp] Writing 73247 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1550.423812769,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1551.091367492,"data":"[NbConvertApp] Writing 431642 bytes to __results__.html\n"}
+]

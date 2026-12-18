@@ -1,0 +1,9 @@
+tache,variante,DoS,Probe,R2L,U2R,attaque,normal
+binaire,ce,,,,,0.6599,0.9607
+binaire,ce_ponderee,,,,,0.636,0.9587
+binaire,focale,,,,,0.6605,0.9506
+binaire,focale_ponderee,,,,,0.6328,0.9727
+multiclasse,ce,0.8473,0.6888,0.0866,0.2736,,0.9599
+multiclasse,ce_ponderee,0.8134,0.7117,0.1545,0.5174,,0.9666
+multiclasse,focale,0.8297,0.6869,0.0898,0.2537,,0.9724
+multiclasse,focale_ponderee,0.8051,0.6986,0.1457,0.4726,,0.9686
