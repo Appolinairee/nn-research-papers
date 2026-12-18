@@ -1,0 +1,52 @@
+[{"stream_name":"stderr","time":7.190191887,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.190242547,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.238308168,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.238352328,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.238356486,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.238360209,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.952720669,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.952756631,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.952762565,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.952766937,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.16089721,"data":"Python 3.13.18 | scikit-learn 1.6.1 | imbalanced-learn 0.14.2\n"}
+,{"stream_name":"stdout","time":15.810623282,"data":"[info] noms inversés (82332 lignes dans 'training', 175341 dans 'testing') : on rétablit le découpage officiel\n"}
+,{"stream_name":"stdout","time":15.810659470000001,"data":"unsw : 175341 lignes d'entraînement, 82332 de test, 42 caractéristiques (2 s)\n"}
+,{"stream_name":"stdout","time":15.968001967,"data":"binaire : IR = 2\n"}
+,{"stream_name":"stdout","time":15.96804962,"data":"multiclasse : IR = 431\n"}
+,{"stream_name":"stdout","time":17.316645754,"data":"Matrice d'entraînement : (175341, 194) | test : (82332, 194)\n"}
+,{"stream_name":"stdout","time":39.115606052,"data":"binaire     LinearSVC  standard    graine=None | acc=0.8122 F1 macro=0.7972 rappel macro=0.7928 | 21 s\n"}
+,{"stream_name":"stdout","time":40.156880255,"data":"binaire     NaiveBayes standard    graine=None | acc=0.5562 F1 macro=0.4973 rappel macro=0.5970 | 0 s\n"}
+,{"stream_name":"stdout","time":52.426247581,"data":"binaire     LinearSVC  ponderation graine=None | acc=0.8300 F1 macro=0.8230 rappel macro=0.8183 | 12 s\n"}
+,{"stream_name":"stdout","time":53.901227001,"data":"binaire     NaiveBayes ponderation graine=None | acc=0.5562 F1 macro=0.4973 rappel macro=0.5970 | 1 s\n"}
+,{"stream_name":"stdout","time":78.069414743,"data":"  SMOTE graine 0 : 175341 -\u003e 238682 lignes (24 s)\n"}
+,{"stream_name":"stdout","time":95.635151466,"data":"binaire     LinearSVC  smote       graine=0 | acc=0.8315 F1 macro=0.8247 rappel macro=0.8200 | 17 s\n"}
+,{"stream_name":"stdout","time":96.787445412,"data":"binaire     NaiveBayes smote       graine=0 | acc=0.5563 F1 macro=0.4973 rappel macro=0.5970 | 0 s\n"}
+,{"stream_name":"stdout","time":121.043256306,"data":"  SMOTE graine 1 : 175341 -\u003e 238682 lignes (24 s)\n"}
+,{"stream_name":"stdout","time":154.110127881,"data":"binaire     LinearSVC  smote       graine=1 | acc=0.8327 F1 macro=0.8260 rappel macro=0.8213 | 33 s\n"}
+,{"stream_name":"stdout","time":155.253846002,"data":"binaire     NaiveBayes smote       graine=1 | acc=0.5562 F1 macro=0.4973 rappel macro=0.5970 | 0 s\n"}
+,{"stream_name":"stdout","time":179.505126842,"data":"  SMOTE graine 2 : 175341 -\u003e 238682 lignes (24 s)\n"}
+,{"stream_name":"stdout","time":202.803587215,"data":"binaire     LinearSVC  smote       graine=2 | acc=0.8321 F1 macro=0.8251 rappel macro=0.8203 | 23 s\n"}
+,{"stream_name":"stdout","time":203.960269507,"data":"binaire     NaiveBayes smote       graine=2 | acc=0.5562 F1 macro=0.4973 rappel macro=0.5970 | 0 s\n"}
+,{"stream_name":"stdout","time":661.793706463,"data":"multiclasse LinearSVC  standard    graine=None | acc=0.6840 F1 macro=0.3355 rappel macro=0.3733 | 457 s\n"}
+,{"stream_name":"stdout","time":664.492477292,"data":"multiclasse NaiveBayes standard    graine=None | acc=0.2254 F1 macro=0.0940 rappel macro=0.2872 | 1 s\n"}
+,{"stream_name":"stdout","time":1381.452671376,"data":"multiclasse LinearSVC  ponderation graine=None | acc=0.6540 F1 macro=0.4001 rappel macro=0.5865 | 716 s\n"}
+,{"stream_name":"stdout","time":1384.792023954,"data":"multiclasse NaiveBayes ponderation graine=None | acc=0.2228 F1 macro=0.0935 rappel macro=0.2867 | 1 s\n"}
+,{"stream_name":"stdout","time":1411.948020182,"data":"  SMOTE graine 0 : 175341 -\u003e 560000 lignes (27 s)\n"}
+,{"stream_name":"stdout","time":4277.190076207,"data":"multiclasse LinearSVC  smote       graine=0 | acc=0.6200 F1 macro=0.3567 rappel macro=0.5575 | 2864 s\n"}
+,{"stream_name":"stdout","time":4281.049960052,"data":"multiclasse NaiveBayes smote       graine=0 | acc=0.2871 F1 macro=0.1170 rappel macro=0.3023 | 2 s\n"}
+,{"stream_name":"stdout","time":4307.84170472,"data":"  SMOTE graine 1 : 175341 -\u003e 560000 lignes (27 s)\n"}
+,{"stream_name":"stdout","time":7098.659995769,"data":"multiclasse LinearSVC  smote       graine=1 | acc=0.6201 F1 macro=0.3564 rappel macro=0.5574 | 2790 s\n"}
+,{"stream_name":"stdout","time":7102.568193523,"data":"multiclasse NaiveBayes smote       graine=1 | acc=0.2838 F1 macro=0.1147 rappel macro=0.3010 | 2 s\n"}
+,{"stream_name":"stdout","time":7129.424087566,"data":"  SMOTE graine 2 : 175341 -\u003e 560000 lignes (27 s)\n"}
+,{"stream_name":"stdout","time":9744.211832214,"data":"multiclasse LinearSVC  smote       graine=2 | acc=0.6198 F1 macro=0.3563 rappel macro=0.5567 | 2614 s\n"}
+,{"stream_name":"stdout","time":9747.887197629,"data":"multiclasse NaiveBayes smote       graine=2 | acc=0.2843 F1 macro=0.1180 rappel macro=0.3011 | 2 s\n"}
+,{"stream_name":"stdout","time":9747.983262636,"data":"Terminé en 162.2 min. Fichiers dans /kaggle/working/resultats/unsw\n"}
+,{"stream_name":"stderr","time":9751.721444513,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":9751.721487921,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":9751.917333811,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":9751.917384602,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":9752.831708811,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":9752.934932568,"data":"[NbConvertApp] Writing 59946 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":9756.127530692,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":9756.838617279,"data":"[NbConvertApp] Writing 380604 bytes to __results__.html\n"}
+]

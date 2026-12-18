@@ -31,7 +31,7 @@ Total : 3 jeux × 2 tâches × 2 modèles × (1 + 1 + 3) = **60 entraînements**
 ## 3. Choix de protocole (à harmoniser avec le groupe)
 
 - **Découpage** : découpage officiel entraînement / test de chaque jeu. Pour Bot-IoT, les fichiers 5 % sont découpés 80/20 en gardant les proportions de chaque catégorie (graine 42), comme le découpage officiel.
-- **Version de Bot-IoT** : la version « 5 % » (environ 3,7 millions de lignes), réduite aux **10 meilleures caractéristiques** désignées par les auteurs du jeu, plus le protocole. Les adresses IP et les ports sont écartés, parce qu'ils identifient les machines attaquantes au lieu de décrire un comportement. L'article annonce 3,1 millions d'instances et 15 caractéristiques : c'est probablement cette version, avec les 5 identifiants de flux en plus.
+- **Version de Bot-IoT** : la version « 5 % » (environ 3,7 millions de lignes), réduite aux **10 meilleures caractéristiques** désignées par les auteurs du jeu, plus le protocole. Les adresses IP et les ports sont écartés, parce qu'ils identifient les machines attaquantes au lieu de décrire un comportement. L'article annonce 3,1 millions d'instances et 15 caractéristiques ; nous en avons 3,67 millions : ce n'est donc pas exactement la même extraction, et les chiffres ne sont pas directement comparables à ceux de l'article.
 - **Prétraitement** : encodage one-hot des catégorielles, centrage-réduction des numériques, tous deux appris sur l'entraînement seulement.
 - **Hyperparamètres** : valeurs par défaut (C = 1 pour LinearSVC), sans réglage. Il n'y a donc pas de jeu de validation : c'est une ligne de base, pas un modèle optimisé.
 - **Mesures** : exactitude ; précision, rappel et F1 en moyennes macro et pondérée ; rappel, précision et F1 par classe ; taux de fausses alertes ; taux de détection ; matrice de confusion ; temps d'entraînement.
@@ -47,10 +47,10 @@ Total : 3 jeux × 2 tâches × 2 modèles × (1 + 1 + 3) = **60 entraînements**
 | # | Étape | État |
 |---|---|---|
 | 1 | Notebook écrit et testé à blanc sur de fausses données (3 formats) | fait le 18/12 |
-| 2 | Vérifier les fichiers exacts des jeux Kaggle (noms, en-têtes) | attend la clé d'API |
-| 3 | Lancer NSL-KDD (le plus petit, sert de contrôle), puis UNSW-NB15, puis Bot-IoT | à faire |
-| 4 | Récupérer les résultats et construire le tableau commun | à faire |
-| 5 | Rapport court : ce qu'on observe, ce que ça dit des deux limites de l'article | à faire |
+| 2 | Vérifier les fichiers exacts des jeux Kaggle (noms, en-têtes) | fait le 18/12 (noms inversés sur le miroir UNSW, corrigé dans le chargeur) |
+| 3 | Lancer NSL-KDD (le plus petit, sert de contrôle), puis UNSW-NB15, puis Bot-IoT | fait le 18/12 (59 exécutions sur 60 convergées) |
+| 4 | Récupérer les résultats et construire le tableau commun | fait le 18/12 : `resultats/TABLEAUX.md` |
+| 5 | Rapport court : ce qu'on observe, ce que ça dit des deux limites de l'article | fait le 18/12 : `RAPPORT-tests-classiques.md` |
 
 ## 6. Limites connues, à garder en tête pour le rapport
 
