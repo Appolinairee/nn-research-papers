@@ -1,13 +1,19 @@
-"""Construit les notebooks Kaggle à partir de notebooks/tests_classiques.py.
+"""Construit les notebooks Kaggle à partir des sources de notebooks/.
 
 Usage : python outils/construire_notebooks.py <nom_utilisateur_kaggle>
 
-Le fichier source est découpé en cellules aux marqueurs « # %% » (code) et
-« # %% [markdown] » (texte). Seules les lignes « JEU = ... » et « MODE = ... » changent d'un
-notebook à l'autre. Deux familles, une par mode :
-- grille    : kaggle/<jeu>/           -> notebook Kaggle tests-classiques-<jeu>
-- reglage_c : kaggle/<jeu>-reglage-c/ -> notebook Kaggle reglage-c-<jeu>
+Chaque source est découpée en cellules aux marqueurs « # %% » (code) et « # %% [markdown] »
+(texte). La ligne « # %% INCLURE commun.py » est remplacée par le contenu de
+notebooks/commun.py (chargement, prétraitement et mesures partagés). Seules les lignes
+« JEU = ... » et « MODE = ... » changent d'un notebook à l'autre.
+
+Trois familles :
+- grille    : tests_classiques.py, MODE grille    -> kaggle/<jeu>/           (CPU)
+- reglage_c : tests_classiques.py, MODE reglage_c -> kaggle/<jeu>-reglage-c/ (CPU)
+- reseau    : reseau.py                           -> kaggle/<jeu>-reseau/    (GPU T4)
 Chaque dossier contient son kernel-metadata.json, prêt pour « kaggle kernels push -p <dossier> ».
+
+Avec --py <dossier>, écrit aussi la source assemblée de chaque notebook en .py (essais locaux).
 """
 import json
 import re
@@ -15,7 +21,7 @@ import sys
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
-SOURCE = RACINE / "notebooks" / "tests_classiques.py"
+SOURCES = RACINE / "notebooks"
 
 # Jeux de données Kaggle utilisés (miroirs publics des fichiers officiels).
 JEUX = {
@@ -23,6 +29,29 @@ JEUX = {
     "unsw": {"titre": "UNSW-NB15", "slug": "unsw-nb15", "sources": ["mrwellsdavid/unsw-nb15"]},
     "botiot": {"titre": "Bot-IoT", "slug": "bot-iot", "sources": ["alagapie/bot-iot"]},
 }
+
+FAMILLES = {
+    "grille": {"source": "tests_classiques.py", "mode": "grille", "gpu": False,
+               "dossier": "{jeu}", "nom": "tests-classiques-{jeu}",
+               "slug": "tests-classiques-{slug}", "titre": "Tests classiques {titre}"},
+    "reglage_c": {"source": "tests_classiques.py", "mode": "reglage_c", "gpu": False,
+                  "dossier": "{jeu}-reglage-c", "nom": "reglage-c-{jeu}",
+                  "slug": "reglage-c-{slug}", "titre": "Reglage C {titre}"},
+    "reseau": {"source": "reseau.py", "mode": None, "gpu": True,
+               "dossier": "{jeu}-reseau", "nom": "reseau-{jeu}",
+               "slug": "reseau-{slug}", "titre": "Reseau {titre}"},
+}
+
+
+def assembler(nom_source, jeu, mode):
+    texte = (SOURCES / nom_source).read_text(encoding="utf-8")
+    commun = (SOURCES / "commun.py").read_text(encoding="utf-8")
+    texte = re.sub(r"^# %% INCLURE commun\.py\s*$", lambda _: commun.rstrip("\n") + "\n",
+                   texte, count=1, flags=re.M)
+    texte = re.sub(r'^JEU = "\w+"', f'JEU = "{jeu}"', texte, count=1, flags=re.M)
+    if mode:
+        texte = re.sub(r'^MODE = "\w+"', f'MODE = "{mode}"', texte, count=1, flags=re.M)
+    return texte
 
 
 def cellules(texte):
@@ -40,39 +69,41 @@ def cellules(texte):
     return sortie
 
 
-MODES = {
-    "grille": {"dossier": "{jeu}", "nom": "tests-classiques-{jeu}",
-               "slug": "tests-classiques-{slug}", "titre": "Tests classiques {titre}"},
-    "reglage_c": {"dossier": "{jeu}-reglage-c", "nom": "reglage-c-{jeu}",
-                  "slug": "reglage-c-{slug}", "titre": "Reglage C {titre}"},
-}
-
-
 def main():
-    utilisateur = sys.argv[1] if len(sys.argv) > 1 else "NOM_UTILISATEUR"
-    texte = SOURCE.read_text(encoding="utf-8")
-    for (jeu, info), (mode, m) in [(j, mo) for j in JEUX.items() for mo in MODES.items()]:
-        champs = {"jeu": jeu, "slug": info["slug"], "titre": info["titre"]}
-        t = re.sub(r'^JEU = "\w+"', f'JEU = "{jeu}"', texte, count=1, flags=re.M)
-        t = re.sub(r'^MODE = "\w+"', f'MODE = "{mode}"', t, count=1, flags=re.M)
-        nb = {"cells": cellules(t), "nbformat": 4, "nbformat_minor": 5,
-              "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3",
-                                          "language": "python"},
-                           "language_info": {"name": "python"}}}
-        dossier = RACINE / "kaggle" / m["dossier"].format(**champs)
-        dossier.mkdir(parents=True, exist_ok=True)
-        nom = m["nom"].format(**champs)
-        (dossier / f"{nom}.ipynb").write_text(json.dumps(nb, ensure_ascii=False, indent=1),
-                                              encoding="utf-8")
-        meta = {"id": f"{utilisateur}/" + m["slug"].format(**champs),
-                "title": m["titre"].format(**champs),
-                "code_file": f"{nom}.ipynb", "language": "python", "kernel_type": "notebook",
-                "is_private": True, "enable_gpu": False, "enable_tpu": False,
-                "enable_internet": False, "dataset_sources": info["sources"],
-                "competition_sources": [], "kernel_sources": []}
-        (dossier / "kernel-metadata.json").write_text(json.dumps(meta, indent=2),
-                                                      encoding="utf-8")
-        print("construit :", dossier / f"{nom}.ipynb")
+    args = sys.argv[1:]
+    dossier_py = None
+    if "--py" in args:
+        i = args.index("--py")
+        dossier_py = Path(args[i + 1])
+        del args[i:i + 2]
+    utilisateur = args[0] if args else "NOM_UTILISATEUR"
+    for famille, f in FAMILLES.items():
+        for jeu, info in JEUX.items():
+            champs = {"jeu": jeu, "slug": info["slug"], "titre": info["titre"]}
+            texte = assembler(f["source"], jeu, f["mode"])
+            nb = {"cells": cellules(texte), "nbformat": 4, "nbformat_minor": 5,
+                  "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3",
+                                              "language": "python"},
+                               "language_info": {"name": "python"}}}
+            dossier = RACINE / "kaggle" / f["dossier"].format(**champs)
+            dossier.mkdir(parents=True, exist_ok=True)
+            nom = f["nom"].format(**champs)
+            (dossier / f"{nom}.ipynb").write_text(json.dumps(nb, ensure_ascii=False, indent=1),
+                                                  encoding="utf-8")
+            meta = {"id": f"{utilisateur}/" + f["slug"].format(**champs),
+                    "title": f["titre"].format(**champs),
+                    "code_file": f"{nom}.ipynb", "language": "python", "kernel_type": "notebook",
+                    "is_private": True, "enable_gpu": f["gpu"], "enable_tpu": False,
+                    "enable_internet": False, "dataset_sources": info["sources"],
+                    "competition_sources": [], "kernel_sources": []}
+            if f["gpu"]:
+                meta["machine_shape"] = "NvidiaTeslaT4"
+            (dossier / "kernel-metadata.json").write_text(json.dumps(meta, indent=2),
+                                                          encoding="utf-8")
+            if dossier_py:
+                dossier_py.mkdir(parents=True, exist_ok=True)
+                (dossier_py / f"{nom}.py").write_text(texte, encoding="utf-8")
+            print("construit :", dossier.relative_to(RACINE) / f"{nom}.ipynb")
 
 
 if __name__ == "__main__":
