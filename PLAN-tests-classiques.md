@@ -63,7 +63,7 @@ Total : 3 jeux × 2 tâches × 2 modèles × (1 + 1 + 3) = **60 entraînements**
 
 | Expérience | Ce qu'elle teste | Où | État |
 |---|---|---|---|
-| Réglage de C (LinearSVC) | Un modèle linéaire mieux réglé change-t-il les conclusions ? C choisi parmi 0,001 à 10 sur une validation (20 % de l'entraînement, F1 macro), puis mesure unique sur le test | mode `reglage_c` de `notebooks/tests_classiques.py`, sorties `reglage_c/<jeu>/` | lancé sur Kaggle (CPU) |
-| Réseau de neurones, plan 2 × 2 | Sépare γ (modulation de la Focal Loss) et le rééquilibrage des classes : `ce`, `ce_ponderee`, `focale` (α = 0,25 comme l'article), `focale_ponderee` ; DNN de l'article, 3 graines, arrêt anticipé | `notebooks/reseau.py`, sorties `reseau/<jeu>/` | lancé sur Kaggle (GPU T4) |
+| Réglage de C (LinearSVC) | Un modèle linéaire mieux réglé change-t-il les conclusions ? C choisi parmi 0,001 à 10 sur une validation (20 % de l'entraînement, F1 macro), puis mesure unique sur le test | mode `reglage_c` de `notebooks/tests_classiques.py`, sorties `reglage_c/<jeu>/` | fait le 19/12 : conclusions inchangées (RAPPORT-complements.md, section 5) |
+| Réseau de neurones, plan 2 × 2 | Sépare γ (modulation de la Focal Loss) et le rééquilibrage des classes : `ce`, `ce_ponderee`, `focale` (α = 0,25 comme l'article), `focale_ponderee` ; DNN de l'article, 3 graines, arrêt anticipé | `notebooks/reseau.py`, sorties `reseau/<jeu>/` | fait le 18/12 (RAPPORT-complements.md) |
 
 Le chargement, le prétraitement et les mesures sont partagés par tous les notebooks (`notebooks/commun.py`) : les trois familles de résultats sont donc directement comparables.

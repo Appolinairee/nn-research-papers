@@ -34,11 +34,55 @@ Sur le test :
 
 ### UNSW-NB15
 
-Résultats absents.
+F1 macro de validation selon C :
+
+| tâche | variante | C = 0.001 | C = 0.01 | C = 0.1 | C = 1 | C = 10 |
+|---|---|---|---|---|---|---|
+| binaire | standard | 92.2 | 92.2 | 92.3 | 92.4 | 92.4 |
+| binaire | ponderation | 92.0 | 92.1 | 92.2 | 92.3 | 92.3 |
+| binaire | smote | 92.0 | 92.1 | 92.3 | 92.3 | 92.3 |
+| multiclasse | standard | 38.5 | 39.3 | 39.9 | 40.1 | 40.2 |
+| multiclasse | ponderation | 44.0 | 44.5 | 45.3 | 45.6 | 45.6 ⚠ |
+| multiclasse | smote | 37.2 | 37.5 | 38.2 | 40.1 | 40.3 |
+
+⚠ : non convergé (5 000 itérations).
+
+Sur le test :
+
+| tâche | variante | C retenu | F1 macro (C = 1) | F1 macro (C retenu) | écart | fausses alertes (C = 1) | fausses alertes (C retenu) |
+|---|---|---|---|---|---|---|---|
+| binaire | standard | 10 | 79.7 | 79.8 | +0.1 | 40.0 | 39.9 |
+| binaire | ponderation | 10 | 82.3 | 82.3 | +0.0 | 29.7 | 29.7 |
+| binaire | smote | 1 | 82.5 | 82.5 | +0.0 | 29.4 | 29.4 |
+| multiclasse | standard | 10 | 33.6 | 33.6 | +0.1 | 38.2 | 38.1 |
+| multiclasse | ponderation | 1 | 40.0 | 40.0 | +0.0 | 42.0 | 42.0 |
+| multiclasse | smote | 10 | 35.6 | 35.7 | +0.1 | 42.4 | 42.4 |
 
 ### Bot-IoT
 
-Résultats absents.
+F1 macro de validation selon C :
+
+| tâche | variante | C = 0.001 | C = 0.01 | C = 0.1 | C = 1 | C = 10 |
+|---|---|---|---|---|---|---|
+| binaire | standard | 52.6 | 68.1 | 79.8 | 83.8 | 83.3 |
+| binaire | ponderation | 52.9 | 53.0 ⚠ | 56.0 | 56.5 | 55.5 ⚠ |
+| binaire | smote | 53.8 | 55.8 | 57.0 | 57.2 | 57.2 |
+| multiclasse | standard | 44.8 | 48.7 | 49.3 | 50.5 | 50.5 |
+| multiclasse | ponderation | 52.2 | 52.5 | 52.4 | 50.8 | 50.5 |
+| multiclasse | smote | 45.2 | 46.6 | 47.5 | 48.4 | 48.5 |
+
+⚠ : non convergé (5 000 itérations).
+
+Sur le test :
+
+| tâche | variante | C retenu | F1 macro (C = 1) | F1 macro (C retenu) | écart | fausses alertes (C = 1) | fausses alertes (C retenu) |
+|---|---|---|---|---|---|---|---|
+| binaire | standard | 1 | 86.7 | 86.7 | +0.0 | 31.6 | 31.6 |
+| binaire | ponderation | 1 | 53.4 | 53.4 | +0.0 | 0.0 | 0.0 |
+| binaire | smote | 1 | 57.3 | 57.3 | +0.0 | 0.7 | 0.7 |
+| multiclasse | standard | 1 | 49.8 | 49.8 | +0.0 | 97.9 | 97.9 |
+| multiclasse | ponderation | 0.01 | 50.2 | 51.2 | +0.9 | 93.7 | 89.5 |
+| multiclasse | smote | 10 | 48.0 | 48.3 | +0.2 | 3.2 | 3.2 |
 
 ## 2. Réseau de neurones : plan 2 × 2
 

@@ -9,8 +9,9 @@ Rapport précédent (modèles classiques) : `RAPPORT-tests-classiques.md`.
 1. **γ seul ne change presque rien.** La Focal Loss réglée comme dans l'article (γ = 2, α = 0,25) fait jeu égal avec la CE simple sur 5 cas sur 6 : écart de 0,3 à 0,9 point de F1 macro, plus petit que l'écart entre graines. La seule exception nette est UNSW-NB15 en binaire : +3,7 points, et les trois graines de la Focal Loss battent les trois graines de la CE.
 2. **Le rééquilibrage des classes pèse bien plus que γ**, mais il déplace les erreurs comme chez les modèles classiques. Il remonte les classes rares, par exemple U2R de 27 à 52 % de rappel sur NSL-KDD. Il fait aussi baisser le F1 macro dans 5 cas sur 6.
 3. **Une seule exécution ne suffit pas pour trancher.** D'une graine à l'autre, le F1 macro du réseau varie jusqu'à 4,7 points. L'article compare la Focal Loss et la CE sur une exécution chacune, avec des écarts de 2 à 5 points : une partie peut venir du hasard.
-4. **Le réseau bat nettement les modèles linéaires sur UNSW-NB15 et Bot-IoT.** En multiclasse sur Bot-IoT : 92,8 de F1 macro contre 50,2 pour le meilleur LinearSVC. Sur NSL-KDD, l'écart est faible.
+4. **Le réseau bat nettement les modèles linéaires sur UNSW-NB15 et Bot-IoT.** En multiclasse sur Bot-IoT : 92,8 de F1 macro contre 50,2 pour le meilleur LinearSVC (51,2 une fois C réglé). Sur NSL-KDD, l'écart est faible.
 5. **Pas de surapprentissage marqué.** Les courbes d'entraînement et de validation restent proches, et l'arrêt anticipé coupe à temps. Sur NSL-KDD, l'écart entre validation (95 % de F1 macro) et test (60 %) vient des attaques nouvelles du test, pas d'un apprentissage par cœur.
+6. **Le réglage de C ne change pas les conclusions des modèles linéaires** : de −0,6 à +0,9 point de F1 macro sur le test (section 5).
 
 ## 2. Ce qui a été fait
 
@@ -105,13 +106,18 @@ Limites :
 
 ## 5. Réglage de C (LinearSVC)
 
-**En cours sur Kaggle pour UNSW-NB15 et Bot-IoT.** Sur NSL-KDD :
-- la validation retient C = 10 dans les six cas ;
-- sur le test, le F1 macro bouge de −0,6 à +0,1 point par rapport à C = 1.
+Question : les modèles linéaires étaient-ils mal réglés ? C (la force de la régularisation) a été choisi parmi 0,001, 0,01, 0,1, 1 et 10 sur la validation, puis le modèle retenu a été mesuré une seule fois sur le test. Fait sur les trois jeux, binaire et multiclasse, pour les trois variantes (18 cas au total).
 
-Le réglage par défaut n'était donc pas en cause : les conclusions des tests classiques tiennent.
+**Réponse : non, le réglage par défaut (C = 1) n'était pas en cause.**
+- La validation retient C = 10 ou C = 1 dans 17 cas sur 18 : entre ces deux valeurs, le F1 de validation bouge de 1 point au plus.
+- Sur le test, le F1 macro bouge de −0,6 à +0,9 point par rapport à C = 1, et de 0,2 point au plus dans 16 cas sur 18.
+- Le seul gain notable : Bot-IoT multiclasse pondéré, C = 0,01, de 50,2 à 51,2 de F1 macro. Le réseau reste loin devant (92,8).
 
-Même constat que pour le réseau : la validation (87,8 % de F1 macro en multiclasse standard, à C = 10) annonce bien mieux que le test (55,5 %), à cause des attaques nouvelles du test de NSL-KDD.
+Les conclusions des tests classiques tiennent donc, et l'écart avec le réseau ne vient pas d'un mauvais réglage du modèle linéaire.
+
+Deux remarques pour l'oral :
+- **La validation annonce mieux que le test quand le test est différent.** NSL-KDD multiclasse standard : 87,8 % en validation, 55,5 % sur le test. UNSW-NB15 binaire : 92,4 % contre 79,8 %. Les deux tests contiennent des attaques ou des répartitions absentes de l'entraînement. Sur Bot-IoT, où le test est tiré au hasard dans les mêmes données, validation et test concordent à 3 points près.
+- **Convergence** : 3 entraînements finaux sur 30 (un par jeu) et 4 entraînements de validation sur 90 ont atteint la limite de 5 000 itérations. Leurs scores restent dans la ligne des valeurs de C voisines.
 
 ## Fichiers
 
