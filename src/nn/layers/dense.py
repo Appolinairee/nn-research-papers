@@ -41,6 +41,7 @@ class Dense:
         X = self._cached_X
         dZ = self.backend.asarray(dZ)
 
+        # The loss already averages its derivative over the batch.
         self.dW = X.T @ dZ
         self.db = self.backend.sum(dZ, axis=0)
         dX = dZ @ self.W.T
@@ -59,8 +60,8 @@ class Dense:
         elif lr is not None:
             raise TypeError("provide optimizer or lr, not both")
         if isinstance(optimizer, (Adam, SGD)):
-            self.W = optimizer.step(self.W, self.dW, state_key=(id(self), "W"))
-            self.b = optimizer.step(self.b, self.db, state_key=(id(self), "b"))
+            self.W = optimizer.step(self.W, self.dW, param_id=(id(self), "W"))
+            self.b = optimizer.step(self.b, self.db, param_id=(id(self), "b"))
             return
         self.W = self.W - optimizer * self.dW
         self.b = self.b - optimizer * self.db

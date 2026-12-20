@@ -19,7 +19,10 @@ class Dropout:
     def __post_init__(self) -> None:
         if not 0 <= self.rate < 1:
             raise ValueError("rate must be in [0, 1)")
-        self._rng = np.random.default_rng(self.seed)
+        if self.backend.is_gpu:
+            self._draw = self.backend.xp.random.RandomState(self.seed).random_sample
+        else:
+            self._draw = np.random.default_rng(self.seed).random
 
     def set_training(self, training: bool) -> None:
         self.training = training
@@ -30,8 +33,8 @@ class Dropout:
         if not active:
             self._mask = None
             return X
-        mask = self._rng.random(X.shape) >= self.rate
-        self._mask = self.backend.asarray(mask, dtype=float) / (1 - self.rate)
+        mask = self._draw(X.shape) >= self.rate
+        self._mask = self.backend.asarray(mask) / (1 - self.rate)
         return X * self._mask
 
     def backward(self, dA: Array) -> Array:

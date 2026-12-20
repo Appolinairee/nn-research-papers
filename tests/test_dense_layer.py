@@ -69,8 +69,8 @@ def test_dense_backward_matches_closed_form_for_affine_layer():
     layer.forward(X)
     dX = layer.backward(dZ)
 
-    expected_dW = X.T @ dZ / len(X)
-    expected_db = np.sum(dZ, axis=0) / len(X)
+    expected_dW = X.T @ dZ
+    expected_db = np.sum(dZ, axis=0)
     expected_dX = dZ @ layer.W.T
 
     np.testing.assert_allclose(layer.dW, expected_dW)
@@ -90,8 +90,8 @@ def test_dense_parameter_gradients_match_finite_differences():
     layer.backward(dZ)
     numeric_dW, numeric_db = _finite_difference_parameter_gradients(layer, X, dZ)
 
-    np.testing.assert_allclose(layer.dW, numeric_dW / len(X), rtol=1e-5, atol=1e-6)
-    np.testing.assert_allclose(layer.db, numeric_db / len(X), rtol=1e-5, atol=1e-6)
+    np.testing.assert_allclose(layer.dW, numeric_dW, rtol=1e-5, atol=1e-6)
+    np.testing.assert_allclose(layer.db, numeric_db, rtol=1e-5, atol=1e-6)
 
 
 def test_dense_update_step_changes_parameters():

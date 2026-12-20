@@ -20,6 +20,15 @@ class EpochMetrics:
     accuracy: float
     val_loss: float | None = None
     val_accuracy: float | None = None
+    val_macro_f1: float | None = None
+
+    @property
+    def validation_loss(self) -> float | None:
+        return self.val_loss
+
+    @property
+    def validation_accuracy(self) -> float | None:
+        return self.val_accuracy
 
 
 @dataclass
@@ -37,20 +46,22 @@ class TrainingHistory:
     def __getitem__(self, idx: int) -> EpochMetrics:
         return self.epochs[idx]
     
-    def best_epoch(self, metric: str = "val_loss") -> EpochMetrics | None:
+    selection_metric: str = "val_loss"
+
+    def best_epoch(self, metric: str | None = None) -> EpochMetrics | None:
         """Find the epoch with the best value for a given metric.
         
         Args:
-            metric: Metric name ("val_loss", "val_accuracy", "loss", "accuracy")
+            metric: Metric name. Defaults to the configured selection metric.
             
         Returns:
             Epoch with best metric value, or None if no valid values
         """
+        metric = self.selection_metric if metric is None else metric
         valid_epochs = [e for e in self.epochs if getattr(e, metric, None) is not None]
         
         if not valid_epochs:
             return None
         
-        # For loss metrics, lower is better; for accuracy, higher is better
-        reverse = "accuracy" in metric
-        return max(valid_epochs, key=lambda e: getattr(e, metric), reverse=reverse) if reverse else min(valid_epochs, key=lambda e: getattr(e, metric))
+        select = min if metric.endswith("loss") else max
+        return select(valid_epochs, key=lambda epoch: getattr(epoch, metric))

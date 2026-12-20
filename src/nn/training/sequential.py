@@ -1,19 +1,19 @@
 """Training functions for sequential neural networks."""
 
-from typing import Callable
-
 import numpy as np
 
 from src.core.types import Array
-from src.nn.training.history import TrainingHistory, EpochMetrics
+from src.evaluation.classification import report_from_predictions
+from src.nn.layers import Dense
+from src.nn.training.history import EpochMetrics, TrainingHistory
 
 
 def train_multiclass_classifier(
     model,
-    loss_fn,
-    optimizer,
-    X_train: Array,
-    y_train: Array,
+    loss_fn=None,
+    optimizer=None,
+    X_train: Array | None = None,
+    y_train: Array | None = None,
     X_val: Array | None = None,
     y_val: Array | None = None,
     epochs: int = 100,
@@ -23,233 +23,235 @@ def train_multiclass_classifier(
     early_stopping: int | None = None,
     verbose: bool = True,
     eval_batch_size: int | None = None,
+    *,
+    shuffle: bool = True,
+    seed: int | None = None,
+    selection_metric: str = "val_loss",
+    X: Array | None = None,
+    y: Array | None = None,
+    loss=None,
+    validation_data: tuple[Array, Array] | None = None,
+    regularizer=None,
+    early_stopping_patience: int | None = None,
 ) -> TrainingHistory:
-    """Train a multiclass classification model.
-    
-    Args:
-        model: Model to train (must have forward, backward, apply_gradients methods)
-        loss_fn: Loss function (must have forward, backward methods)
-        optimizer: Optimizer for parameter updates
-        X_train: Training features
-        y_train: Training labels (one-hot encoded)
-        X_val: Validation features (optional)
-        y_val: Validation labels (optional)
-        epochs: Number of training epochs
-        batch_size: Batch size for training
-        regularization: Regularization object (optional)
-        scheduler: Learning rate scheduler (optional)
-        early_stopping: Stop if validation loss doesn't improve for N epochs (optional)
-        verbose: Print progress
-        eval_batch_size: Batch size for evaluation (if None, use full dataset)
-        
-    Returns:
-        Training history
-    """
-    history = []
-    best_val_loss = float("inf")
+    """Train a classifier and restore the parameters selected on validation."""
+    X_train = X if X_train is None else X_train
+    y_train = y if y_train is None else y_train
+    loss_fn = loss if loss_fn is None else loss_fn
+    regularization = regularizer if regularization is None else regularization
+    early_stopping = early_stopping_patience if early_stopping is None else early_stopping
+    if validation_data is not None:
+        if X_val is not None or y_val is not None:
+            raise ValueError("provide validation data only once")
+        X_val, y_val = validation_data
+    if X_train is None or y_train is None or loss_fn is None or optimizer is None:
+        raise ValueError("training requires features, labels, a loss and an optimizer")
+    if not len(X_train) or len(X_train) != len(y_train):
+        raise ValueError("training features and labels must have the same positive length")
+    if (X_val is None) != (y_val is None) or (
+        X_val is not None and (not len(X_val) or len(X_val) != len(y_val))
+    ):
+        raise ValueError("validation features and labels must have the same positive length")
+    if epochs < 1 or batch_size < 1 or (eval_batch_size is not None and eval_batch_size < 1):
+        raise ValueError("epochs and batch sizes must be positive")
+    if early_stopping is not None and early_stopping < 1:
+        raise ValueError("early_stopping must be positive")
+    if selection_metric not in {"val_loss", "val_accuracy", "val_macro_f1"}:
+        raise ValueError("unsupported validation selection metric")
+
+    backend = model.backend
+    X_train, y_train = backend.asarray(X_train), backend.asarray(y_train)
+    if X_val is not None:
+        X_val, y_val = backend.asarray(X_val), backend.asarray(y_val)
+    logits = getattr(loss_fn, "from_logits", False)
+    rng = np.random.default_rng(seed)
+    forward_options = {"logits": True} if logits else {}
+    history = TrainingHistory([], selection_metric=selection_metric)
+    best_score = float("-inf")
+    best_parameters = []
     patience_counter = 0
-    
-    n_samples = X_train.shape[0]
-    
-    for epoch in range(epochs):
-        # Shuffle training data
-        indices = np.random.permutation(n_samples)
-        X_shuffled = X_train[indices]
-        y_shuffled = y_train[indices]
-        
-        # Mini-batch training
-        epoch_losses = []
-        for i in range(0, n_samples, batch_size):
-            X_batch = X_shuffled[i:i + batch_size]
-            y_batch = y_shuffled[i:i + batch_size]
-            
-            # Forward pass
-            y_pred = model.forward(X_batch, training=True)
-            loss = loss_fn.forward(y_batch, y_pred)
-            
-            # Add regularization penalty
+    for epoch in range(1, epochs + 1):
+        indices = rng.permutation(len(X_train)) if shuffle else np.arange(len(X_train))
+        for start in range(0, len(indices), batch_size):
+            batch = backend.asarray(indices[start:start + batch_size], dtype=int)
+            outputs = model.forward(X_train[batch], training=True, **forward_options)
+            loss_fn.forward(y_train[batch], outputs)
+            model.backward(loss_fn.backward(), **forward_options)
             if regularization is not None:
-                loss += regularization.penalty(model)
-            
-            epoch_losses.append(loss)
-            
-            # Backward pass
-            dA = loss_fn.backward()
-            model.backward(dA)
-            
-            # Update parameters
-            if regularization is not None:
-                regularization.apply(model, optimizer)
-            else:
-                model.apply_gradients(optimizer)
-        
-        # Evaluate on training set
-        train_loss, train_acc = _evaluate_in_batches(
+                regularization.add_to_gradients(model)
+            model.apply_gradients(optimizer)
+
+        train_loss, train_accuracy, _ = _evaluate_in_batches(
             model, loss_fn, X_train, y_train, eval_batch_size
         )
-        
-        # Evaluate on validation set
-        val_loss, val_acc = None, None
-        if X_val is not None and y_val is not None:
-            val_loss, val_acc = _evaluate_in_batches(
-                model, loss_fn, X_val, y_val, eval_batch_size
-            )
-            
-            # Learning rate scheduling
-            if scheduler is not None:
-                scheduler.step(val_loss, optimizer)
-            
-            # Early stopping
-            if early_stopping is not None:
-                if val_loss < best_val_loss:
-                    best_val_loss = val_loss
-                    patience_counter = 0
-                else:
-                    patience_counter += 1
-                    if patience_counter >= early_stopping:
-                        if verbose:
-                            print(f"Early stopping at epoch {epoch + 1}")
-                        break
-        
-        # Record metrics
-        metrics = EpochMetrics(
-            epoch=epoch + 1,
-            loss=train_loss,
-            accuracy=train_acc,
-            val_loss=val_loss,
-            val_accuracy=val_acc,
+        if regularization is not None:
+            train_loss += regularization.penalty(model)
+        metrics = EpochMetrics(epoch, train_loss, train_accuracy)
+        history.epochs.append(metrics)
+        if X_val is None:
+            continue
+
+        metrics.val_loss, metrics.val_accuracy, metrics.val_macro_f1 = _evaluate_in_batches(
+            model, loss_fn, X_val, y_val, eval_batch_size,
+            macro_f1=selection_metric == "val_macro_f1",
         )
-        history.append(metrics)
-        
-        # Print progress
-        if verbose and (epoch + 1) % 10 == 0:
-            msg = f"Epoch {epoch + 1}/{epochs} - loss: {train_loss:.4f} - acc: {train_acc:.4f}"
-            if val_loss is not None:
-                msg += f" - val_loss: {val_loss:.4f} - val_acc: {val_acc:.4f}"
-            print(msg)
-    
-    return TrainingHistory(epochs=history)
+        if scheduler is not None:
+            scheduler.step(metrics.val_loss, optimizer)
+        score = getattr(metrics, selection_metric)
+        if selection_metric == "val_loss":
+            score = -score
+        if score > best_score:
+            best_score = score
+            best_parameters = [
+                (layer, layer.W.copy(), layer.b.copy())
+                for layer in model.layers if isinstance(layer, Dense)
+            ]
+            patience_counter = 0
+        else:
+            patience_counter += 1
+
+        if verbose and epoch % 10 == 0:
+            print(f"Epoch {epoch}/{epochs} - loss: {train_loss:.4f} - val_loss: {metrics.val_loss:.4f}", flush=True)
+        if early_stopping is not None and patience_counter >= early_stopping:
+            break
+
+    for layer, weights, biases in best_parameters:
+        layer.W, layer.b = weights, biases
+    return history
 
 
-def _evaluate_in_batches(model, loss_fn, X: Array, y: Array, batch_size: int | None) -> tuple[float, float]:
-    """Evaluate model on dataset, optionally in batches.
-    
-    Args:
-        model: Model to evaluate
-        loss_fn: Loss function
-        X: Features
-        y: Labels (one-hot encoded)
-        batch_size: Batch size (if None, evaluate on full dataset)
-        
-    Returns:
-        Tuple of (loss, accuracy)
-    """
-    if batch_size is None:
-        # Evaluate on full dataset
-        y_pred = model.predict_proba(X)
-        loss = loss_fn.forward(y, y_pred)
-        accuracy = np.mean(np.argmax(y_pred, axis=1) == np.argmax(y, axis=1))
-        return loss, accuracy
-    
-    # Evaluate in batches
-    n_samples = X.shape[0]
-    losses = []
-    correct = 0
-    
-    for i in range(0, n_samples, batch_size):
-        X_batch = X[i:i + batch_size]
-        y_batch = y[i:i + batch_size]
-        
-        y_pred = model.predict_proba(X_batch)
-        loss = loss_fn.forward(y_batch, y_pred)
-        losses.append(loss * len(X_batch))
-        
-        correct += np.sum(np.argmax(y_pred, axis=1) == np.argmax(y_batch, axis=1))
-    
-    avg_loss = sum(losses) / n_samples
-    accuracy = correct / n_samples
-    
-    return avg_loss, accuracy
+def _evaluate_in_batches(model, loss_fn, X, y, batch_size, *, macro_f1=False):
+    backend = model.backend
+    xp = backend.xp
+    batch_size = len(X) if batch_size is None else batch_size
+    predict = model.predict_logits if getattr(loss_fn, "from_logits", False) else model.predict_proba
+    predicted = []
+    total_loss = 0.0
+    for start in range(0, len(X), batch_size):
+        outputs = predict(X[start:start + batch_size])
+        labels = y[start:start + batch_size]
+        total_loss += loss_fn.forward(labels, outputs) * len(labels)
+        predicted.append(xp.argmax(outputs, axis=1))
+    predicted = xp.concatenate(predicted)
+    actual = xp.argmax(y, axis=1)
+    accuracy = backend.scalar(xp.mean(predicted == actual))
+    f1 = None
+    if macro_f1:
+        f1 = report_from_predictions(
+            backend.to_host(actual), backend.to_host(predicted), y.shape[1]
+        ).macro_f1
+    return total_loss / len(X), accuracy, f1
+
+
+def _evaluate_binary_in_batches(model, loss_fn, X, y, batch_size, *, macro_f1=False):
+    backend = model.backend
+    xp = backend.xp
+    batch_size = len(X) if batch_size is None else batch_size
+    total_loss = 0.0
+    predicted, actual = [], []
+    for start in range(0, len(X), batch_size):
+        outputs = model.predict_proba(X[start:start + batch_size])
+        labels = y[start:start + batch_size]
+        total_loss += loss_fn.forward(labels, outputs) * len(labels)
+        predicted.append((outputs > 0.5).astype(int).reshape(-1))
+        actual.append(labels.reshape(-1).astype(int))
+    predicted = xp.concatenate(predicted)
+    actual = xp.concatenate(actual)
+    accuracy = backend.scalar(xp.mean(predicted == actual))
+    f1 = None
+    if macro_f1:
+        f1 = report_from_predictions(
+            backend.to_host(actual), backend.to_host(predicted), 2
+        ).macro_f1
+    return total_loss / len(X), accuracy, f1
 
 
 def train_binary_classifier(
     model,
-    X: Array,
-    y: Array,
-    loss,
-    optimizer,
+    X: Array | None = None,
+    y: Array | None = None,
+    loss=None,
+    optimizer=None,
     epochs: int = 100,
     batch_size: int = 32,
     shuffle: bool = True,
     seed: int | None = None,
     verbose: bool = False,
+    X_val: Array | None = None,
+    y_val: Array | None = None,
+    early_stopping: int | None = None,
+    eval_batch_size: int | None = None,
+    selection_metric: str = "val_loss",
+    loss_fn=None,
 ) -> TrainingHistory:
-    """Train a binary classification model.
-    
-    Args:
-        model: Model to train
-        X: Training features
-        y: Training labels (0 or 1, shape (n, 1))
-        loss: Loss function (BinaryCrossEntropy)
-        optimizer: Optimizer for parameter updates
-        epochs: Number of training epochs
-        batch_size: Batch size for training
-        shuffle: Whether to shuffle data each epoch
-        seed: Random seed for reproducibility
-        verbose: Print progress
-        
-    Returns:
-        Training history
-    """
-    if seed is not None:
-        np.random.seed(seed)
-    
-    history = []
-    n_samples = X.shape[0]
-    
-    for epoch in range(epochs):
-        # Shuffle training data
-        if shuffle:
-            indices = np.random.permutation(n_samples)
-            X_shuffled = X[indices]
-            y_shuffled = y[indices]
-        else:
-            X_shuffled = X
-            y_shuffled = y
-        
-        # Mini-batch training
-        for i in range(0, n_samples, batch_size):
-            X_batch = X_shuffled[i:i + batch_size]
-            y_batch = y_shuffled[i:i + batch_size]
-            
-            # Forward pass
-            y_pred = model.forward(X_batch, training=True)
-            loss.forward(y_batch, y_pred)
-            
-            # Backward pass
-            dA = loss.backward()
-            model.backward(dA)
-            
-            # Update parameters
+    """Train a binary classifier and restore the parameters selected on validation."""
+    loss_fn = loss if loss_fn is None else loss_fn
+    if loss_fn is None:
+        raise ValueError("training requires a loss")
+    if X is None or y is None or optimizer is None:
+        raise ValueError("training requires features, labels and an optimizer")
+    if not len(X) or len(X) != len(y):
+        raise ValueError("training features and labels must have the same positive length")
+    if (X_val is None) != (y_val is None) or (
+        X_val is not None and (not len(X_val) or len(X_val) != len(y_val))
+    ):
+        raise ValueError("validation features and labels must have the same positive length")
+    if epochs < 1 or batch_size < 1 or (eval_batch_size is not None and eval_batch_size < 1):
+        raise ValueError("epochs and batch sizes must be positive")
+    if early_stopping is not None and early_stopping < 1:
+        raise ValueError("early_stopping must be positive")
+    if selection_metric not in {"val_loss", "val_accuracy", "val_macro_f1"}:
+        raise ValueError("unsupported validation selection metric")
+
+    backend = model.backend
+    X, y = backend.asarray(X), backend.asarray(y)
+    if X_val is not None:
+        X_val, y_val = backend.asarray(X_val), backend.asarray(y_val)
+    rng = np.random.default_rng(seed)
+    history = TrainingHistory([], selection_metric=selection_metric)
+    best_score = float("-inf")
+    best_parameters = []
+    patience_counter = 0
+
+    for epoch in range(1, epochs + 1):
+        indices = rng.permutation(len(X)) if shuffle else np.arange(len(X))
+        for start in range(0, len(indices), batch_size):
+            batch = backend.asarray(indices[start:start + batch_size], dtype=int)
+            outputs = model.forward(X[batch], training=True)
+            loss_fn.forward(y[batch], outputs)
+            model.backward(loss_fn.backward())
             model.apply_gradients(optimizer)
-        
-        # Evaluate on full dataset
-        y_pred_train = model.predict_proba(X)
-        train_loss = loss.forward(y, y_pred_train)
-        train_acc = np.mean((y_pred_train > 0.5) == (y > 0.5))
-        
-        # Record metrics
-        metrics = EpochMetrics(
-            epoch=epoch + 1,
-            loss=float(train_loss),
-            accuracy=float(train_acc),
-            val_loss=None,
-            val_accuracy=None,
+
+        train_loss, train_accuracy, _ = _evaluate_binary_in_batches(
+            model, loss_fn, X, y, eval_batch_size
         )
-        history.append(metrics)
-        
-        # Print progress
-        if verbose and (epoch + 1) % 100 == 0:
-            print(f"Epoch {epoch + 1}/{epochs} - loss: {train_loss:.4f} - acc: {train_acc:.4f}")
-    
-    return TrainingHistory(epochs=history)
+        metrics = EpochMetrics(epoch, train_loss, train_accuracy)
+        history.epochs.append(metrics)
+        if X_val is None:
+            continue
+
+        metrics.val_loss, metrics.val_accuracy, metrics.val_macro_f1 = _evaluate_binary_in_batches(
+            model, loss_fn, X_val, y_val, eval_batch_size,
+            macro_f1=selection_metric == "val_macro_f1",
+        )
+        score = getattr(metrics, selection_metric)
+        if selection_metric == "val_loss":
+            score = -score
+        if score > best_score:
+            best_score = score
+            best_parameters = [
+                (layer, layer.W.copy(), layer.b.copy())
+                for layer in model.layers if isinstance(layer, Dense)
+            ]
+            patience_counter = 0
+        else:
+            patience_counter += 1
+
+        if verbose and epoch % 10 == 0:
+            print(f"Epoch {epoch}/{epochs} - loss: {train_loss:.4f} - val_loss: {metrics.val_loss:.4f}", flush=True)
+        if early_stopping is not None and patience_counter >= early_stopping:
+            break
+
+    for layer, weights, biases in best_parameters:
+        layer.W, layer.b = weights, biases
+    return history

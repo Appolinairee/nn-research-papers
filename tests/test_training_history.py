@@ -30,7 +30,7 @@ def test_history_best_epoch_uses_validation_loss():
         ]
     )
 
-    assert history.best_epoch == 1
+    assert history.best_epoch().epoch == 1
 
 
 def test_training_loss_includes_regularization_penalty():

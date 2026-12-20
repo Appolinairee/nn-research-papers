@@ -1,10 +1,5 @@
-"""CNN-specific layers.
+from .conv1d import Conv1D
+from .maxpool1d import MaxPool1D
+from .reshape import ExpandDims, Flatten
 
-TODO: Implement:
-- Conv1D: 1D Convolutional layer for sequential data
-- MaxPool1D: 1D Max pooling layer
-- Flatten: Flatten multidimensional input to 1D
-- BatchNorm1D: Batch normalization for 1D data
-"""
-
-__all__ = []
+__all__ = ["Conv1D", "MaxPool1D", "Flatten", "ExpandDims"]

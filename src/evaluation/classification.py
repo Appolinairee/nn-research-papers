@@ -6,7 +6,6 @@ import numpy as np
 
 from src.core.types import Array
 from src.nn.losses.multiclass_cross_entropy import MulticlassCrossEntropy
-from src.evaluation.metrics import multiclass_accuracy
 from src.nn.models.sequential import Sequential
 
 
@@ -50,6 +49,10 @@ def classification_report(
             model.backend.to_host(model.predict_proba(X[start : start + batch_size]))
         )
     y_pred = np.concatenate(predictions).argmax(axis=1)
+    return report_from_predictions(y_true, y_pred, class_count)
+
+
+def report_from_predictions(y_true: np.ndarray, y_pred: np.ndarray, class_count: int) -> ClassificationReport:
     matrix = np.zeros((class_count, class_count), dtype=int)
     np.add.at(matrix, (y_true, y_pred), 1)
     true_positive = np.diag(matrix).astype(float)
@@ -99,21 +102,19 @@ def evaluate_multiclass(
     y = model.backend.asarray(y)
     batch_size = len(X) if batch_size is None else batch_size
     total_loss = 0.0
-    total_correct = 0.0
+    total_correct = 0
+    xp = model.backend.xp
+    predict = model.predict_logits if getattr(loss, "from_logits", False) else model.predict_proba
 
     for start in range(0, len(X), batch_size):
         end = start + batch_size
-        predictions = model.predict_proba(X[start:end])
+        predictions = predict(X[start:end])
         current_size = min(end, len(X)) - start
         total_loss += loss.forward(
             y[start:end], predictions
         ) * current_size
-        total_correct += (
-            multiclass_accuracy(
-                y[start:end], predictions, backend=model.backend
-            )
-            * current_size
-        )
+        correct = xp.argmax(y[start:end], axis=1) == xp.argmax(predictions, axis=1)
+        total_correct += model.backend.scalar(xp.sum(correct))
 
     sample_count = len(X)
     return ClassificationMetrics(

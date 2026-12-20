@@ -129,3 +129,11 @@
 1. Optimisations performance
 2. Features avancées (checkpointing, ensembles)
 3. Support GPU complet
+
+
+
+
+To add by me
+
+Gradient boosting + évaluation : 
+la baseline manquante du papier, plus les fonctions communes (métriques, SMOTE, tableaux).

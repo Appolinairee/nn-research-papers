@@ -24,3 +24,13 @@ def test_multiclass_cross_entropy_backward_matches_closed_form():
 
     expected = -(y_true / y_pred) / len(y_true)
     np.testing.assert_allclose(grad, expected)
+
+
+def test_logits_cross_entropy_preserves_gradient_for_confident_errors():
+    loss = MulticlassCrossEntropy(from_logits=True)
+    y_true = np.array([[1.0, 0.0]])
+    logits = np.array([[0.0, 1000.0]])
+
+    np.testing.assert_allclose(loss.forward(y_true, logits), 1000.0)
+    np.testing.assert_allclose(loss.backward(), [[-1.0, 1.0]])
+    np.testing.assert_allclose(loss.forward(y_true, logits + 5000.0), 1000.0)

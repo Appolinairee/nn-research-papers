@@ -36,8 +36,8 @@ env/
 *.swo
 
 # Data & Models
-data/
-models/
+/data/
+/models/
 *.pkl
 *.h5
 *.pth

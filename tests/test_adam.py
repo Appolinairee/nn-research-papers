@@ -23,8 +23,8 @@ def test_adam_keeps_state_separate_for_each_parameter():
     first_param = np.array([1.0])
     second_param = np.array([1.0])
 
-    first = optim.step(first_param, np.array([1.0]))
-    second = optim.step(second_param, np.array([2.0]))
+    first = optim.step(first_param, np.array([1.0]), param_id="first")
+    second = optim.step(second_param, np.array([2.0]), param_id="second")
 
     np.testing.assert_allclose(first, np.array([0.999]))
     np.testing.assert_allclose(second, np.array([0.999]))

@@ -1,5 +1,5 @@
 from src.nn.activations import Dropout, ReLU, Softmax
-from src.experiments.nsl_kdd import (
+from src.nn.experiments.nsl_kdd import (
     NSLKDDModelConfig,
     build_nsl_kdd_cross_entropy,
     build_nsl_kdd_loss,
@@ -7,9 +7,9 @@ from src.experiments.nsl_kdd import (
 )
 from src.nn.losses import MulticlassCrossEntropy
 from src.nn.layers import Dense
-from src.experiments.nsl_kdd import build_nsl_kdd_losses
+from src.nn.experiments.nsl_kdd import build_nsl_kdd_losses
 from src.nn.losses import MulticlassFocalLoss
-from src.experiments.nsl_kdd import extract_penultimate_activation
+from src.nn.experiments.nsl_kdd import extract_penultimate_activation
 from src.nn.layers import Dense
 from src.nn.activations import ReLU, Softmax
 from src.nn.models import Sequential
@@ -31,11 +31,12 @@ def test_build_nsl_kdd_model_uses_article_architecture():
     assert isinstance(model.layers[-1], Softmax)
 
 
-def test_build_nsl_kdd_loss_uses_article_focal_defaults():
+def test_build_nsl_kdd_loss_uses_unweighted_focal_defaults():
     loss = build_nsl_kdd_loss(NSLKDDModelConfig())
 
     assert loss.gamma == 2.0
-    assert loss.alpha == 0.25
+    assert loss.alpha == 1.0
+    assert loss.from_logits
 
 
 def test_build_nsl_kdd_cross_entropy_returns_reference_loss():
@@ -66,7 +67,7 @@ def test_extract_penultimate_activation_returns_output_before_last_dense():
 
 
 def test_colab_notebook_uses_available_public_comparison_api():
-    notebook_path = Path("notebooks/colab/nsl_kdd_focal_loss_mlp.ipynb")
+    notebook_path = Path("notebooks/nsl_kdd_focal_loss_mlp.ipynb")
     notebook = json.loads(notebook_path.read_text())
 
     sources = [
@@ -80,3 +81,41 @@ def test_colab_notebook_uses_available_public_comparison_api():
     assert "extract_penultimate_activation" not in source_text
     for source in sources:
         compile(source, str(notebook_path), "exec")
+
+
+def test_paired_training_restores_best_macro_f1_and_accepts_a_weighted_run():
+    from src.data.nsl_kdd import NSLKDDData
+    from src.evaluation.classification import classification_report
+    from src.nn.experiments import run_nsl_kdd_comparison
+
+    y = np.repeat(np.eye(5), 4, axis=0)
+    X = y.copy()
+    data = NSLKDDData(
+        X, X, X, y, y, y, y.argmax(axis=1), y.argmax(axis=1), y.argmax(axis=1),
+        tuple(f"feature_{i}" for i in range(X.shape[1])),
+    )
+    # Gamma zero gives identical paired trajectories even with dropout.
+    config = NSLKDDModelConfig(
+        architecture=[7], focal_gamma=0.0, dropout_rate=0.2, epochs=10,
+        batch_size=4, learning_rate=0.04, early_stopping=3,
+    )
+    comparison = run_nsl_kdd_comparison(
+        data=data, config=config, seed=42, focal_class_weights=(1.0, 1.0, 1.0, 1.0, 2.0),
+        verbose=False,
+    )
+    assert set(comparison) == {
+        "cross_entropy", "focal_loss", "weighted_cross_entropy", "weighted_focal_loss"
+    }
+    np.testing.assert_allclose(
+        comparison["weighted_cross_entropy"].probabilities,
+        comparison["weighted_focal_loss"].probabilities,
+    )
+    cross_entropy = comparison["cross_entropy"]
+    focal_loss = comparison["focal_loss"]
+    np.testing.assert_allclose(cross_entropy.probabilities, focal_loss.probabilities)
+    for result in comparison.values():
+        assert result.report.confusion_matrix.sum() == len(X)
+        best_epoch = result.history.best_epoch()
+        assert best_epoch.val_macro_f1 == max(epoch.val_macro_f1 for epoch in result.history)
+        observed = classification_report(result.model, X, y, class_count=5).macro_f1
+        assert observed == best_epoch.val_macro_f1

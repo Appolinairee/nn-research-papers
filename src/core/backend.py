@@ -10,12 +10,13 @@ import numpy as np
 class NumpyBackend:
     xp: Any = np
     is_gpu: bool = False
+    float_dtype: Any = float
 
-    def asarray(self, value: Any, dtype: Any = float) -> Any:
-        return self.xp.asarray(value, dtype=dtype)
+    def asarray(self, value: Any, dtype: Any = None) -> Any:
+        return self.xp.asarray(value, dtype=self.float_dtype if dtype is None else dtype)
 
-    def zeros(self, shape: Any, dtype: Any = float) -> Any:
-        return self.xp.zeros(shape, dtype=dtype)
+    def zeros(self, shape: Any, dtype: Any = None) -> Any:
+        return self.xp.zeros(shape, dtype=self.float_dtype if dtype is None else dtype)
 
     def zeros_like(self, value: Any) -> Any:
         return self.xp.zeros_like(value)

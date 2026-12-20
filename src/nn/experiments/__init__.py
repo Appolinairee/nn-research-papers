@@ -1,8 +1,13 @@
 """Experiment configurations and runners."""
 
-from .nsl_kdd import NSLKDDModelConfig, run_nsl_kdd_comparison
+from .gbdt_baseline import GBDTResult, run_gbdt, run_gbdt_comparison
+from .nsl_kdd import NSLKDDModelConfig, run_nsl_kdd_binary_comparison, run_nsl_kdd_comparison
 
 __all__ = [
+    "GBDTResult",
     "NSLKDDModelConfig",
+    "run_gbdt",
+    "run_gbdt_comparison",
+    "run_nsl_kdd_binary_comparison",
     "run_nsl_kdd_comparison",
 ]

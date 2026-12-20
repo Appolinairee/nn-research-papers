@@ -22,6 +22,10 @@ class ReduceLROnPlateau:
     best_loss: float | None = None
     counter: int = 0
     
+    def __post_init__(self) -> None:
+        if not 0 < self.factor < 1 or self.patience < 1 or self.min_lr < 0:
+            raise ValueError("expected 0 < factor < 1, positive patience and non-negative min_lr")
+
     def step(self, current_loss: float, optimizer) -> None:
         """Update learning rate based on current loss.
         

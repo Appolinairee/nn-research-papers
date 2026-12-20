@@ -1,12 +1,5 @@
-"""Convolutional Neural Network (CNN) components.
+"""Convolutional Neural Network (CNN) components."""
 
-This module will contain CNN-specific layers and utilities:
-- Conv1D
-- MaxPool1D
-- Flatten
-- BatchNormalization
-"""
+from .layers import Conv1D, ExpandDims, Flatten, MaxPool1D
 
-# TODO: Implement CNN layers
-
-__all__ = []
+__all__ = ["Conv1D", "ExpandDims", "Flatten", "MaxPool1D"]

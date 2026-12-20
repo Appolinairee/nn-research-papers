@@ -39,3 +39,34 @@ def test_multiclass_focal_loss_backward_matches_finite_difference():
             ) / (2 * epsilon)
 
     np.testing.assert_allclose(gradient, numerical, rtol=1e-5, atol=1e-6)
+
+
+def test_logits_focal_matches_cross_entropy_when_gamma_is_zero():
+    from src.nn.losses import MulticlassCrossEntropy
+
+    targets = np.array([[1.0, 0.0], [0.25, 0.75]])
+    logits = np.array([[-1000.0, 0.0], [4.0, 1.0]])
+    focal = MulticlassFocalLoss(gamma=0.0, alpha=1.0, from_logits=True)
+    cross_entropy = MulticlassCrossEntropy(from_logits=True)
+
+    np.testing.assert_allclose(focal.forward(targets, logits), cross_entropy.forward(targets, logits))
+    np.testing.assert_allclose(focal.backward(), cross_entropy.backward())
+
+
+def test_weighted_logits_focal_gradient_matches_finite_differences():
+    loss = MulticlassFocalLoss(
+        gamma=2.0, alpha=1.0, from_logits=True, class_weights=(0.4, 3.0)
+    )
+    targets = np.eye(2)
+    logits = np.array([[0.0, 1000.0], [0.3, -0.2]])
+    loss.forward(targets, logits)
+    analytical = loss.backward()
+    numerical = np.empty_like(logits)
+    for index in np.ndindex(logits.shape):
+        step = np.zeros_like(logits)
+        step[index] = 1e-5
+        numerical[index] = (
+            loss.forward(targets, logits + step) - loss.forward(targets, logits - step)
+        ) / (2e-5)
+    np.testing.assert_allclose(analytical, numerical, atol=1e-8)
+    np.testing.assert_allclose(analytical[0], [-0.2, 0.2])

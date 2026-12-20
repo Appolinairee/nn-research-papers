@@ -50,3 +50,19 @@ def test_load_nsl_kdd_returns_disjoint_preprocessed_splits(tmp_path):
     assert data.y_train.shape[1] == data.y_validation.shape[1] == data.y_test.shape[1] == 5
     assert set(data.y_train_idx.tolist()).issubset(range(5))
     assert set(data.y_validation_idx.tolist()).issubset(range(5))
+
+
+def test_load_nsl_kdd_keeps_unknown_categories_binary_and_stratifies(tmp_path):
+    train_path, test_path = _write_balanced_fixture(tmp_path)
+    test_row = _row("normal", 0)
+    test_row[2] = "unseen-service"
+    with test_path.open("w", newline="") as handle:
+        csv.writer(handle).writerow(test_row)
+
+    data = load_nsl_kdd(train_path, test_path, validation_fraction=0.25, seed=42)
+
+    np.testing.assert_array_equal(np.bincount(data.y_validation_idx), [1] * 5)
+    np.testing.assert_array_equal(np.bincount(data.y_train_idx), [3] * 5)
+    unknown = data.feature_names.index("service=<unknown>")
+    np.testing.assert_array_equal(data.X_train[:, unknown], 0.0)
+    assert data.X_test[0, unknown] == 1.0

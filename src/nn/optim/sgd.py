@@ -1,8 +1,8 @@
 """Stochastic Gradient Descent optimizer."""
 
 from dataclasses import dataclass, field
-
-import numpy as np
+from math import isfinite
+from collections.abc import Hashable
 
 from src.core.types import Array
 
@@ -32,9 +32,15 @@ class SGD:
     """
     lr: float = 0.01
     momentum: float = 0.0
-    velocity: dict[str, Array] = field(default_factory=dict, repr=False)
+    velocity: dict[Hashable, Array] = field(default_factory=dict, repr=False)
     
-    def step(self, w: Array, grad: Array, param_id: str = "default") -> Array:
+    def __post_init__(self) -> None:
+        if not isfinite(self.lr) or self.lr < 0:
+            raise ValueError("lr must be finite and non-negative")
+        if not 0 <= self.momentum < 1:
+            raise ValueError("momentum must be in [0, 1)")
+
+    def step(self, w: Array, grad: Array, param_id: Hashable = "default") -> Array:
         """Apply SGD update with momentum.
         
         Args:
@@ -48,12 +54,7 @@ class SGD:
         if self.momentum == 0.0:
             return sgd_step(w, grad, self.lr)
         
-        # Initialize velocity if needed
-        if param_id not in self.velocity:
-            self.velocity[param_id] = np.zeros_like(w)
-        
-        # Update velocity: v = momentum * v + lr * grad
-        self.velocity[param_id] = self.momentum * self.velocity[param_id] + self.lr * grad
-        
-        # Update parameters: w = w - v
-        return w - self.velocity[param_id]
+        previous = self.velocity.get(param_id, 0.0)
+        velocity = self.momentum * previous + (1.0 - self.momentum) * grad
+        self.velocity[param_id] = velocity
+        return sgd_step(w, velocity, self.lr)

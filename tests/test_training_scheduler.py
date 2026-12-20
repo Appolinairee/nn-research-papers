@@ -45,7 +45,7 @@ def test_training_uses_optimizer_state_for_momentum():
         batch_size=2,
     )
 
-    assert len(optimizer._velocities) == 2
+    assert len(optimizer.velocity) == 2
 
 
 def test_training_evaluates_in_batches():
