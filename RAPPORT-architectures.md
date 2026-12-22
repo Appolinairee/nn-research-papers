@@ -15,7 +15,7 @@ Trois mots reviennent partout :
 - **Séparés** : les 3 graines d'une variante sont toutes au-dessus (ou toutes en dessous) des 3 graines de l'autre. Sinon, l'écart est « dans le bruit » : le hasard de l'entraînement suffit à l'expliquer.
 
 1. **La Focal Loss ne bat la CE de façon nette que dans un seul cadre : UNSW-NB15 en binaire.** Sur 24 cas comparés (2 jeux × 2 tâches × 6 réseaux), elle est nettement au-dessus dans 4 cas, tous là (+2,7 à +4,4 points de F1 macro), nettement en dessous dans 1, et dans le bruit des graines dans les 19 autres. Sur NSL-KDD : jamais.
-2. **Hypothèse, essai témoin pas encore fait : ce gain viendrait d'un déplacement du seuil de décision plutôt que de γ.** En UNSW-NB15, les attaques font 68 % de l'entraînement et 55 % du test. La Focal Loss de l'article donne 3 fois plus de poids au trafic normal (α), et les fausses alertes passent de 27 % à 15 ou 16 %. La correction après coup, qui ne demande aucun entraînement, fait presque aussi bien (15 à 18 %) ; son F1 macro est à 1 point près de celui de la Focal Loss pour 3 réseaux sur 6, et meilleur pour les 3 autres. Le témoin qui tranchera : la même perte avec α mais sans γ.
+2. **Ce gain vient de α, pas de γ (vérifié par un essai témoin).** En UNSW-NB15, les attaques font 68 % de l'entraînement et 55 % du test. La Focal Loss de l'article donne 3 fois plus de poids au trafic normal (α), et les fausses alertes passent de 27 % à 15 ou 18 %. La même perte avec α mais sans γ donne le même F1 macro (88,9 contre 88,8 pour dnn3, à moins d'un point pour dnn2) : γ n'ajoute rien. La correction après coup, qui ne demande aucun entraînement, fait aussi bien (89,1 à 89,4).
 3. **L'article ne montre pas non plus que la Focal Loss gagne.** Dans ses propres tableaux 6 et 7, la Focal Loss bat la CE en exactitude dans 16 cas sur 36 seulement. Son texte dit que la Focal Loss « outperformed DNN CE by a maximum of 5% in three layers using the Bot-IoT dataset » (p. 10), alors que son tableau 6 donne, pour dnn3 en binaire sur Bot-IoT, une perte de 3 points (CE 78,4 %, Focal Loss 75,3 %) et, en multiclasse, un gain de 0,05 point.
 4. **La profondeur et les couches de convolution n'apportent presque rien.** Sur NSL-KDD, le plus petit réseau (dnn1) fait aussi bien que les autres, beaucoup plus vite. Sur UNSW-NB15, les CNN à 2 et 3 couches gagnent environ 1,5 point en binaire et perdent un peu en multiclasse. Les CNN coûtent 10 à 45 fois plus de temps de calcul que les DNN.
 5. **Sur NSL-KDD, deux obstacles pèsent autant l'un que l'autre : les attaques jamais vues et les attaques R2L.** Le même réseau détecte 76 à 85 % des attaques d'un type vu à l'entraînement, et 34 à 49 % des attaques d'un type jamais vu. Environ la moitié des attaques ratées sont d'un type jamais vu ; l'autre moitié est surtout faite d'attaques R2L (prise de contrôle à distance) pourtant d'un type connu. Aucune fonction de coût ne comble l'écart sur les types jamais vus.
@@ -117,7 +117,25 @@ F1 macro moyen sur toutes les fonctions de coût :
 | cnn2 | 25,9 | 14,9 | 19,1 | 15,3 |
 | cnn3 | 25,4 | 15,1 | 20,9 | 16,2 |
 
-- La Focal Loss de l'article donne au trafic normal un poids de 0,75 et aux attaques un poids de 0,25 (son α). Hypothèse : c'est ce poids, plus que γ, qui pousse le réseau vers « normal ». Elle est compatible avec les chiffres, mais aucun essai ne change encore γ seul. Le témoin prévu : la même perte avec α et γ = 0 (`MODE = "temoin"` dans `notebooks/architectures.py`).
+- La Focal Loss de l'article donne au trafic normal un poids de 0,75 et aux attaques un poids de 0,25 (son α). C'est ce poids, et non γ, qui pousse le réseau vers « normal ». L'essai témoin ci-dessous le montre.
+
+**Essai témoin : α sans γ.** Perte `ce_alpha` : les poids α de l'article, avec γ = 0. Seul γ la sépare de la Focal Loss. Lancé le 22/12 sur la carte graphique locale (RTX 3050), avec la CE et la Focal Loss refaites à côté pour comparer sur la même machine. F1 macro, en %, par graine :
+
+| Réseau | Graine | ce | ce_alpha (α, γ = 0) | focale (α, γ = 2) | ce_ajustee |
+|---|---|---|---|---|---|
+| dnn2 | 0 | 86,4 | 89,0 | 89,0 | 89,8 |
+| dnn2 | 1 | 84,9 | 86,9 | 89,0 | 88,7 |
+| dnn2 | 2 | 85,7 | 88,3 | 88,4 | 88,8 |
+| dnn3 | 0 | 85,8 | 88,9 | 89,4 | 89,2 |
+| dnn3 | 1 | 85,7 | 89,2 | 88,9 | 89,2 |
+| dnn3 | 2 | 86,4 | 88,7 | 88,3 | 90,0 |
+| **Moyenne dnn2** | | 85,7 | 88,0 | 88,8 | 89,1 |
+| **Moyenne dnn3** | | 85,9 | 88,9 | 88,8 | 89,4 |
+
+- **ce_alpha contre ce** : séparés pour les deux réseaux (les 3 graines de ce_alpha au-dessus des 3 de la CE). α seul fait tout le gain.
+- **focale contre ce_alpha** : dans le bruit pour les deux réseaux. γ n'ajoute rien de mesurable.
+- Fausses alertes : 27,2 % (ce), 17,8 à 19,0 % (ce_alpha), 17,9 à 18,2 % (focale).
+- Sur cette machine, la CE et la Focal Loss ne redonnent pas exactement les chiffres de Kaggle (écart de 0 à 0,7 point en moyenne) : la carte graphique et les versions de PyTorch et de scikit-learn diffèrent. Les écarts restent plus petits que le bruit des graines, et la comparaison se fait sur la même machine.
 - La correction après coup obtient presque le même effet sans réentraîner. Son F1 macro reste à moins d'un point de celui de la Focal Loss pour dnn3, cnn2 et cnn3, et il le dépasse pour dnn1, dnn2 et cnn1.
 - Le 18/12, on avait déjà vu ce +3,7 sur dnn3. La grille montre un effet net dès 2 couches. À 1 couche, c'est non concluant : +1,5 non séparé pour dnn1, et une graine ratée pour cnn1. C'est le seul endroit où « la profondeur aide la Focal Loss » se vérifie en partie.
 - Une graine de cnn1 avec la Focal Loss a mal convergé (écart type 7,6 points) : c'est le seul échec d'entraînement visible de la grille. Sans elle, la Focal Loss vaudrait environ 87,5 pour cnn1, contre 85,2 pour la CE.
@@ -192,7 +210,7 @@ Le réseau dnn3, avec les mêmes graines, redonne exactement les F1 macro de l'e
 
 Ce qui a de la valeur, d'après nos résultats :
 1. **Mesurer le hasard avant de conclure.** L'article compare des écarts de 1 à 3 points sur une exécution. Nos graines varient d'autant. C'est la critique la plus solide qu'on peut faire.
-2. **Le déséquilibre se traite mieux par le choix du point de fonctionnement que par γ.** Le seul gain net de la Focal Loss (UNSW-NB15 binaire) s'accompagne d'un déplacement du seuil de décision, probablement dû à son α (témoin à faire). La correction après coup (Menon et al., 2021) obtient presque le même effet sans réentraîner, et elle aide les classes rares de NSL-KDD plus que la Focal Loss.
+2. **Le déséquilibre se traite mieux par le choix du point de fonctionnement que par γ.** Le seul gain net de la Focal Loss (UNSW-NB15 binaire) vient de son α, qui déplace le seuil de décision ; γ n'y ajoute rien (essai témoin). La correction après coup (Menon et al., 2021) obtient presque le même effet sans réentraîner, et elle aide les classes rares de NSL-KDD plus que la Focal Loss.
 3. **Sur NSL-KDD, la moitié des attaques ratées sont d'un type jamais vu.** Aucune fonction de coût ne règle cette part-là. C'est un pont naturel vers le travail du camarade sur les arbres de décision, qui trouve le même phénomène.
 4. **Un réseau plus gros ou convolutif sert peu ici.** Le plus simple fait presque aussi bien, beaucoup plus vite. Le seul gain (1,5 point sur UNSW-NB15 binaire) ne justifie pas un calcul 40 fois plus long.
 
@@ -204,6 +222,7 @@ Ce qui a de la valeur, d'après nos résultats :
 | `kaggle/<jeu>-architectures/`, `kaggle/nslkdd-nouveaute/` | Les notebooks envoyés sur Kaggle. |
 | `resultats/architectures/<jeu>/` | Résultats bruts : `resultats.csv`, `par_classe.csv`, `matrices.json`, `historiques.json`. |
 | `resultats/nouveaute/nslkdd/nouveaute.csv` | Détection par famille, types vus et jamais vus. |
+| `resultats/temoin_alpha/unsw/` | Essai témoin α sans γ (carte graphique locale). |
 | `resultats/ARCHITECTURES.md` | Tous les tableaux agrégés. |
 | `resultats/article_exactitude.csv` | Tableaux 6 et 7 de l'article. |
 | `outils/agreger_architectures.py` | Le script qui produit `ARCHITECTURES.md`. |
