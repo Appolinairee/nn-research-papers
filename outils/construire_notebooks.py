@@ -11,6 +11,7 @@ Trois familles :
 - grille    : tests_classiques.py, MODE grille    -> kaggle/<jeu>/           (CPU)
 - reglage_c : tests_classiques.py, MODE reglage_c -> kaggle/<jeu>-reglage-c/ (CPU)
 - reseau    : reseau.py                           -> kaggle/<jeu>-reseau/    (GPU T4)
+- architectures : architectures.py               -> kaggle/<jeu>-architectures/ (GPU T4)
 Chaque dossier contient son kernel-metadata.json, prêt pour « kaggle kernels push -p <dossier> ».
 
 Avec --py <dossier>, écrit aussi la source assemblée de chaque notebook en .py (essais locaux).
@@ -40,6 +41,9 @@ FAMILLES = {
     "reseau": {"source": "reseau.py", "mode": None, "gpu": True,
                "dossier": "{jeu}-reseau", "nom": "reseau-{jeu}",
                "slug": "reseau-{slug}", "titre": "Reseau {titre}"},
+    "architectures": {"source": "architectures.py", "mode": None, "gpu": True,
+                      "dossier": "{jeu}-architectures", "nom": "architectures-{jeu}",
+                      "slug": "architectures-{slug}", "titre": "Architectures {titre}"},
 }
 
 
