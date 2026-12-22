@@ -1,11 +1,11 @@
 # Rapport : profondeur, architecture et Focal Loss, confrontés à l'article
 
-Projet scientifique S7, groupe 40. Expériences lancées dans la nuit du 21 au 22/12/2026, analysées le 22/12.
+Projet scientifique S7, groupe 40. Expériences lancées dans la nuit du 21 au 22/12/2026 (NSL-KDD, UNSW-NB15) et le matin du 22/12 (Bot-IoT), analysées le 22/12.
 Tous les chiffres : `resultats/ARCHITECTURES.md` (produit par `outils/agreger_architectures.py`).
 Tableaux 6 et 7 de l'article, recopiés : `resultats/article_exactitude.csv`.
 Rapports précédents : `RAPPORT-tests-classiques.md` (modèles classiques), `RAPPORT-complements.md` (réseau, plan 2 × 2).
 
-> **État :** NSL-KDD et UNSW-NB15 sont complets. Bot-IoT n'a pas été lancé (section 7).
+> **État :** NSL-KDD et UNSW-NB15 sont complets. Bot-IoT est fait avec les 3 DNN seulement : les CNN y sont trop lents (section 7).
 
 ## 1. En bref
 
@@ -14,13 +14,14 @@ Trois mots reviennent partout :
 - **Graine** : le nombre qui fixe le hasard d'un entraînement (poids de départ, ordre des lots). Chaque case est entraînée avec 3 graines.
 - **Séparés** : les 3 graines d'une variante sont toutes au-dessus (ou toutes en dessous) des 3 graines de l'autre. Sinon, l'écart est « dans le bruit » : le hasard de l'entraînement suffit à l'expliquer.
 
-1. **La Focal Loss ne bat la CE de façon nette que dans un seul cadre : UNSW-NB15 en binaire.** Sur 24 cas comparés (2 jeux × 2 tâches × 6 réseaux), elle est nettement au-dessus dans 4 cas, tous là (+2,7 à +4,4 points de F1 macro), nettement en dessous dans 1, et dans le bruit des graines dans les 19 autres. Sur NSL-KDD : jamais.
+1. **La Focal Loss ne bat la CE de façon nette que dans un seul cadre : UNSW-NB15 en binaire.** Sur 30 cas comparés (NSL-KDD et UNSW-NB15 : 2 tâches × 6 réseaux ; Bot-IoT : 2 tâches × 3 DNN), elle est nettement au-dessus dans 4 cas, tous là (+2,7 à +4,4 points de F1 macro), nettement en dessous dans 1, et dans le bruit des graines dans les 25 autres. Sur NSL-KDD et Bot-IoT : jamais.
 2. **Ce gain vient de α, pas de γ (vérifié par un essai témoin).** En UNSW-NB15, les attaques font 68 % de l'entraînement et 55 % du test. La Focal Loss de l'article donne 3 fois plus de poids au trafic normal (α), et les fausses alertes passent de 27 % à 15 ou 18 %. La même perte avec α mais sans γ donne le même F1 macro (88,9 contre 88,8 pour dnn3, à moins d'un point pour dnn2) : γ n'ajoute rien. La correction après coup, qui ne demande aucun entraînement, fait aussi bien (89,1 à 89,4).
 3. **L'article ne montre pas non plus que la Focal Loss gagne.** Dans ses propres tableaux 6 et 7, la Focal Loss bat la CE en exactitude dans 16 cas sur 36 seulement. Son texte dit que la Focal Loss « outperformed DNN CE by a maximum of 5% in three layers using the Bot-IoT dataset » (p. 10), alors que son tableau 6 donne, pour dnn3 en binaire sur Bot-IoT, une perte de 3 points (CE 78,4 %, Focal Loss 75,3 %) et, en multiclasse, un gain de 0,05 point.
 4. **La profondeur et les couches de convolution n'apportent presque rien.** Sur NSL-KDD, le plus petit réseau (dnn1) fait aussi bien que les autres, beaucoup plus vite. Sur UNSW-NB15, les CNN à 2 et 3 couches gagnent environ 1,5 point en binaire et perdent un peu en multiclasse. Les CNN coûtent 10 à 45 fois plus de temps de calcul que les DNN.
 5. **Sur NSL-KDD, deux obstacles pèsent autant l'un que l'autre : les attaques jamais vues et les attaques R2L.** Le même réseau détecte 76 à 85 % des attaques d'un type vu à l'entraînement, et 34 à 49 % des attaques d'un type jamais vu. Environ la moitié des attaques ratées sont d'un type jamais vu ; l'autre moitié est surtout faite d'attaques R2L (prise de contrôle à distance) pourtant d'un type connu. Aucune fonction de coût ne comble l'écart sur les types jamais vus.
 6. **Ce qui aide vraiment les classes rares coûte zéro entraînement : corriger les scores après coup** (« CE ajustée »). En multiclasse, elle fait passer la détection des attaques R2L vues de 13 à 44 %, et celle des U2R vues de 49 à 77 %. Le prix : plus de fausses alertes (5,8 % contre 4,0 % pour dnn3), et un F1 macro qui baisse de 4 points (56 contre 60), parce que les alertes en plus sont souvent fausses. On choisit un autre compromis, on n'obtient pas un meilleur modèle.
-7. **Nos résultats se reproduisent.** Le réseau dnn3 redonne au dixième près les chiffres du 18/12, sur les deux jeux (section 6).
+7. **Sur Bot-IoT, rééquilibrer fait du tort.** Le test y garde le déséquilibre de l'entraînement (99,99 % d'attaques, 95 lignes normales sur 733 705). La CE simple rate environ 17 attaques et lève 7 fausses alertes. La correction après coup supprime ces 7 fausses alertes, mais fait rater environ 2 470 attaques : le F1 macro tombe de 94 à 55. Déplacer le point de fonctionnement n'aide donc que si le test est moins déséquilibré que l'entraînement, comme en UNSW-NB15.
+8. **Nos résultats se reproduisent.** Le réseau dnn3 redonne au dixième près les chiffres du 18/12, sur les trois jeux (section 6).
 
 ## 2. La question posée
 
@@ -60,7 +61,7 @@ Un **réseau convolutif** fait glisser un petit filtre le long des variables d'e
 
 Identique au 18/12 : Adam (écrit à la main et vérifié contre PyTorch), taux 10⁻³, lots de 1 024, jusqu'à 100 epochs avec arrêt après 10 epochs sans progrès du F1 macro de validation, 80 % / 20 % de l'entraînement pour apprendre / valider.
 
-Par jeu : 6 réseaux × 3 fonctions de coût entraînées × 3 graines × 2 tâches = **108 entraînements**, plus 36 évaluations `ce_ajustee` qui ne coûtent rien.
+Par jeu : 6 réseaux × 3 fonctions de coût entraînées × 3 graines × 2 tâches = **108 entraînements**, plus 36 évaluations `ce_ajustee` qui ne coûtent rien. Sur Bot-IoT, 3 réseaux seulement : 54 entraînements et 18 évaluations.
 
 ## 4. Résultats
 
@@ -156,6 +157,42 @@ F1 macro moyen sur toutes les fonctions de coût :
 
 **Temps de calcul.** Un entraînement prend 9 à 14 s pour un DNN, 170 à 600 s pour un CNN. Le run UNSW-NB15 a pris 6 h 41 de GPU, dont environ 6 h 30 pour les CNN.
 
+### 4.4 Bot-IoT (DNN seulement)
+
+**Ce qui rend ce jeu particulier.** Le test compte 733 705 lignes, dont 733 610 attaques, 95 lignes normales et, en multiclasse, 16 vols de données (Theft). Le découpage est stratifié : le test garde exactement les parts de l'entraînement. Une ligne normale vaut donc environ 1 point de rappel sur la classe « normal », et une ligne de vol environ 6 points sur la classe « Theft ». Les chiffres sur ces deux classes sont fragiles.
+
+**F1 macro, moyenne sur 3 graines :**
+
+| Tâche | Réseau | ce | focale | ce_ponderee | ce_ajustee |
+|---|---|---|---|---|---|
+| Binaire | dnn1 | 93,8 | 94,0 | 79,6 | 55,1 |
+| Binaire | dnn2 | **94,4** | **94,6** | 80,9 | 66,7 |
+| Binaire | dnn3 | 93,9 | 93,4 | 75,9 | 54,8 |
+| Multiclasse | dnn1 | 91,5 | 90,9 | 76,5 | 61,0 |
+| Multiclasse | dnn2 | **93,2** | 92,5 | 73,9 | 64,4 |
+| Multiclasse | dnn3 | 92,8 | 91,9 | 77,0 | 69,3 |
+
+- **Focal Loss contre CE : dans le bruit dans les 6 cas** (de −0,9 à +0,3 point).
+- **La profondeur n'aide pas** : dnn2 est en tête de moins d'un point, dans le bruit.
+
+**Pourquoi rééquilibrer fait du tort ici.** Binaire, dnn3, moyenne sur 3 graines :
+
+| Variante | Attaques ratées (sur 733 610) | Fausses alertes (sur 95 normales) |
+|---|---|---|
+| ce | 17 | 7,3 |
+| focale | 19 | 7,7 |
+| ce_ponderee | 176 | 1,0 |
+| ce_ajustee | 2 473 | 0 |
+
+- La correction après coup retire à chaque score le logarithme de la part de sa classe. Ici, la classe « normal » ne pèse que 0,013 % de l'entraînement : le coup de pouce est énorme. Toutes les lignes normales sont retrouvées, mais des milliers d'attaques passent pour du trafic normal.
+- En UNSW-NB15, le même geste aidait, parce que le test y est moins déséquilibré que l'entraînement (55 % d'attaques contre 68 %). Ici, le test a le même déséquilibre que l'entraînement : il n'y a aucun biais à corriger.
+- Ce que la correction après coup optimise, c'est le **rappel macro** (il monte à 99,8 %), pas le F1 macro. Le choix de la mesure décide de ce qui compte comme « mieux ».
+- Même chose en multiclasse : la pondérée et l'ajustée font passer le rappel des vols de données de 71 à 75 % (CE) à 83 à 94 %, mais leur précision sur cette classe tombe de presque 100 % à 2 à 30 %.
+
+**Comparaison avec l'article : impossible en binaire.** Notre exactitude est de 99,99 % pour toutes les variantes, ce qu'un modèle qui répondrait toujours « attaque » obtiendrait aussi. L'article donne 75 à 89 %. Il n'a donc pas utilisé les mêmes données (son total de 3 119 345 lignes ne correspond ni à la version 5 % ni à la version complète). En multiclasse, notre exactitude (97 %) est un peu en dessous de la sienne (98 à 99,8 %).
+
+**Temps de calcul.** 56,8 minutes de GPU pour les 54 entraînements, jusqu'à 80 s pour un entraînement de dnn3.
+
 ## 5. Les attaques jamais vues (NSL-KDD, réseau dnn3)
 
 Le test de NSL-KDD contient des types d'attaques qui n'existent pas dans l'entraînement (par exemple `mscan`, `apache2`, `snmpguess`). Le travail sur les arbres de décision d'un camarade l'avait déjà relevé (16,6 % du test). On a donc séparé, pour chaque famille d'attaques, les lignes d'un type **vu** à l'entraînement et celles d'un type **jamais vu**.
@@ -196,13 +233,15 @@ Ce qu'on lit :
 
 ## 6. Contrôle de reproductibilité
 
-Le réseau dnn3, avec les mêmes graines, redonne exactement les F1 macro de l'expérience du 18/12 (12 cas sur 12, sur les deux jeux, au dixième de point). Le code de la grille et celui du 18/12 calculent donc la même chose.
+Le réseau dnn3, avec les mêmes graines, redonne exactement les F1 macro de l'expérience du 18/12 (18 cas sur 18, sur les trois jeux, au dixième de point). Le code de la grille et celui du 18/12 calculent donc la même chose.
 
 ## 7. Limites et ce qui reste
 
-- **Bot-IoT n'a pas été lancé.** Les CNN sont trop lents sur ses 2,3 millions de lignes d'entraînement (après mise de côté de 20 % pour la validation) : la grille complète aurait dépassé le budget de calcul. Estimations, non mesurées : environ 45 minutes de GPU pour une version réduite aux DNN, environ 9 h sur processeur pour dnn3 seul.
-- **Coût réel en GPU : 9 h 42**, mesuré dans les journaux Kaggle, au lieu des 5 h fixées au départ (NSL-KDD 2 h 57, UNSW-NB15 6 h 41, attaques jamais vues 3 minutes). L'estimation s'est trompée sur les CNN, 10 à 45 fois plus lents que les DNN. Le quota GPU gratuit de Kaggle est d'environ 30 h par semaine.
-- **La correction après coup utilise les parts de classes de l'entraînement.** Elle aide en UNSW-NB15 binaire parce qu'elle va dans le bon sens (vers une répartition plus équilibrée), pas parce qu'elle connaît le test. Si le test était encore plus déséquilibré que l'entraînement, elle pourrait faire du tort.
+- **Bot-IoT est fait sans les CNN.** Ils sont trop lents sur ses 2,3 millions de lignes d'entraînement (après mise de côté de 20 % pour la validation) : la grille complète aurait dépassé la limite de 12 h d'une session Kaggle.
+- **Bot-IoT n'a que 95 lignes normales et 16 vols de données dans le test.** Une ligne de plus ou de moins bouge le F1 macro de façon visible. Le jeu complet (plus de 70 millions de lignes) aurait plus de lignes rares, mais il est beaucoup plus lourd.
+- **Nous n'utilisons pas les fichiers d'entraînement et de test officiels de Bot-IoT**, absents des copies Kaggle consultées. Notre découpage stratifié 80 / 20 a les mêmes tailles (2 934 817 / 733 705) et les mêmes parts de classes que l'officiel, qui est lui aussi un tirage stratifié 80 / 20.
+- **Coût réel en GPU : 10 h 39**, mesuré dans les journaux Kaggle, au lieu des 5 h fixées au départ (NSL-KDD 2 h 57, UNSW-NB15 6 h 41, attaques jamais vues 3 minutes, Bot-IoT 57 minutes). L'estimation s'est trompée sur les CNN, 10 à 45 fois plus lents que les DNN. Le quota GPU gratuit de Kaggle est d'environ 30 h par semaine.
+- **La correction après coup utilise les parts de classes de l'entraînement.** Elle aide en UNSW-NB15 binaire parce qu'elle va dans le bon sens (vers une répartition plus équilibrée), pas parce qu'elle connaît le test. Quand le test a le même déséquilibre que l'entraînement, elle fait du tort : c'est ce que montre Bot-IoT (section 4.4).
 - **Trois graines** suffisent à voir qu'un écart est dans le bruit. Elles ne suffisent pas à mesurer un petit écart réel (moins d'un point).
 - **Écart avec l'article sur les CNN** : non expliqué, faute de détails dans l'article.
 
@@ -210,7 +249,7 @@ Le réseau dnn3, avec les mêmes graines, redonne exactement les F1 macro de l'e
 
 Ce qui a de la valeur, d'après nos résultats :
 1. **Mesurer le hasard avant de conclure.** L'article compare des écarts de 1 à 3 points sur une exécution. Nos graines varient d'autant. C'est la critique la plus solide qu'on peut faire.
-2. **Le déséquilibre se traite mieux par le choix du point de fonctionnement que par γ.** Le seul gain net de la Focal Loss (UNSW-NB15 binaire) vient de son α, qui déplace le seuil de décision ; γ n'y ajoute rien (essai témoin). La correction après coup (Menon et al., 2021) obtient presque le même effet sans réentraîner, et elle aide les classes rares de NSL-KDD plus que la Focal Loss.
+2. **Le déséquilibre se traite mieux par le choix du point de fonctionnement que par γ.** Le seul gain net de la Focal Loss (UNSW-NB15 binaire) vient de son α, qui déplace le seuil de décision ; γ n'y ajoute rien (essai témoin). La correction après coup (Menon et al., 2021) obtient presque le même effet sans réentraîner, et elle aide les classes rares de NSL-KDD plus que la Focal Loss. Mais ce déplacement n'est utile que si le test est moins déséquilibré que l'entraînement : sur Bot-IoT, il fait rater des milliers d'attaques. La bonne question n'est donc pas « quelle fonction de coût », mais « quelle répartition attend-on en vrai, et quelle erreur coûte le plus cher ».
 3. **Sur NSL-KDD, la moitié des attaques ratées sont d'un type jamais vu.** Aucune fonction de coût ne règle cette part-là. C'est un pont naturel vers le travail du camarade sur les arbres de décision, qui trouve le même phénomène.
 4. **Un réseau plus gros ou convolutif sert peu ici.** Le plus simple fait presque aussi bien, beaucoup plus vite. Le seul gain (1,5 point sur UNSW-NB15 binaire) ne justifie pas un calcul 40 fois plus long.
 
@@ -219,7 +258,7 @@ Ce qui a de la valeur, d'après nos résultats :
 | Fichier | Contenu |
 |---|---|
 | `notebooks/architectures.py` | Le code (grille et mode « attaques jamais vues »). |
-| `kaggle/<jeu>-architectures/`, `kaggle/nslkdd-nouveaute/` | Les notebooks envoyés sur Kaggle. |
+| `kaggle/<jeu>-architectures/`, `kaggle/botiot-architectures-dnn/`, `kaggle/nslkdd-nouveaute/` | Les notebooks envoyés sur Kaggle. |
 | `resultats/architectures/<jeu>/` | Résultats bruts : `resultats.csv`, `par_classe.csv`, `matrices.json`, `historiques.json`. |
 | `resultats/nouveaute/nslkdd/nouveaute.csv` | Détection par famille, types vus et jamais vus. |
 | `resultats/temoin_alpha/unsw/` | Essai témoin α sans γ (carte graphique locale). |

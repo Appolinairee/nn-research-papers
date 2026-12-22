@@ -63,18 +63,19 @@ def main():
         if dj.empty:
             continue
         md += [f"## {nom}", ""]
+        archis = [a for a in ARCHIS if a in set(dj.modele)]
         for tache in ["binaire", "multiclasse"]:
             dt = dj[dj.tache == tache]
             md += [f"### {nom}, {tache}", "", "**F1 macro**", ""]
             lignes = []
-            for a in ARCHIS:
+            for a in archis:
                 da = dt[dt.modele == a]
                 lignes.append([a] + [moy_et(da[da.variante == v].f1_macro) for v in VARIANTES])
             md += [tableau(lignes, ["Réseau"] + VARIANTES), ""]
 
             md += ["**Effet de γ (focale − ce) et comparaison avec l'article**", ""]
             lignes = []
-            for a in ARCHIS:
+            for a in archis:
                 da = dt[dt.modele == a]
                 ce, fo = da[da.variante == "ce"], da[da.variante == "focale"]
                 ref = art[(art.jeu == jeu) & (art.tache == tache) & (art.modele == a)]
@@ -99,7 +100,7 @@ def main():
 
             md += ["**Rééquilibrer pendant l'entraînement ou corriger après coup**", ""]
             lignes = []
-            for a in ARCHIS:
+            for a in archis:
                 da = dt[dt.modele == a]
                 pond, aj = da[da.variante == "ce_ponderee"], da[da.variante == "ce_ajustee"]
                 ce = da[da.variante == "ce"]

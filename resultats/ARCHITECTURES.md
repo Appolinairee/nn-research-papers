@@ -147,16 +147,70 @@ Source : `notebooks/architectures.py`. Valeurs en %, moyenne ± écart type sur 
 | cnn2 | 48.9 / 59.5 / 62.5 | 25.4 / 41.8 / 40.1 | +1.0 | oui, au-dessus |
 | cnn3 | 48.4 / 60.3 / 62.1 | 25.0 / 42.0 / 40.3 | -0.1 | non |
 
+## Bot-IoT
+
+### Bot-IoT, binaire
+
+**F1 macro**
+
+| Réseau | ce | focale | ce_ponderee | ce_ajustee |
+|---|---|---|---|---|
+| dnn1 | 93.8 ± 1.1 | 94.0 ± 0.5 | 79.6 ± 6.5 | 55.1 ± 2.7 |
+| dnn2 | 94.4 ± 1.0 | 94.6 ± 0.8 | 80.9 ± 3.0 | 66.7 ± 13.6 |
+| dnn3 | 93.9 ± 0.5 | 93.4 ± 1.3 | 75.9 ± 2.1 | 54.8 ± 3.1 |
+
+**Effet de γ (focale − ce) et comparaison avec l'article**
+
+| Réseau | Écart F1 macro | Séparés ? | Écart exactitude | Séparés ? | Exactitude ce / focale (nous) | Exactitude ce / focale (article) | Écart article | Étendue des graines ce (exactitude) |
+|---|---|---|---|---|---|---|---|---|
+| dnn1 | +0.2 | non | -0.0 | non | 100.0 / 100.0 | 89.3 / 84.5 | -4.8 | 0.0 |
+| dnn2 | +0.3 | non | +0.0 | non | 100.0 / 100.0 | 78.1 / 79.5 | +1.4 | 0.0 |
+| dnn3 | -0.5 | non | -0.0 | non | 100.0 / 100.0 | 78.4 / 75.3 | -3.1 | 0.0 |
+
+**Rééquilibrer pendant l'entraînement ou corriger après coup**
+
+| Réseau | Rappel macro ce / pondérée / ajustée | Fausses alertes ce / pondérée / ajustée | F1 macro ajustée − pondérée | Séparés ? |
+|---|---|---|---|---|
+| dnn1 | 92.8 / 100.0 / 99.9 | 14.4 / 0.0 / 0.0 | -24.5 | oui, en dessous |
+| dnn2 | 96.1 / 100.0 / 100.0 | 7.7 / 0.0 / 0.0 | -14.3 | non |
+| dnn3 | 96.1 / 99.5 / 99.8 | 7.7 / 1.1 / 0.0 | -21.0 | oui, en dessous |
+
+### Bot-IoT, multiclasse
+
+**F1 macro**
+
+| Réseau | ce | focale | ce_ponderee | ce_ajustee |
+|---|---|---|---|---|
+| dnn1 | 91.5 ± 0.7 | 90.9 ± 0.5 | 76.5 ± 3.8 | 61.0 ± 1.7 |
+| dnn2 | 93.2 ± 0.1 | 92.5 ± 1.1 | 73.9 ± 3.5 | 64.4 ± 1.3 |
+| dnn3 | 92.8 ± 1.3 | 91.9 ± 1.2 | 77.0 ± 1.9 | 69.3 ± 4.0 |
+
+**Effet de γ (focale − ce) et comparaison avec l'article**
+
+| Réseau | Écart F1 macro | Séparés ? | Écart exactitude | Séparés ? | Exactitude ce / focale (nous) | Exactitude ce / focale (article) | Écart article | Étendue des graines ce (exactitude) |
+|---|---|---|---|---|---|---|---|---|
+| dnn1 | -0.6 | non | -0.2 | non | 97.2 / 96.9 | 98.2 / 98.6 | +0.4 | 0.2 |
+| dnn2 | -0.7 | non | -0.1 | non | 97.7 / 97.5 | 99.7 / 99.7 | +0.0 | 0.1 |
+| dnn3 | -0.9 | non | +0.1 | non | 97.4 / 97.5 | 99.8 / 99.8 | +0.0 | 0.8 |
+
+**Rééquilibrer pendant l'entraînement ou corriger après coup**
+
+| Réseau | Rappel macro ce / pondérée / ajustée | Fausses alertes ce / pondérée / ajustée | F1 macro ajustée − pondérée | Séparés ? |
+|---|---|---|---|---|
+| dnn1 | 89.2 / 96.4 / 95.2 | 15.4 / 0.4 / 3.2 | -15.5 | oui, en dessous |
+| dnn2 | 92.2 / 94.8 / 95.9 | 8.8 / 0.4 / 1.8 | -9.5 | oui, en dessous |
+| dnn3 | 90.7 / 96.7 / 96.4 | 10.5 / 1.4 / 4.2 | -7.7 | oui, en dessous |
+
 ## Synthèse sur toutes les cases
 
-- Cases comparées : 24.
-- La Focal Loss est séparée au-dessus de la CE (F1 macro) dans 4 cases, en dessous dans 1, dans le bruit dans 19.
+- Cases comparées : 30.
+- La Focal Loss est séparée au-dessus de la CE (F1 macro) dans 4 cases, en dessous dans 1, dans le bruit dans 25.
 
 Écart moyen focale − ce (F1 macro, points) selon la profondeur, toutes cases confondues :
 
-- profondeur 1 : +0.20
-- profondeur 2 : +0.76
-- profondeur 3 : +0.91
+- profondeur 1 : +0.12
+- profondeur 2 : +0.56
+- profondeur 3 : +0.59
 
 ## Contrôle : dnn3 contre l'expérience du 18/12 (même réseau, mêmes graines)
 
@@ -174,3 +228,9 @@ Source : `notebooks/architectures.py`. Valeurs en %, moyenne ± écart type sur 
 | UNSW-NB15 | multiclasse | ce | 45.8 | 45.8 |
 | UNSW-NB15 | multiclasse | focale | 45.5 | 45.5 |
 | UNSW-NB15 | multiclasse | ce_ponderee | 42.3 | 42.3 |
+| Bot-IoT | binaire | ce | 93.9 | 93.9 |
+| Bot-IoT | binaire | focale | 93.4 | 93.4 |
+| Bot-IoT | binaire | ce_ponderee | 75.9 | 75.9 |
+| Bot-IoT | multiclasse | ce | 92.8 | 92.8 |
+| Bot-IoT | multiclasse | focale | 91.9 | 91.9 |
+| Bot-IoT | multiclasse | ce_ponderee | 77.0 | 77.0 |
