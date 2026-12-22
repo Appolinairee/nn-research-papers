@@ -1,0 +1,7 @@
+tache,modele,variante,C,Analysis,Backdoor,DoS,Exploits,Fuzzers,Generic,Normal,Reconnaissance,Shellcode,Worms,attaque,normal
+binaire,LinearSVC,ponderation,10.0,,,,,,,,,,,0.9337,0.7034
+binaire,LinearSVC,smote,1.0,,,,,,,,,,,0.9348,0.7062
+binaire,LinearSVC,standard,10.0,,,,,,,,,,,0.9859,0.6009
+multiclasse,LinearSVC,ponderation,1.0,0.5938,0.048,0.4696,0.486,0.6377,0.9624,0.5796,0.6719,0.5979,0.8182,,
+multiclasse,LinearSVC,smote,10.0,0.5913,0.2093,0.1859,0.4569,0.6082,0.9624,0.5762,0.3318,0.8351,0.8182,,
+multiclasse,LinearSVC,standard,10.0,0.0,0.0,0.0729,0.7949,0.6425,0.9624,0.6189,0.6476,0.0026,0.0,,

@@ -1,0 +1,19 @@
+{
+  "jeu": "unsw",
+  "python": "3.11.9",
+  "torch": "2.7.1+cu118",
+  "scikit_learn": "1.8.0",
+  "appareil": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "taille_lot": 1024,
+  "taux": 0.001,
+  "epochs_max": 100,
+  "patience": 10,
+  "gamma": 2.0,
+  "alpha_article": 0.25,
+  "architectures": [
+    "dnn2",
+    "dnn3"
+  ],
+  "duree_totale_s": 489
+}

@@ -1,0 +1,15 @@
+jeu,tache,partie,classe,effectif,part
+nslkdd,binaire,entrainement,normal,67343,0.5345828074269883
+nslkdd,binaire,entrainement,attaque,58630,0.4654171925730117
+nslkdd,binaire,test,attaque,12833,0.5692423704755145
+nslkdd,binaire,test,normal,9711,0.43075762952448543
+nslkdd,multiclasse,entrainement,normal,67343,0.5345828074269883
+nslkdd,multiclasse,entrainement,DoS,45927,0.3645781238836894
+nslkdd,multiclasse,entrainement,Probe,11656,0.09252776388591206
+nslkdd,multiclasse,entrainement,R2L,995,0.007898517936383194
+nslkdd,multiclasse,entrainement,U2R,52,0.00041278686702706137
+nslkdd,multiclasse,test,normal,9711,0.43075762952448543
+nslkdd,multiclasse,test,DoS,7458,0.33081973030518097
+nslkdd,multiclasse,test,R2L,2887,0.12806068133427964
+nslkdd,multiclasse,test,Probe,2421,0.10738999290276792
+nslkdd,multiclasse,test,U2R,67,0.0029719659332860184

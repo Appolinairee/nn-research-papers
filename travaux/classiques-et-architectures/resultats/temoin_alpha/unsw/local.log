@@ -1,0 +1,28 @@
+Python 3.11.9 | scikit-learn 1.8.0
+[info] noms inversés (82332 lignes dans 'training', 175341 dans 'testing') : on rétablit le découpage officiel
+unsw : 175341 lignes d'entraînement, 82332 de test, 42 caractéristiques (1 s)
+binaire : IR = 2
+multiclasse : IR = 431
+Matrice d'entraînement : (175341, 194) | test : (82332, 194)
+Validation : entraînement (140272, 194) | validation (35069, 194)
+Calcul sur : cuda NVIDIA GeForce RTX 3050 6GB Laptop GPU
+Vérifications réussies (écart maximal Adam à la main / PyTorch : 3.5e-15)
+binaire     dnn2 ce           graine=0 | epoch 20/30 | F1 macro test=0.8638 fausses alertes=0.2561 | ajustée : F1=0.8982 | 47 s
+binaire     dnn2 ce           graine=1 | epoch 17/27 | F1 macro test=0.8493 fausses alertes=0.2886 | ajustée : F1=0.8868 | 37 s
+binaire     dnn2 ce           graine=2 | epoch 21/31 | F1 macro test=0.8574 fausses alertes=0.2721 | ajustée : F1=0.8878 | 42 s
+binaire     dnn2 focale       graine=0 | epoch 23/33 | F1 macro test=0.8903 fausses alertes=0.1745 | 24 s
+binaire     dnn2 focale       graine=1 | epoch 19/29 | F1 macro test=0.8895 fausses alertes=0.1776 | 40 s
+binaire     dnn2 focale       graine=2 | epoch 14/24 | F1 macro test=0.8839 fausses alertes=0.1951 | 35 s
+binaire     dnn2 ce_alpha     graine=0 | epoch 23/33 | F1 macro test=0.8897 fausses alertes=0.1744 | 26 s
+binaire     dnn2 ce_alpha     graine=1 | epoch 2/12 | F1 macro test=0.8686 fausses alertes=0.1991 | 6 s
+binaire     dnn2 ce_alpha     graine=2 | epoch 14/24 | F1 macro test=0.8827 fausses alertes=0.1952 | 13 s
+binaire     dnn3 ce           graine=0 | epoch 31/41 | F1 macro test=0.8576 fausses alertes=0.2804 | ajustée : F1=0.8917 | 26 s
+binaire     dnn3 ce           graine=1 | epoch 24/34 | F1 macro test=0.8570 fausses alertes=0.2736 | ajustée : F1=0.8920 | 22 s
+binaire     dnn3 ce           graine=2 | epoch 32/42 | F1 macro test=0.8636 fausses alertes=0.2617 | ajustée : F1=0.8997 | 26 s
+binaire     dnn3 focale       graine=0 | epoch 24/34 | F1 macro test=0.8936 fausses alertes=0.1686 | 22 s
+binaire     dnn3 focale       graine=1 | epoch 19/29 | F1 macro test=0.8886 fausses alertes=0.1756 | 18 s
+binaire     dnn3 focale       graine=2 | epoch 14/24 | F1 macro test=0.8828 fausses alertes=0.1935 | 16 s
+binaire     dnn3 ce_alpha     graine=0 | epoch 32/42 | F1 macro test=0.8892 fausses alertes=0.1789 | 27 s
+binaire     dnn3 ce_alpha     graine=1 | epoch 19/29 | F1 macro test=0.8924 fausses alertes=0.1712 | 19 s
+binaire     dnn3 ce_alpha     graine=2 | epoch 14/24 | F1 macro test=0.8868 fausses alertes=0.1835 | 15 s
+Terminé en 8.1 min. Fichiers dans sortie-temoin/temoin_alpha\unsw

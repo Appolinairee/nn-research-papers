@@ -1,0 +1,54 @@
+[{"stream_name":"stderr","time":7.5535479720000005,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.553587645,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.512326372,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.512351783,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.512357016,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.512361138,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.107725559,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.107756476,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.107761327,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.10776546,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.429856124,"data":"Python 3.13.16 | scikit-learn 1.6.1\n"}
+,{"stream_name":"stdout","time":19.930996954,"data":"[info] plusieurs fichiers pour 'KDDTrain\\+\\.(txt|csv)', on prend le premier : ['/kaggle/input/datasets/hassan06/nslkdd/KDDTrain+.txt', '/kaggle/input/datasets/hassan06/nslkdd/nsl-kdd/KDDTrain+.txt']\n"}
+,{"stream_name":"stdout","time":20.730565824,"data":"[info] plusieurs fichiers pour 'KDDTest\\+\\.(txt|csv)', on prend le premier : ['/kaggle/input/datasets/hassan06/nslkdd/KDDTest+.txt', '/kaggle/input/datasets/hassan06/nslkdd/nsl-kdd/KDDTest+.txt']\n"}
+,{"stream_name":"stdout","time":20.730606904,"data":"nslkdd : 125973 lignes d'entraînement, 22544 de test, 41 caractéristiques (1 s)\n"}
+,{"stream_name":"stdout","time":20.849653895,"data":"binaire : IR = 1\n"}
+,{"stream_name":"stdout","time":20.849680929,"data":"multiclasse : IR = 1 295\n"}
+,{"stream_name":"stdout","time":21.691889732,"data":"Matrice d'entraînement : (125973, 122) | test : (22544, 122)\n"}
+,{"stream_name":"stdout","time":22.255726054,"data":"Validation : entraînement (100778, 122) | validation (25195, 122)\n"}
+,{"stream_name":"stdout","time":22.597229777,"data":"Calcul sur : cuda Tesla T4\n"}
+,{"stream_name":"stdout","time":28.405359241,"data":"Vérifications réussies (écart maximal Adam à la main / PyTorch : 8.3e-15)\n"}
+,{"stream_name":"stdout","time":36.822048345,"data":"binaire     ce               graine=0 | epoch 15/25 | F1 macro test=0.7848 fausses alertes=0.0430 | 8 s\n"}
+,{"stream_name":"stdout","time":45.066111489,"data":"binaire     ce               graine=1 | epoch 19/29 | F1 macro test=0.7845 fausses alertes=0.0464 | 8 s\n"}
+,{"stream_name":"stdout","time":54.484748874,"data":"binaire     ce               graine=2 | epoch 23/33 | F1 macro test=0.7982 fausses alertes=0.0283 | 9 s\n"}
+,{"stream_name":"stdout","time":61.526479569,"data":"binaire     ce_ponderee      graine=0 | epoch 14/24 | F1 macro test=0.7531 fausses alertes=0.0691 | 7 s\n"}
+,{"stream_name":"stdout","time":70.486242742,"data":"binaire     ce_ponderee      graine=1 | epoch 21/31 | F1 macro test=0.7883 fausses alertes=0.0277 | 9 s\n"}
+,{"stream_name":"stdout","time":79.762363298,"data":"binaire     ce_ponderee      graine=2 | epoch 23/33 | F1 macro test=0.7819 fausses alertes=0.0271 | 9 s\n"}
+,{"stream_name":"stdout","time":91.024648398,"data":"binaire     focale           graine=0 | epoch 29/39 | F1 macro test=0.7959 fausses alertes=0.0279 | 11 s\n"}
+,{"stream_name":"stdout","time":99.343961384,"data":"binaire     focale           graine=1 | epoch 19/29 | F1 macro test=0.7848 fausses alertes=0.0486 | 8 s\n"}
+,{"stream_name":"stdout","time":109.320126205,"data":"binaire     focale           graine=2 | epoch 25/35 | F1 macro test=0.7750 fausses alertes=0.0717 | 10 s\n"}
+,{"stream_name":"stdout","time":120.776974998,"data":"binaire     focale_ponderee  graine=0 | epoch 30/40 | F1 macro test=0.7819 fausses alertes=0.0281 | 11 s\n"}
+,{"stream_name":"stdout","time":129.091547206,"data":"binaire     focale_ponderee  graine=1 | epoch 19/29 | F1 macro test=0.7690 fausses alertes=0.0265 | 8 s\n"}
+,{"stream_name":"stdout","time":138.719318047,"data":"binaire     focale_ponderee  graine=2 | epoch 23/33 | F1 macro test=0.7845 fausses alertes=0.0273 | 10 s\n"}
+,{"stream_name":"stdout","time":144.440313023,"data":"multiclasse ce               graine=0 | epoch 10/20 | F1 macro test=0.5981 fausses alertes=0.0443 | 6 s\n"}
+,{"stream_name":"stdout","time":152.651248718,"data":"multiclasse ce               graine=1 | epoch 19/29 | F1 macro test=0.5939 fausses alertes=0.0355 | 8 s\n"}
+,{"stream_name":"stdout","time":158.572245483,"data":"multiclasse ce               graine=2 | epoch 11/21 | F1 macro test=0.6169 fausses alertes=0.0405 | 6 s\n"}
+,{"stream_name":"stdout","time":166.247244324,"data":"multiclasse ce_ponderee      graine=0 | epoch 17/27 | F1 macro test=0.5584 fausses alertes=0.0304 | 8 s\n"}
+,{"stream_name":"stdout","time":173.383315463,"data":"multiclasse ce_ponderee      graine=1 | epoch 15/25 | F1 macro test=0.5699 fausses alertes=0.0318 | 7 s\n"}
+,{"stream_name":"stdout","time":180.972494113,"data":"multiclasse ce_ponderee      graine=2 | epoch 17/27 | F1 macro test=0.6064 fausses alertes=0.0380 | 7 s\n"}
+,{"stream_name":"stdout","time":186.14646576,"data":"multiclasse focale           graine=0 | epoch 8/18 | F1 macro test=0.5758 fausses alertes=0.0269 | 5 s\n"}
+,{"stream_name":"stdout","time":194.043464541,"data":"multiclasse focale           graine=1 | epoch 18/28 | F1 macro test=0.5977 fausses alertes=0.0275 | 8 s\n"}
+,{"stream_name":"stdout","time":199.480046701,"data":"multiclasse focale           graine=2 | epoch 9/19 | F1 macro test=0.6244 fausses alertes=0.0284 | 5 s\n"}
+,{"stream_name":"stdout","time":208.14523365,"data":"multiclasse focale_ponderee  graine=0 | epoch 20/30 | F1 macro test=0.6312 fausses alertes=0.0324 | 9 s\n"}
+,{"stream_name":"stdout","time":212.410912162,"data":"multiclasse focale_ponderee  graine=1 | epoch 4/14 | F1 macro test=0.5549 fausses alertes=0.0303 | 4 s\n"}
+,{"stream_name":"stdout","time":219.986533681,"data":"multiclasse focale_ponderee  graine=2 | epoch 17/27 | F1 macro test=0.5815 fausses alertes=0.0316 | 8 s\n"}
+,{"stream_name":"stdout","time":220.079166962,"data":"Terminé en 3.3 min. Fichiers dans /kaggle/working/reseau/nslkdd\n"}
+,{"stream_name":"stderr","time":225.97012109,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":225.970149705,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":226.115778522,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":226.115802929,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":226.859918639,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":226.944529407,"data":"[NbConvertApp] Writing 72490 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":229.398131545,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":230.009880008,"data":"[NbConvertApp] Writing 431738 bytes to __results__.html\n"}
+]

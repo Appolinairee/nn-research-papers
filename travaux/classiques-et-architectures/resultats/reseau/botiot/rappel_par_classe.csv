@@ -1,0 +1,9 @@
+tache,variante,DDoS,DoS,Normal,Reconnaissance,Theft,attaque,normal
+binaire,ce,,,,,,1.0,0.9228
+binaire,ce_ponderee,,,,,,0.9998,0.9895
+binaire,focale,,,,,,1.0,0.9193
+binaire,focale_ponderee,,,,,,0.9996,0.9579
+multiclasse,ce,0.9702,0.9797,0.8947,0.961,0.7292,,
+multiclasse,ce_ponderee,0.9432,0.9814,0.986,0.9876,0.9375,,
+multiclasse,focale,0.9656,0.9866,0.8947,0.9675,0.6875,,
+multiclasse,focale_ponderee,0.9437,0.9729,1.0,0.9882,0.8542,,
