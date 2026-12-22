@@ -1,21 +1,27 @@
-# FL-NIDS, groupe 40
+# Modèles classiques et grille DNN / CNN (Daniel)
 
-Projet scientifique S7 (École Centrale Casablanca, 2026-2027), encadrant M. Jebrane.
-Article de départ : Mulyanto et al., *Effectiveness of Focal Loss for Minority Classification in Network Intrusion Detection Systems*, Symmetry, 2021.
+Partie de Daniel dans le projet FL-NIDS du groupe 40 (voir le [README](../../README.md) et la [synthèse](../../SYNTHESE-EQUIPE.md) à la racine).
+Code en PyTorch et scikit-learn, exécuté sur Kaggle. Les trois jeux : NSL-KDD, UNSW-NB15, Bot-IoT (version 5 %).
 
-Dépôt d'expériences du groupe. Pour l'instant, il contient les tests classiques de Daniel (LinearSVC et naïve Bayes). Les autres parts (régression logistique, arbres, gradient boosting, puis réseaux de neurones) pourront y être regroupées.
+## Les trois études, dans l'ordre
+
+| Étude | Question | Rapport | Tableaux |
+|---|---|---|---|
+| Tests classiques (18/12) | LinearSVC et naïve Bayes : standard, pondéré, SMOTE | [`RAPPORT-tests-classiques.md`](RAPPORT-tests-classiques.md) | `resultats/TABLEAUX.md` |
+| Compléments (18-19/12) | Réseau dnn3 : CE, CE pondérée, Focal Loss ; réglage de C pour LinearSVC | [`RAPPORT-complements.md`](RAPPORT-complements.md) | `resultats/COMPLEMENTS.md` |
+| Architectures (21-22/12) | Grille de l'article (DNN et CNN à 1, 2, 3 couches) × CE, Focal Loss, CE pondérée, correction après coup × 3 graines ; attaques vues / jamais vues | [`RAPPORT-architectures.md`](RAPPORT-architectures.md) | `resultats/ARCHITECTURES.md` |
 
 ## Contenu
 
 | Chemin | Rôle |
 |---|---|
 | `PLAN-tests-classiques.md` | Plan, grille et choix de protocole des tests classiques |
-| `notebooks/tests_classiques.py` | Source unique du notebook (cellules séparées par `# %%`) |
-| `outils/construire_notebooks.py` | Fabrique un notebook Kaggle par jeu de données dans `kaggle/` |
-| `kaggle/<jeu>/` | Notebook et `kernel-metadata.json` prêts à pousser sur Kaggle |
-| `resultats/<jeu>/` | Résultats rapatriés de Kaggle (CSV, JSON) |
-| `resultats/TABLEAUX.md` | Tableaux communs aux trois jeux (`outils/agreger.py`) |
-| `RAPPORT-tests-classiques.md` | Analyse des résultats |
+| `notebooks/commun.py` | Chargement et prétraitement communs aux trois jeux |
+| `notebooks/tests_classiques.py`, `reseau.py`, `architectures.py` | Sources des notebooks (cellules séparées par `# %%`) |
+| `outils/construire_notebooks.py` | Fabrique les notebooks Kaggle dans `kaggle/` |
+| `kaggle/<jeu>-<étude>/` | Notebook et `kernel-metadata.json` prêts à pousser sur Kaggle |
+| `resultats/<étude>/<jeu>/` | Résultats rapatriés de Kaggle (CSV, JSON, journaux) |
+| `outils/agreger*.py` | Produisent les tableaux `resultats/*.md` |
 | `outils/verifier_priors_nb.py` | Vérifie pourquoi la pondération change peu le naïve Bayes |
 
 ## Relancer
