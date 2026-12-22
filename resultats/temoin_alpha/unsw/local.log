@@ -25,4 +25,4 @@ binaire     dnn3 focale       graine=2 | epoch 14/24 | F1 macro test=0.8828 faus
 binaire     dnn3 ce_alpha     graine=0 | epoch 32/42 | F1 macro test=0.8892 fausses alertes=0.1789 | 27 s
 binaire     dnn3 ce_alpha     graine=1 | epoch 19/29 | F1 macro test=0.8924 fausses alertes=0.1712 | 19 s
 binaire     dnn3 ce_alpha     graine=2 | epoch 14/24 | F1 macro test=0.8868 fausses alertes=0.1835 | 15 s
-Terminé en 8.1 min. Fichiers dans C:/Users/PC/AppData/Local/Temp/claude/s/784680431315/scratchpad/sortie-temoin\temoin_alpha\unsw
+Terminé en 8.1 min. Fichiers dans sortie-temoin/temoin_alpha\unsw
