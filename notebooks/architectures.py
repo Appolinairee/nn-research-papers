@@ -39,11 +39,14 @@
 import os
 JEU = "nslkdd"             # nslkdd, unsw ou botiot (fixé par outils/construire_notebooks.py)
 MODE = "grille"            # grille : 6 réseaux ; nouveaute : dnn3 seul, attaques vues / jamais vues ;
-                           # temoin : α de l'article sans γ (ce_alpha), binaire seulement
-DOSSIER_SORTIE = {"grille": "architectures", "nouveaute": "nouveaute", "temoin": "temoin_alpha"}[MODE]
+                           # temoin : α de l'article sans γ (ce_alpha), binaire seulement ;
+                           # dnn : grille réduite aux 3 DNN (Bot-IoT, où les CNN sont trop lents)
+DOSSIER_SORTIE = {"grille": "architectures", "dnn": "architectures", "nouveaute": "nouveaute",
+                  "temoin": "temoin_alpha"}[MODE]
 BESOIN_VALIDATION = True   # l'arrêt anticipé a besoin d'un jeu de validation
 GRAINES = [0, 1, 2]
-ARCHITECTURES = {"grille": ["dnn1", "dnn2", "dnn3", "cnn1", "cnn2", "cnn3"], "nouveaute": ["dnn3"],
+ARCHITECTURES = {"grille": ["dnn1", "dnn2", "dnn3", "cnn1", "cnn2", "cnn3"],
+                 "dnn": ["dnn1", "dnn2", "dnn3"], "nouveaute": ["dnn3"],
                  "temoin": ["dnn2", "dnn3"]}[MODE]
 PERTES = ["ce", "focale", "ce_alpha"] if MODE == "temoin" else ["ce", "focale", "ce_ponderee"]
 # ce_ajustee se calcule à partir de ce ; ce_alpha = poids α de l'article, γ = 0
