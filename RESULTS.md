@@ -8,7 +8,7 @@ de F1 (Table 8, DNN layer 3 : CE 0.807 vs FL 0.839 ; gains aussi sur CNN).
 | Modèle | Loss | Accuracy | Macro-F1 | Papier F1 |
 |---|---|---|---|---|
 | **DNN sigmoid+BCE** | CE | 75.95 ± 1.14 | **75.91 ± 1.07** | 0.807 |
-| **DNN sigmoid+BCE** | FL | 74.15 ± 0.64 | 74.01 ± 0.62 | **0.839** |
+| **DNN sigmoid+BFL** | FL | 74.15 ± 0.64 | 74.01 ± 0.62 | **0.839** |
 | **DNN sigmoid+BCE** | CE pondérée *(ext.)* | 76.23 ± 1.17 | **76.19 ± 1.18** | — |
 | **DNN sigmoid+BCE** | FL pondérée *(ext.)* | 74.29 ± 0.61 | 74.13 ± 0.57 | — |
 | **GBDT** (LightGBM) | — | 78.75 | **78.70** | baseline ~0.78-0.80 |

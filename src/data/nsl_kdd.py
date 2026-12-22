@@ -153,6 +153,82 @@ def load_nsl_kdd(
     )
 
 
+def load_nsl_kdd_lab_protocol(
+    train_path: Path,
+    test_path: Path,
+    validation_fraction: float = 0.2,
+    seed: int = 42,
+) -> NSLKDDData:
+    """Replicates the NTUST lab preprocessing (setyawp25/KDD-CNNLSTM).
+
+    Differences vs ``load_nsl_kdd``: one-hot categories fit on the full
+    training file with no ``<unknown>`` bucket (unseen test categories map
+    to an all-zero row), and MinMax scaling fitted separately on the train
+    file and on the test file.
+    """
+    if not 0 < validation_fraction < 1:
+        raise ValueError("validation_fraction must be between 0 and 1")
+
+    raw_train, labels = read_nsl_kdd(train_path)
+    raw_test, test_labels = read_nsl_kdd(test_path)
+
+    category_maps = {
+        column: {value: index for index, value in enumerate(np.unique(raw_train[:, column]))}
+        for column in _CATEGORICAL_COLUMNS
+    }
+    numerical = [column for column in range(raw_train.shape[1]) if column not in category_maps]
+
+    def minmax_fit(raw: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        values = raw[:, numerical].astype(np.float64)
+        low = values.min(axis=0)
+        high = values.max(axis=0)
+        span = np.where(high > low, high - low, 1.0)
+        return low, span
+
+    def encode(raw_features: np.ndarray, low: np.ndarray, span: np.ndarray) -> np.ndarray:
+        numeric = ((raw_features[:, numerical].astype(np.float64) - low) / span).astype(np.float32)
+        columns = [numeric]
+        for column, mapping in category_maps.items():
+            size = len(mapping)
+            encoded = np.zeros((len(raw_features), size), dtype=np.float32)
+            for row_index, value in enumerate(raw_features[:, column]):
+                position = mapping.get(value)
+                if position is not None:
+                    encoded[row_index, position] = 1.0
+            columns.append(encoded)
+        return np.concatenate(columns, axis=1)
+
+    train_low, train_span = minmax_fit(raw_train)
+    test_low, test_span = minmax_fit(raw_test)
+    encoded_train = encode(raw_train, train_low, train_span)
+    encoded_test = encode(raw_test, test_low, test_span)
+
+    train_indices, validation_indices = _stratified_split(labels, validation_fraction, seed)
+    train_labels = labels[train_indices]
+    validation_labels = labels[validation_indices]
+    one_hot = np.eye(len(NSLKDD_CLASSES), dtype=np.float32)
+
+    categorical_names = {1: "protocol", 2: "service", 3: "flag"}
+    feature_names = [f"feature_{column}" for column in numerical]
+    for column, mapping in category_maps.items():
+        name = categorical_names[column]
+        feature_names.extend(f"{name}={value}" for value in mapping)
+
+    return NSLKDDData(
+        X_train=encoded_train[train_indices],
+        X_validation=encoded_train[validation_indices],
+        X_test=encoded_test,
+        y_train=one_hot[train_labels],
+        y_validation=one_hot[validation_labels],
+        y_test=one_hot[test_labels],
+        y_train_idx=train_labels,
+        y_validation_idx=validation_labels,
+        y_test_idx=test_labels,
+        feature_names=tuple(feature_names),
+        classes=NSLKDD_CLASSES,
+    )
+
+
 def _stratified_split(labels, validation_fraction, seed):
     rng = np.random.default_rng(seed)
     class_indices = [rng.permutation(np.flatnonzero(labels == label)) for label in np.unique(labels)]
