@@ -5,16 +5,22 @@ Tous les chiffres : `resultats/ARCHITECTURES.md` (produit par `outils/agreger_ar
 Tableaux 6 et 7 de l'article, recopiés : `resultats/article_exactitude.csv`.
 Rapports précédents : `RAPPORT-tests-classiques.md` (modèles classiques), `RAPPORT-complements.md` (réseau, plan 2 × 2).
 
-> **État :** NSL-KDD est complet. UNSW-NB15 tournait encore au moment d'écrire (section 4). Bot-IoT n'a pas été lancé (section 7).
+> **État :** NSL-KDD et UNSW-NB15 sont complets. Bot-IoT n'a pas été lancé (section 7).
 
 ## 1. En bref
 
-1. **Sur NSL-KDD, la Focal Loss ne bat jamais la CE de façon nette.** 12 cas comparés (6 réseaux × 2 tâches) : dans les 12, l'écart reste plus petit que l'écart entre graines. Écart moyen : +0,3 point de F1 macro.
-2. **L'article ne montre pas non plus que la Focal Loss gagne.** Dans ses propres tableaux 6 et 7, la Focal Loss bat la CE en exactitude dans 16 cas sur 36 seulement. Son texte affirme un gain « de 5 % au maximum » sur Bot-IoT avec trois couches, alors que son tableau 6 donne l'inverse (CE 78,4 %, Focal Loss 75,3 %).
-3. **La profondeur et les couches de convolution n'apportent rien sur NSL-KDD.** Le meilleur F1 macro en binaire vient du réseau le plus petit (dnn1, 79,5). Les CNN font au mieux jeu égal, avec 30 fois plus de temps de calcul.
-4. **Le vrai problème de NSL-KDD est ailleurs : les attaques jamais vues.** Le même réseau détecte 77 à 85 % des attaques d'un type vu à l'entraînement, et 34 à 49 % des attaques d'un type jamais vu. Aucune fonction de coût ne comble cet écart.
-5. **Ce qui aide vraiment les classes rares coûte zéro entraînement : corriger les scores après coup** (« CE ajustée »). En multiclasse, elle fait passer la détection des attaques R2L vues de 13 à 44 %, et celle des U2R vues de 49 à 77 %. Le prix : plus de fausses alertes (5,8 % contre 4,0 % pour dnn3).
-6. **Nos résultats se reproduisent.** Le réseau dnn3 redonne au dixième près les chiffres du 18/12 (section 6).
+Trois mots reviennent partout :
+- **F1 macro** : la moyenne, classe par classe, d'un score qui combine les attaques trouvées et les alertes justes. Chaque classe compte autant, même une classe rare.
+- **Graine** : le nombre qui fixe le hasard d'un entraînement (poids de départ, ordre des lots). Chaque case est entraînée avec 3 graines.
+- **Séparés** : les 3 graines d'une variante sont toutes au-dessus (ou toutes en dessous) des 3 graines de l'autre. Sinon, l'écart est « dans le bruit » : le hasard de l'entraînement suffit à l'expliquer.
+
+1. **La Focal Loss ne bat la CE de façon nette que dans un seul cadre : UNSW-NB15 en binaire.** Sur 24 cas comparés (2 jeux × 2 tâches × 6 réseaux), elle est nettement au-dessus dans 4 cas, tous là (+2,7 à +4,4 points de F1 macro), nettement en dessous dans 1, et dans le bruit des graines dans les 19 autres. Sur NSL-KDD : jamais.
+2. **Ce gain ne vient pas de γ mais d'un déplacement du seuil de décision.** En UNSW-NB15, les attaques font 68 % de l'entraînement et 55 % du test. La Focal Loss de l'article donne 3 fois plus de poids au trafic normal (α), ce qui fait passer les fausses alertes de 27 % à 16 %. La correction après coup, qui ne demande aucun entraînement, fait presque aussi bien (17 %) et atteint un F1 macro équivalent à 1 point près.
+3. **L'article ne montre pas non plus que la Focal Loss gagne.** Dans ses propres tableaux 6 et 7, la Focal Loss bat la CE en exactitude dans 16 cas sur 36 seulement. Son texte dit que la Focal Loss « outperformed DNN CE by a maximum of 5% in three layers using the Bot-IoT dataset » (p. 10), alors que son tableau 6 donne, pour dnn3 en binaire sur Bot-IoT, une perte de 3 points (CE 78,4 %, Focal Loss 75,3 %) et, en multiclasse, un gain de 0,05 point.
+4. **La profondeur et les couches de convolution n'apportent presque rien.** Sur NSL-KDD, le plus petit réseau (dnn1) fait aussi bien que les autres, beaucoup plus vite. Sur UNSW-NB15, les CNN à 2 et 3 couches gagnent environ 1,5 point en binaire et perdent un peu en multiclasse. Les CNN coûtent 10 à 45 fois plus de temps de calcul que les DNN.
+5. **Sur NSL-KDD, deux obstacles pèsent autant l'un que l'autre : les attaques jamais vues et les attaques R2L.** Le même réseau détecte 76 à 85 % des attaques d'un type vu à l'entraînement, et 34 à 49 % des attaques d'un type jamais vu. Environ la moitié des attaques ratées sont d'un type jamais vu ; l'autre moitié est surtout faite d'attaques R2L (prise de contrôle à distance) pourtant d'un type connu. Aucune fonction de coût ne comble l'écart sur les types jamais vus.
+6. **Ce qui aide vraiment les classes rares coûte zéro entraînement : corriger les scores après coup** (« CE ajustée »). En multiclasse, elle fait passer la détection des attaques R2L vues de 13 à 44 %, et celle des U2R vues de 49 à 77 %. Le prix : plus de fausses alertes (5,8 % contre 4,0 % pour dnn3), et un F1 macro qui baisse de 4 points (56 contre 60), parce que les alertes en plus sont souvent fausses. On choisit un autre compromis, on n'obtient pas un meilleur modèle.
+7. **Nos résultats se reproduisent.** Le réseau dnn3 redonne au dixième près les chiffres du 18/12, sur les deux jeux (section 6).
 
 ## 2. La question posée
 
@@ -86,13 +92,51 @@ F1 macro moyen sur toutes les fonctions de coût :
 | Multiclasse | 58,9 | 58,9 | 58,6 | **59,6** | 59,0 | 56,4 |
 | Temps moyen d'un entraînement | 7 s | 8 s | 9 s | 68 s | 238 s | 257 s |
 
-- En binaire, **le réseau le plus simple est le meilleur**.
+- En binaire, **le réseau le plus simple est aussi bon que les autres**, et le plus rapide (les écarts sont plus petits que le bruit des graines).
 - En multiclasse, cnn1 fait un peu mieux, de moins d'un point, dans le bruit des graines.
-- **Notre exactitude est plus basse que celle de l'article pour les CNN en binaire** (78 % contre 83 à 85 %). Pour les DNN et en multiclasse, nous sommes proches (écart de 1 à 3 points dans les deux sens). L'article ne précise ni son découpage validation, ni son prétraitement exact, ni son nombre d'epochs : on ne peut pas savoir d'où vient l'écart.
+- **Notre exactitude est plus basse que celle de l'article pour les CNN en binaire** (78 % contre 83 à 85 %). Pour les DNN en binaire, nous sommes aussi toujours en dessous, de 2 à 5,5 points (dnn3 focale : 78,5 contre 84,0). En multiclasse, nous sommes proches, à 3,4 points au plus, dans les deux sens. L'article ne précise ni son découpage validation, ni son prétraitement exact, ni son nombre d'epochs : on ne peut pas savoir d'où vient l'écart.
 
 ### 4.3 UNSW-NB15
 
-*En cours au moment d'écrire. Les tableaux complets seront dans `resultats/ARCHITECTURES.md` dès que le run aura fini.*
+**Binaire : le seul cadre où la Focal Loss gagne nettement.** F1 macro, moyenne sur 3 graines :
+
+| Réseau | ce | focale | ce_ponderee | ce_ajustee | focale − ce | Séparés ? | Exactitude focale − ce (article) |
+|---|---|---|---|---|---|---|---|
+| dnn1 | 85,8 | 87,3 | 87,6 | 89,2 | +1,5 | non | +0,4 |
+| dnn2 | 86,1 | 88,8 | 86,6 | 89,3 | +2,7 | oui | +0,8 |
+| dnn3 | 85,8 | 89,5 | 87,4 | 88,9 | +3,7 | oui | 0,0 |
+| cnn1 | 85,2 | 83,1 | 86,8 | 89,7 | −2,1 | non | +1,1 |
+| cnn2 | 86,8 | **91,2** | 89,5 | 90,7 | +4,4 | oui | +2,0 |
+| cnn3 | 86,9 | 91,0 | 89,0 | 90,3 | +4,1 | oui | −0,2 |
+
+**Pourquoi.** La part des attaques n'est pas la même dans l'entraînement (68 %) et dans le test (55 %). Un réseau entraîné avec la CE simple apprend « en cas de doute, c'est une attaque » : il déclenche 27 % de fausses alertes sur le trafic normal du test. Trois façons de corriger ce biais :
+
+| Réseau | Fausses alertes ce | focale | ce_ponderee | ce_ajustee |
+|---|---|---|---|---|
+| dnn3 | 27,1 | 15,8 | 22,1 | 17,8 |
+| cnn2 | 25,9 | 14,9 | 19,1 | 15,3 |
+| cnn3 | 25,4 | 15,1 | 20,9 | 16,2 |
+
+- La Focal Loss de l'article donne au trafic normal un poids de 0,75 et aux attaques un poids de 0,25 (son α). C'est ce poids, pas γ, qui pousse le réseau vers « normal ».
+- La correction après coup obtient presque le même effet sans réentraîner. Son F1 macro reste à moins d'un point de celui de la Focal Loss pour dnn3, cnn2 et cnn3, et il le dépasse pour dnn1, dnn2 et cnn1.
+- Le 18/12, on avait déjà vu ce +3,7 sur dnn3. La grille montre un effet net dès 2 couches. À 1 couche, c'est non concluant : +1,5 non séparé pour dnn1, et une graine ratée pour cnn1. C'est le seul endroit où « la profondeur aide la Focal Loss » se vérifie en partie.
+- Une graine de cnn1 avec la Focal Loss a mal convergé (écart type 7,6 points) : c'est le seul échec d'entraînement visible de la grille. Sans elle, la Focal Loss vaudrait environ 87,5 pour cnn1, contre 85,2 pour la CE.
+
+**Multiclasse : rien ne bat la CE simple.**
+
+| Réseau | ce | focale | ce_ponderee | ce_ajustee |
+|---|---|---|---|---|
+| dnn2 | **45,9** | 45,6 | 42,6 | 40,8 |
+| dnn3 | 45,8 | 45,5 | 42,3 | 41,2 |
+| cnn2 | 45,3 | 44,6 | 41,6 | 42,6 |
+| cnn3 | 44,9 | 43,6 | 41,8 | 41,7 |
+
+- La Focal Loss est dans le bruit pour 5 réseaux, nettement en dessous pour cnn3 (−1,3).
+- dnn1 et cnn1 (non montrés) sont aussi dans le bruit : 44,2 contre 44,2, et 41,8 contre 41,7 pour la CE contre la Focal Loss.
+- Rééquilibrer (pondérée ou ajustée) remonte le rappel macro (la moyenne, classe par classe, de la part des lignes bien reconnues) de 48 à 62 %. Le prix : 40 à 42 % de fausses alertes au lieu de 23 à 30 %, et le F1 macro baisse.
+- Notre exactitude est proche de celle de l'article (73 à 76 % contre 72 à 76 %).
+
+**Temps de calcul.** Un entraînement prend 9 à 14 s pour un DNN, 170 à 600 s pour un CNN. Le run UNSW-NB15 a pris 6 h 41 de GPU, dont environ 6 h 30 pour les CNN.
 
 ## 5. Les attaques jamais vues (NSL-KDD, réseau dnn3)
 
@@ -126,20 +170,21 @@ Le test de NSL-KDD contient des types d'attaques qui n'existent pas dans l'entra
 | U2R | jamais vu | 30 | 33,3 | 24,4 | 52,2 | 60,0 |
 
 Ce qu'on lit :
-- **Un type jamais vu est détecté environ deux fois moins bien qu'un type vu**, quelle que soit la fonction de coût. C'est la principale cause de l'écart entre la validation (99,7 % de F1 macro en binaire) et le test (78,5 %).
-- **Même les R2L vus sont mal détectés** (13 % avec la CE). Les R2L du test ressemblent peu à ceux de l'entraînement, même à type égal : le problème n'est pas seulement la nouveauté du type.
+- **Un type jamais vu est détecté environ deux fois moins bien qu'un type vu**, quelle que soit la fonction de coût.
+- **Même les R2L vus sont mal détectés** (13 % avec la CE). Hypothèse, non testée ici : les R2L du test ressemblent peu à ceux de l'entraînement, même à type égal.
+- **Ces deux causes pèsent autant l'une que l'autre.** Avec la CE en binaire, sur environ 4 360 attaques ratées, environ 2 250 sont d'un type jamais vu et environ 1 870 sont des R2L d'un type vu. Ensemble, elles expliquent l'écart entre la validation (99,7 % de F1 macro en binaire) et le test (78,5 %).
 - **La Focal Loss ne fait pas mieux que la CE**, ni sur les vus, ni sur les jamais vus.
-- **La correction après coup fait le plus de bien**, surtout aux classes rares (R2L, U2R). Elle ne coûte aucun entraînement, mais elle augmente les fausses alertes : on choisit un autre point de fonctionnement, on ne fabrique pas un meilleur modèle.
+- **La correction après coup fait le plus de bien**, surtout aux classes rares (R2L, U2R). Elle ne coûte aucun entraînement, mais elle augmente les fausses alertes et fait baisser le F1 macro multiclasse d'environ 4 points (56,2 contre 60,3 pour dnn3) : on choisit un autre point de fonctionnement, on ne fabrique pas un meilleur modèle.
 
 ## 6. Contrôle de reproductibilité
 
-Le réseau dnn3, avec les mêmes graines, redonne exactement les F1 macro de l'expérience du 18/12 sur NSL-KDD (6 cas sur 6, au dixième de point). Le code de la grille et celui du 18/12 calculent donc la même chose.
+Le réseau dnn3, avec les mêmes graines, redonne exactement les F1 macro de l'expérience du 18/12 (12 cas sur 12, sur les deux jeux, au dixième de point). Le code de la grille et celui du 18/12 calculent donc la même chose.
 
 ## 7. Limites et ce qui reste
 
-- **UNSW-NB15** : en cours (section 4.3).
-- **Bot-IoT n'a pas été lancé.** Les CNN sont trop lents sur ses 2,3 millions de lignes : la grille complète aurait dépassé le budget de calcul. Une version réduite aux DNN prendrait environ 45 minutes de GPU. Sur processeur, il faudrait environ 9 h pour dnn3 seul.
-- **Coût réel en GPU : environ 13 h**, au lieu des 5 h prévues (NSL-KDD environ 4 h, UNSW-NB15 plus de 8 h, attaques jamais vues 3 minutes). L'estimation s'est trompée sur les CNN, 30 fois plus lents que les DNN. Le quota Kaggle est de 30 h par semaine.
+- **Bot-IoT n'a pas été lancé.** Les CNN sont trop lents sur ses 2,3 millions de lignes d'entraînement (après mise de côté de 20 % pour la validation) : la grille complète aurait dépassé le budget de calcul. Estimations, non mesurées : environ 45 minutes de GPU pour une version réduite aux DNN, environ 9 h sur processeur pour dnn3 seul.
+- **Coût réel en GPU : 9 h 42**, mesuré dans les journaux Kaggle, au lieu des 5 h fixées au départ (NSL-KDD 2 h 57, UNSW-NB15 6 h 41, attaques jamais vues 3 minutes). L'estimation s'est trompée sur les CNN, 10 à 45 fois plus lents que les DNN. Le quota GPU gratuit de Kaggle est d'environ 30 h par semaine.
+- **La correction après coup utilise les parts de classes de l'entraînement.** Elle aide en UNSW-NB15 binaire parce qu'elle va dans le bon sens (vers une répartition plus équilibrée), pas parce qu'elle connaît le test. Si le test était encore plus déséquilibré que l'entraînement, elle pourrait faire du tort.
 - **Trois graines** suffisent à voir qu'un écart est dans le bruit. Elles ne suffisent pas à mesurer un petit écart réel (moins d'un point).
 - **Écart avec l'article sur les CNN** : non expliqué, faute de détails dans l'article.
 
@@ -147,9 +192,9 @@ Le réseau dnn3, avec les mêmes graines, redonne exactement les F1 macro de l'e
 
 Ce qui a de la valeur, d'après nos résultats :
 1. **Mesurer le hasard avant de conclure.** L'article compare des écarts de 1 à 3 points sur une exécution. Nos graines varient d'autant. C'est la critique la plus solide qu'on peut faire.
-2. **Le déséquilibre se traite mieux par le choix du point de fonctionnement que par γ.** La correction après coup (Menon et al., 2021) aide les classes rares plus que la Focal Loss, sans réentraîner.
-3. **Le vrai obstacle sur NSL-KDD est la nouveauté des attaques**, pas le déséquilibre. Aucune fonction de coût ne le règle. C'est un pont naturel vers le travail du camarade sur les arbres de décision, qui trouve le même phénomène.
-4. **Un réseau plus gros ou convolutif ne sert à rien ici.** Le plus simple fait aussi bien, beaucoup plus vite.
+2. **Le déséquilibre se traite mieux par le choix du point de fonctionnement que par γ.** Le seul gain net de la Focal Loss (UNSW-NB15 binaire) vient de son α, qui déplace le seuil de décision. La correction après coup (Menon et al., 2021) obtient presque le même effet sans réentraîner, et elle aide les classes rares de NSL-KDD plus que la Focal Loss.
+3. **Sur NSL-KDD, la moitié des attaques ratées sont d'un type jamais vu.** Aucune fonction de coût ne règle cette part-là. C'est un pont naturel vers le travail du camarade sur les arbres de décision, qui trouve le même phénomène.
+4. **Un réseau plus gros ou convolutif sert peu ici.** Le plus simple fait presque aussi bien, beaucoup plus vite. Le seul gain (1,5 point sur UNSW-NB15 binaire) ne justifie pas un calcul 40 fois plus long.
 
 ## 9. Fichiers
 

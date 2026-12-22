@@ -75,16 +75,88 @@ Source : `notebooks/architectures.py`. Valeurs en %, moyenne ± écart type sur 
 | cnn2 | 55.0 / 59.9 / 64.0 | 7.3 / 6.0 / 7.7 | -3.2 | non |
 | cnn3 | 53.3 / 60.0 / 64.3 | 7.1 / 8.1 / 8.1 | +0.4 | non |
 
+## UNSW-NB15
+
+### UNSW-NB15, binaire
+
+**F1 macro**
+
+| Réseau | ce | focale | ce_ponderee | ce_ajustee |
+|---|---|---|---|---|
+| dnn1 | 85.8 ± 1.1 | 87.3 ± 1.2 | 87.6 ± 0.9 | 89.2 ± 1.0 |
+| dnn2 | 86.1 ± 0.3 | 88.8 ± 1.0 | 86.6 ± 0.6 | 89.3 ± 0.3 |
+| dnn3 | 85.8 ± 0.3 | 89.5 ± 1.0 | 87.4 ± 0.7 | 88.9 ± 0.7 |
+| cnn1 | 85.2 ± 1.5 | 83.1 ± 7.6 | 86.8 ± 0.5 | 89.7 ± 1.2 |
+| cnn2 | 86.8 ± 0.6 | 91.2 ± 0.3 | 89.5 ± 0.6 | 90.7 ± 0.4 |
+| cnn3 | 86.9 ± 0.1 | 91.0 ± 0.2 | 89.0 ± 0.4 | 90.3 ± 0.5 |
+
+**Effet de γ (focale − ce) et comparaison avec l'article**
+
+| Réseau | Écart F1 macro | Séparés ? | Écart exactitude | Séparés ? | Exactitude ce / focale (nous) | Exactitude ce / focale (article) | Écart article | Étendue des graines ce (exactitude) |
+|---|---|---|---|---|---|---|---|---|
+| dnn1 | +1.5 | non | +1.2 | non | 86.4 / 87.6 | 85.5 / 85.9 | +0.4 | 1.9 |
+| dnn2 | +2.7 | oui, au-dessus | +2.4 | oui, au-dessus | 86.6 / 89.0 | 85.8 / 86.6 | +0.8 | 0.4 |
+| dnn3 | +3.7 | oui, au-dessus | +3.3 | oui, au-dessus | 86.4 / 89.7 | 86.1 / 86.0 | -0.0 | 0.5 |
+| cnn1 | -2.1 | non | -1.6 | non | 86.0 / 84.3 | 86.7 / 87.8 | +1.1 | 2.6 |
+| cnn2 | +4.4 | oui, au-dessus | +4.0 | oui, au-dessus | 87.3 / 91.4 | 85.7 / 87.7 | +2.0 | 1.1 |
+| cnn3 | +4.1 | oui, au-dessus | +3.8 | oui, au-dessus | 87.4 / 91.2 | 87.0 / 86.7 | -0.2 | 0.2 |
+
+**Rééquilibrer pendant l'entraînement ou corriger après coup**
+
+| Réseau | Rappel macro ce / pondérée / ajustée | Fausses alertes ce / pondérée / ajustée | F1 macro ajustée − pondérée | Séparés ? |
+|---|---|---|---|---|
+| dnn1 | 85.1 / 87.2 / 88.8 | 27.2 / 21.0 / 16.6 | +1.5 | non |
+| dnn2 | 85.4 / 86.0 / 88.9 | 26.4 / 24.1 / 17.0 | +2.7 | oui, au-dessus |
+| dnn3 | 85.1 / 86.9 / 88.5 | 27.1 / 22.1 / 17.8 | +1.5 | oui, au-dessus |
+| cnn1 | 84.5 / 86.2 / 89.3 | 29.4 / 25.6 / 15.7 | +2.9 | oui, au-dessus |
+| cnn2 | 86.1 / 89.0 / 90.3 | 25.9 / 19.1 / 15.3 | +1.1 | oui, au-dessus |
+| cnn3 | 86.2 / 88.5 / 89.9 | 25.4 / 20.9 / 16.2 | +1.3 | oui, au-dessus |
+
+### UNSW-NB15, multiclasse
+
+**F1 macro**
+
+| Réseau | ce | focale | ce_ponderee | ce_ajustee |
+|---|---|---|---|---|
+| dnn1 | 44.2 ± 0.6 | 44.2 ± 0.9 | 41.7 ± 0.5 | 40.0 ± 0.3 |
+| dnn2 | 45.9 ± 1.1 | 45.6 ± 1.2 | 42.6 ± 0.9 | 40.8 ± 1.1 |
+| dnn3 | 45.8 ± 0.8 | 45.5 ± 1.6 | 42.3 ± 0.6 | 41.2 ± 1.0 |
+| cnn1 | 41.8 ± 2.1 | 41.7 ± 0.8 | 42.0 ± 0.5 | 39.3 ± 1.2 |
+| cnn2 | 45.3 ± 1.3 | 44.6 ± 0.4 | 41.6 ± 0.5 | 42.6 ± 0.6 |
+| cnn3 | 44.9 ± 0.4 | 43.6 ± 0.2 | 41.8 ± 0.5 | 41.7 ± 0.3 |
+
+**Effet de γ (focale − ce) et comparaison avec l'article**
+
+| Réseau | Écart F1 macro | Séparés ? | Écart exactitude | Séparés ? | Exactitude ce / focale (nous) | Exactitude ce / focale (article) | Écart article | Étendue des graines ce (exactitude) |
+|---|---|---|---|---|---|---|---|---|
+| dnn1 | +0.1 | non | -0.2 | non | 73.6 / 73.4 | 72.9 / 72.3 | -0.6 | 2.3 |
+| dnn2 | -0.3 | non | +0.5 | non | 76.2 / 76.6 | 75.6 / 74.4 | -1.3 | 1.3 |
+| dnn3 | -0.3 | non | -1.5 | non | 76.3 / 74.8 | 75.2 / 73.4 | -1.8 | 2.0 |
+| cnn1 | -0.1 | non | -1.8 | non | 74.9 / 73.1 | 72.9 / 72.3 | -0.6 | 5.6 |
+| cnn2 | -0.7 | non | -0.8 | non | 75.3 / 74.6 | 75.6 / 74.4 | -1.3 | 2.2 |
+| cnn3 | -1.3 | oui, en dessous | +0.2 | non | 75.6 / 75.8 | 75.2 / 73.4 | -1.8 | 1.2 |
+
+**Rééquilibrer pendant l'entraînement ou corriger après coup**
+
+| Réseau | Rappel macro ce / pondérée / ajustée | Fausses alertes ce / pondérée / ajustée | F1 macro ajustée − pondérée | Séparés ? |
+|---|---|---|---|---|
+| dnn1 | 47.4 / 60.4 / 60.9 | 30.1 / 41.0 / 42.0 | -1.7 | oui, en dessous |
+| dnn2 | 48.0 / 61.3 / 62.0 | 23.6 / 40.9 / 40.7 | -1.8 | oui, en dessous |
+| dnn3 | 48.1 / 61.6 / 62.0 | 23.3 / 41.2 / 40.4 | -1.1 | non |
+| cnn1 | 44.6 / 59.2 / 59.1 | 27.7 / 42.1 / 41.9 | -2.7 | oui, en dessous |
+| cnn2 | 48.9 / 59.5 / 62.5 | 25.4 / 41.8 / 40.1 | +1.0 | oui, au-dessus |
+| cnn3 | 48.4 / 60.3 / 62.1 | 25.0 / 42.0 / 40.3 | -0.1 | non |
+
 ## Synthèse sur toutes les cases
 
-- Cases comparées : 12.
-- La Focal Loss est séparée au-dessus de la CE (F1 macro) dans 0 cases, en dessous dans 0, dans le bruit dans 12.
+- Cases comparées : 24.
+- La Focal Loss est séparée au-dessus de la CE (F1 macro) dans 4 cases, en dessous dans 1, dans le bruit dans 19.
 
 Écart moyen focale − ce (F1 macro, points) selon la profondeur, toutes cases confondues :
 
-- profondeur 1 : +0.54
-- profondeur 2 : -0.01
-- profondeur 3 : +0.26
+- profondeur 1 : +0.20
+- profondeur 2 : +0.76
+- profondeur 3 : +0.91
 
 ## Contrôle : dnn3 contre l'expérience du 18/12 (même réseau, mêmes graines)
 
@@ -96,3 +168,9 @@ Source : `notebooks/architectures.py`. Valeurs en %, moyenne ± écart type sur 
 | NSL-KDD | multiclasse | ce | 60.3 | 60.3 |
 | NSL-KDD | multiclasse | focale | 59.9 | 59.9 |
 | NSL-KDD | multiclasse | ce_ponderee | 57.8 | 57.8 |
+| UNSW-NB15 | binaire | ce | 85.8 | 85.8 |
+| UNSW-NB15 | binaire | focale | 89.5 | 89.5 |
+| UNSW-NB15 | binaire | ce_ponderee | 87.4 | 87.4 |
+| UNSW-NB15 | multiclasse | ce | 45.8 | 45.8 |
+| UNSW-NB15 | multiclasse | focale | 45.5 | 45.5 |
+| UNSW-NB15 | multiclasse | ce_ponderee | 42.3 | 42.3 |

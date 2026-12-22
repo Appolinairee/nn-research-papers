@@ -38,12 +38,16 @@
 # %%
 import os
 JEU = "nslkdd"             # nslkdd, unsw ou botiot (fixé par outils/construire_notebooks.py)
-MODE = "grille"            # grille : 6 réseaux ; nouveaute : dnn3 seul, attaques vues / jamais vues
-DOSSIER_SORTIE = "architectures" if MODE == "grille" else "nouveaute"
+MODE = "grille"            # grille : 6 réseaux ; nouveaute : dnn3 seul, attaques vues / jamais vues ;
+                           # temoin : α de l'article sans γ (ce_alpha), binaire seulement
+DOSSIER_SORTIE = {"grille": "architectures", "nouveaute": "nouveaute", "temoin": "temoin_alpha"}[MODE]
 BESOIN_VALIDATION = True   # l'arrêt anticipé a besoin d'un jeu de validation
 GRAINES = [0, 1, 2]
-ARCHITECTURES = ["dnn1", "dnn2", "dnn3", "cnn1", "cnn2", "cnn3"] if MODE == "grille" else ["dnn3"]
-PERTES = ["ce", "focale", "ce_ponderee"]   # ce_ajustee se calcule à partir de ce
+ARCHITECTURES = {"grille": ["dnn1", "dnn2", "dnn3", "cnn1", "cnn2", "cnn3"], "nouveaute": ["dnn3"],
+                 "temoin": ["dnn2", "dnn3"]}[MODE]
+PERTES = ["ce", "focale", "ce_alpha"] if MODE == "temoin" else ["ce", "focale", "ce_ponderee"]
+# ce_ajustee se calcule à partir de ce ; ce_alpha = poids α de l'article, γ = 0
+TACHES_RETENUES = ["binaire"] if MODE == "temoin" else ["binaire", "multiclasse"]
 GAMMA = 2.0                # valeur de l'article (et de Lin et al., 2017)
 ALPHA_ARTICLE = 0.25       # valeur de l'article
 TAILLE_LOT = 4096 if JEU == "botiot" else 1024  # mêmes réglages que reseau.py
@@ -149,16 +153,16 @@ def poids_de_classe(nom_perte, classes, y_entier):
     if nom_perte == "ce_ponderee":
         effectifs = np.bincount(y_entier, minlength=K).astype(np.float64)
         a = len(y_entier) / (K * np.maximum(effectifs, 1))
-    elif nom_perte == "focale" and set(classes) == {"attaque", "normal"}:
+    elif nom_perte in ("focale", "ce_alpha") and set(classes) == {"attaque", "normal"}:
         a = np.array([ALPHA_ARTICLE if c == "attaque" else 1 - ALPHA_ARTICLE for c in classes])
-    elif nom_perte == "focale":
+    elif nom_perte in ("focale", "ce_alpha"):
         a = np.full(K, ALPHA_ARTICLE)
     else:
         a = np.ones(K)
     return torch.tensor(a, dtype=torch.float32, device=APPAREIL)
 
 
-GAMMA_DE = {"ce": 0.0, "ce_ponderee": 0.0, "focale": GAMMA}
+GAMMA_DE = {"ce": 0.0, "ce_ponderee": 0.0, "ce_alpha": 0.0, "focale": GAMMA}
 
 # %% [markdown]
 # ## C. L'optimiseur Adam, écrit à la main (identique à `reseau.py`)
@@ -339,6 +343,8 @@ Xa_t, Xv_t, Xte_t = vers_tenseur(Xa), vers_tenseur(Xv), vers_tenseur(Xte_a)
 idx_suivi = torch.tensor(np.random.default_rng(0).choice(len(Xa), min(N_SUIVI, len(Xa)),
                                                          replace=False), device=APPAREIL)
 for tache, (ytr, yte, normal) in TACHES.items():
+    if tache not in TACHES_RETENUES:
+        continue
     classes = sorted(set(ytr) | set(yte))
     code = {c: i for i, c in enumerate(classes)}
     ya = np.array([code[c] for c in ytr[idx_a]])
