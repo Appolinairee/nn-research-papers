@@ -38,10 +38,11 @@
 # %%
 import os
 JEU = "nslkdd"             # nslkdd, unsw ou botiot (fixé par outils/construire_notebooks.py)
-DOSSIER_SORTIE = "architectures"
+MODE = "grille"            # grille : 6 réseaux ; nouveaute : dnn3 seul, attaques vues / jamais vues
+DOSSIER_SORTIE = "architectures" if MODE == "grille" else "nouveaute"
 BESOIN_VALIDATION = True   # l'arrêt anticipé a besoin d'un jeu de validation
 GRAINES = [0, 1, 2]
-ARCHITECTURES = ["dnn1", "dnn2", "dnn3", "cnn1", "cnn2", "cnn3"]
+ARCHITECTURES = ["dnn1", "dnn2", "dnn3", "cnn1", "cnn2", "cnn3"] if MODE == "grille" else ["dnn3"]
 PERTES = ["ce", "focale", "ce_ponderee"]   # ce_ajustee se calcule à partir de ce
 GAMMA = 2.0                # valeur de l'article (et de Lin et al., 2017)
 ALPHA_ARTICLE = 0.25       # valeur de l'article
@@ -314,6 +315,7 @@ F_CLASSES = os.path.join(SORTIE, "par_classe.csv")
 F_MATRICES = os.path.join(SORTIE, "matrices.json")
 F_HISTO = os.path.join(SORTIE, "historiques.json")
 res_global, res_classes, matrices, historiques = [], [], {}, {}
+predictions = {}   # mode nouveaute : prédictions sur le test, par (tâche, variante, graine)
 
 
 def enregistrer():
@@ -359,6 +361,8 @@ for tache, (ytr, yte, normal) in TACHES.items():
                 cle = {"jeu": JEU, "tache": tache, "modele": architecture,
                        "variante": nom_perte, "graine": graine}
                 ypred = np.array(classes)[scores_te.argmax(1).cpu().numpy()]
+                if MODE == "nouveaute":
+                    predictions[(tache, nom_perte, graine)] = ypred
                 gl = noter(cle, ypred, classes, yte, normal, infos)
                 historiques[f"{tache}|{architecture}|{nom_perte}|{graine}"] = histo
                 ligne = (f"{tache:11s} {architecture} {nom_perte:12s} graine={graine} | epoch "
@@ -366,6 +370,8 @@ for tache, (ytr, yte, normal) in TACHES.items():
                          f"fausses alertes={gl['taux_fausses_alertes']:.4f}")
                 if nom_perte == "ce":
                     ypred_aj = np.array(classes)[(scores_te - log_parts).argmax(1).cpu().numpy()]
+                    if MODE == "nouveaute":
+                        predictions[(tache, "ce_ajustee", graine)] = ypred_aj
                     gl_aj = noter({**cle, "variante": "ce_ajustee"}, ypred_aj, classes, yte,
                                   normal, {**infos, "temps_entrainement_s": 0.0})
                     ligne += f" | ajustée : F1={gl_aj['f1_macro']:.4f}"
@@ -387,6 +393,48 @@ cols = ["accuracy", "precision_macro", "rappel_macro", "f1_macro", "taux_fausses
 resume = g.groupby(["tache", "modele", "variante"])[cols].agg(["mean", "std"]).round(4)
 resume.to_csv(os.path.join(SORTIE, "resume.csv"))
 resume
+
+# %% [markdown]
+# ## G. Mode `nouveaute` (NSL-KDD seulement) : attaques vues et jamais vues
+#
+# Le test de NSL-KDD contient des types d'attaques absents de l'entraînement (par exemple
+# `mscan`, `apache2`, `snmpguess`). Un camarade du groupe a montré qu'un arbre de décision les
+# range presque toujours dans « normal ». Ici, pour chaque variante du réseau, on sépare le
+# test en deux : les attaques d'un type **vu** à l'entraînement, et celles d'un type **jamais
+# vu**. On mesure deux choses par famille :
+#
+# - le **rappel exact** : part des attaques rangées dans la bonne famille ;
+# - la **détection** : part des attaques signalées comme attaque, quelle que soit la famille.
+#
+# Si la Focal Loss ou le rééquilibrage aidaient vraiment les cas difficiles, ils devraient
+# améliorer surtout la colonne « jamais vu ».
+
+# %%
+if MODE == "nouveaute":
+    types_tr = set(lire_nsl(trouver(r"KDDTrain\+\.(txt|csv)"))["label"])
+    te_brut = lire_nsl(trouver(r"KDDTest\+\.(txt|csv)"))
+    vu = te_brut["label"].isin(types_tr).to_numpy()
+    famille = te_brut["categorie"].to_numpy()
+    est_attaque = famille != "normal"
+    lignes = []
+    for (tache, variante, graine), ypred in predictions.items():
+        for fam in sorted(set(famille[est_attaque])):
+            for statut, masque in (("vu", vu), ("jamais vu", ~vu)):
+                m = masque & (famille == fam)
+                if m.sum() == 0:
+                    continue
+                detecte = ypred[m] != "normal"
+                exact = (ypred[m] == fam).mean() if tache == "multiclasse" else np.nan
+                lignes.append({"tache": tache, "variante": variante, "graine": graine,
+                               "famille": fam, "statut": statut, "effectif": int(m.sum()),
+                               "rappel_exact": exact, "detection": detecte.mean()})
+    nouveaute = pd.DataFrame(lignes)
+    nouveaute.to_csv(os.path.join(SORTIE, "nouveaute.csv"), index=False)
+    print("Attaques du test :", int(est_attaque.sum()), "dont jamais vues :",
+          int((est_attaque & ~vu).sum()))
+    display_ = (nouveaute.groupby(["tache", "variante", "statut"])[["rappel_exact", "detection"]]
+                .mean().round(3))
+    print(display_)
 
 # %%
 with open(os.path.join(SORTIE, "environnement.json"), "w", encoding="utf-8") as fh:

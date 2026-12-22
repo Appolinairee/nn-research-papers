@@ -1,0 +1,17 @@
+{
+  "id": "ephramawaga/nouveaute-nsl-kdd",
+  "title": "Nouveaute NSL-KDD",
+  "code_file": "nouveaute-nslkdd.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "hassan06/nslkdd"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

@@ -44,6 +44,9 @@ FAMILLES = {
     "architectures": {"source": "architectures.py", "mode": None, "gpu": True,
                       "dossier": "{jeu}-architectures", "nom": "architectures-{jeu}",
                       "slug": "architectures-{slug}", "titre": "Architectures {titre}"},
+    "nouveaute": {"source": "architectures.py", "mode": "nouveaute", "gpu": True,
+                  "jeux": ["nslkdd"], "dossier": "{jeu}-nouveaute", "nom": "nouveaute-{jeu}",
+                  "slug": "nouveaute-{slug}", "titre": "Nouveaute {titre}"},
 }
 
 
@@ -83,6 +86,8 @@ def main():
     utilisateur = args[0] if args else "NOM_UTILISATEUR"
     for famille, f in FAMILLES.items():
         for jeu, info in JEUX.items():
+            if jeu not in f.get("jeux", JEUX):
+                continue
             champs = {"jeu": jeu, "slug": info["slug"], "titre": info["titre"]}
             texte = assembler(f["source"], jeu, f["mode"])
             nb = {"cells": cellules(texte), "nbformat": 4, "nbformat_minor": 5,
