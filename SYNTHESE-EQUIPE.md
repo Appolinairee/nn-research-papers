@@ -54,12 +54,12 @@ Seul Daniel l'a terminé (DNN seulement, CNN trop lents) : environ 94 en binaire
 
 ## 4. Ce qui se contredit (à éclaircir ensemble)
 
-Les deux chaînes DNN d'Appolinaire et de Daniel sont pourtant proches : même réseau (512, 256, 128), standardisation et encodage 0/1 des catégories ajustés sur l'entraînement, 20 % de validation stratifiée, Adam à 10⁻³, arrêt après 10 epochs sans progrès du F1 macro de validation. Les différences repérées sont listées dans [`commun/protocole.md`](commun/protocole.md).
+Les deux chaînes DNN d'Appolinaire et de Daniel ont le même réseau (512, 256, 128), le même prétraitement (z-score et one-hot ajustés sur l'entraînement), la même validation (80 / 20 stratifié) et le même critère d'arrêt (F1 macro de validation). Elles diffèrent surtout par l'entraînement : lots de 64 contre 1 024, taux d'apprentissage 10⁻⁴ contre 10⁻³, patience 25 contre 10. Détail dans [`commun/protocole.md`](commun/protocole.md).
 
 1. **La CE pondérée en NSL-KDD multiclasse.** Chez Appolinaire, elle gagne 5,5 points (54,9 → 60,4). Chez Daniel, elle en perd 2,5 (60,3 → 57,8). Les deux finissent vers 60 : l'écart vient surtout de la CE simple (54,9 contre 60,3). Pistes, non testées :
-   - la taille des lots : 128 chez Appolinaire, 1 024 chez Daniel ;
+   - les réglages d'entraînement (lots, taux d'apprentissage, patience) ;
    - la forme du poids : `sqrt(n_max / n_c)` chez Appolinaire, `N / (K · N_c)` chez Daniel.
-2. **Le DNN binaire NSL-KDD avec la CE** : 75,9 chez Appolinaire, 78,9 chez Daniel. Différences repérées : la couche de sortie (sigmoïde contre softmax à 2 sorties) et la taille des lots.
+2. **Le DNN binaire NSL-KDD avec la CE** : 75,9 chez Appolinaire, 78,9 chez Daniel. Différences repérées : la couche de sortie (sigmoïde contre softmax à 2 sorties) et les réglages d'entraînement.
 3. **Le dernier commit d'Appolinaire évalue sur KDDTest-21** (protocole du laboratoire de l'article). Les autres chiffres utilisent KDDTest+. Ces résultats ne se comparent pas directement.
 
 ## 5. Le plan de test d'Appolinaire, à jour
