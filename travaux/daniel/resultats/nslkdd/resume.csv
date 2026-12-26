@@ -1,0 +1,13 @@
+tache,modele,variante,accuracy,precision_macro,rappel_macro,f1_macro,taux_fausses_alertes,taux_detection
+binaire,LinearSVC,ponderation,0.7532,0.783,0.774,0.7528,0.076,0.624
+binaire,LinearSVC,smote,0.7524,0.7826,0.7733,0.7519,0.0755,0.6222
+binaire,LinearSVC,standard,0.7517,0.7824,0.7728,0.7512,0.0748,0.6204
+binaire,NaiveBayes,ponderation,0.5664,0.7382,0.6183,0.5269,0.0072,0.2437
+binaire,NaiveBayes,smote,0.5666,0.7383,0.6184,0.5272,0.0072,0.2441
+binaire,NaiveBayes,standard,0.5664,0.7382,0.6183,0.5269,0.0072,0.2437
+multiclasse,LinearSVC,ponderation,0.751,0.6221,0.5805,0.5317,0.0765,0.6917
+multiclasse,LinearSVC,smote,0.7802,0.6539,0.6559,0.5971,0.0926,0.7658
+multiclasse,LinearSVC,standard,0.7421,0.7342,0.5328,0.5539,0.0722,0.6337
+multiclasse,NaiveBayes,ponderation,0.4726,0.5062,0.4322,0.3297,0.3934,0.572
+multiclasse,NaiveBayes,smote,0.7421,0.6228,0.6204,0.5459,0.0626,0.743
+multiclasse,NaiveBayes,standard,0.4729,0.5064,0.4324,0.3299,0.3926,0.5718

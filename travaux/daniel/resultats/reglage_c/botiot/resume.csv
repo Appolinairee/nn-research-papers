@@ -1,0 +1,7 @@
+tache,modele,variante,C,accuracy,precision_macro,rappel_macro,f1_macro,taux_fausses_alertes,taux_detection
+binaire,LinearSVC,ponderation,1.0,0.9966,0.5182,0.9983,0.5343,0.0,0.9966
+binaire,LinearSVC,smote,1.0,0.9985,0.5398,0.9957,0.5732,0.007,0.9985
+binaire,LinearSVC,standard,1.0,0.9999,0.8963,0.8421,0.8672,0.3158,1.0
+multiclasse,LinearSVC,ponderation,0.01,0.8644,0.5238,0.5546,0.5117,0.8947,1.0
+multiclasse,LinearSVC,smote,10.0,0.8261,0.4388,0.9084,0.4826,0.0316,0.9962
+multiclasse,LinearSVC,standard,1.0,0.8726,0.6102,0.4709,0.4983,0.9789,1.0

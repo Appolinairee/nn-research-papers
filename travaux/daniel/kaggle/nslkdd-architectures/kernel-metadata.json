@@ -1,0 +1,17 @@
+{
+  "id": "ephramawaga/architectures-nsl-kdd",
+  "title": "Architectures NSL-KDD",
+  "code_file": "architectures-nslkdd.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "hassan06/nslkdd"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

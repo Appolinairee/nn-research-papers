@@ -56,3 +56,10 @@ Thumbs.db
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Apres la centralisation (22/12) : les memes regles dans le dossier d Appolinaire
+travaux/appolinaire/data/
+travaux/appolinaire/models/
+travaux/appolinaire/results/*.png
+travaux/appolinaire/results/*.json
+travaux/appolinaire/results/*.csv

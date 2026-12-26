@@ -1,0 +1,11 @@
+,,,accuracy,accuracy,precision_macro,precision_macro,rappel_macro,rappel_macro,f1_macro,f1_macro,taux_fausses_alertes,taux_fausses_alertes,taux_detection,taux_detection
+,,,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+tache,modele,variante,,,,,,,,,,,,
+binaire,dnn3,ce,0.7895,0.0078,0.8191,0.0084,0.8103,0.008,0.7892,0.0078,0.0393,0.0096,0.6599,0.0066
+binaire,dnn3,ce_ajustee,0.79,0.0085,0.819,0.0091,0.8106,0.0087,0.7897,0.0085,0.0404,0.0105,0.6616,0.007
+binaire,dnn3,ce_ponderee,0.775,0.0187,0.8096,0.0207,0.7974,0.0193,0.7744,0.0187,0.0413,0.0241,0.636,0.0153
+binaire,dnn3,focale,0.7855,0.0106,0.813,0.0144,0.8056,0.0119,0.7852,0.0105,0.0494,0.0219,0.6605,0.0023
+multiclasse,dnn3,ce,0.7797,0.0057,0.8435,0.0085,0.5712,0.011,0.603,0.0123,0.0401,0.0044,0.6671,0.006
+multiclasse,dnn3,ce_ajustee,0.782,0.0034,0.7097,0.0047,0.6516,0.0136,0.5625,0.0061,0.0577,0.0104,0.7436,0.018
+multiclasse,dnn3,ce_ponderee,0.7832,0.0136,0.7005,0.0208,0.6327,0.01,0.5783,0.0251,0.0334,0.004,0.6956,0.0184
+multiclasse,dnn3,focale,0.7794,0.0052,0.8547,0.0134,0.5665,0.021,0.5993,0.0244,0.0276,0.0008,0.6573,0.0109

@@ -1,0 +1,6 @@
+kaggle.json
+access_token
+.env
+__pycache__/
+.ipynb_checkpoints/
+*.parquet

@@ -1,0 +1,15 @@
+jeu,tache,partie,classe,effectif,part
+botiot,binaire,entrainement,attaque,2934435,0.9998698385623362
+botiot,binaire,entrainement,normal,382,0.0001301614376637453
+botiot,binaire,test,attaque,733610,0.9998705201681874
+botiot,binaire,test,normal,95,0.0001294798318125132
+botiot,multiclasse,entrainement,DDoS,1541299,0.5251772086641178
+botiot,multiclasse,entrainement,DoS,1320208,0.4498433803538687
+botiot,multiclasse,entrainement,Reconnaissance,72865,0.0248277831292377
+botiot,multiclasse,entrainement,Normal,382,0.0001301614376637453
+botiot,multiclasse,entrainement,Theft,63,2.146641511208365e-05
+botiot,multiclasse,test,DDoS,385325,0.5251770125595436
+botiot,multiclasse,test,DoS,330052,0.44984292051982744
+botiot,multiclasse,test,Reconnaissance,18217,0.024828779959247926
+botiot,multiclasse,test,Normal,95,0.0001294798318125132
+botiot,multiclasse,test,Theft,16,2.1807129568423275e-05

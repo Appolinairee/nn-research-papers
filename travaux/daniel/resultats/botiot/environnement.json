@@ -1,0 +1,7 @@
+{
+  "jeu": "botiot",
+  "python": "3.13.18",
+  "scikit_learn": "1.6.1",
+  "imbalanced_learn": "0.14.2",
+  "duree_totale_s": 4528
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ephramawaga/architectures-bot-iot",
+  "title": "Architectures Bot-IoT",
+  "code_file": "architectures-botiot.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "alagapie/bot-iot"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

@@ -1,0 +1,13 @@
+tache,modele,variante,DoS,Probe,R2L,U2R,attaque,normal
+binaire,LinearSVC,ponderation,,,,,0.624,0.924
+binaire,LinearSVC,smote,,,,,0.6222,0.9245
+binaire,LinearSVC,standard,,,,,0.6204,0.9252
+binaire,NaiveBayes,ponderation,,,,,0.2437,0.9928
+binaire,NaiveBayes,smote,,,,,0.2441,0.9928
+binaire,NaiveBayes,standard,,,,,0.2437,0.9928
+multiclasse,LinearSVC,ponderation,0.8008,0.6791,0.1112,0.3881,,0.9235
+multiclasse,LinearSVC,smote,0.8085,0.7206,0.3354,0.5075,,0.9074
+multiclasse,LinearSVC,standard,0.8068,0.6605,0.0301,0.2388,,0.9278
+multiclasse,NaiveBayes,ponderation,0.4753,0.0983,0.3242,0.6567,,0.6066
+multiclasse,NaiveBayes,smote,0.7386,0.4042,0.3801,0.6418,,0.9374
+multiclasse,NaiveBayes,standard,0.4755,0.0983,0.3242,0.6567,,0.6074

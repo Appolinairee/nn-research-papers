@@ -1,0 +1,15 @@
+{
+  "jeu": "unsw",
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "scikit_learn": "1.6.1",
+  "appareil": "cuda",
+  "gpu": "Tesla T4",
+  "taille_lot": 1024,
+  "taux": 0.001,
+  "epochs_max": 100,
+  "patience": 10,
+  "gamma": 2.0,
+  "alpha_article": 0.25,
+  "duree_totale_s": 359
+}

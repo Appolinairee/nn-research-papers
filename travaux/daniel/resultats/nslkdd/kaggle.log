@@ -1,0 +1,53 @@
+[{"stream_name":"stderr","time":9.209779841,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":9.209834254,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":10.627915187,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.627959213,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.62803402,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.628051893,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.474885136,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.474921418,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.474925346,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.474928125,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":18.301061188,"data":"Python 3.13.18 | scikit-learn 1.6.1 | imbalanced-learn 0.14.2\n"}
+,{"stream_name":"stdout","time":18.501320808,"data":"[info] plusieurs fichiers pour 'KDDTrain\\+\\.(txt|csv)', on prend le premier : ['/kaggle/input/datasets/hassan06/nslkdd/KDDTrain+.txt', '/kaggle/input/datasets/hassan06/nslkdd/nsl-kdd/KDDTrain+.txt']\n"}
+,{"stream_name":"stdout","time":19.663422649,"data":"[info] plusieurs fichiers pour 'KDDTest\\+\\.(txt|csv)', on prend le premier : ['/kaggle/input/datasets/hassan06/nslkdd/KDDTest+.txt', '/kaggle/input/datasets/hassan06/nslkdd/nsl-kdd/KDDTest+.txt']\n"}
+,{"stream_name":"stdout","time":19.727596293,"data":"nslkdd : 125973 lignes d'entraînement, 22544 de test, 41 caractéristiques (1 s)\n"}
+,{"stream_name":"stdout","time":19.8674764,"data":"binaire : IR = 1\n"}
+,{"stream_name":"stdout","time":19.867513176,"data":"multiclasse : IR = 1 295\n"}
+,{"stream_name":"stdout","time":20.595867417,"data":"Matrice d'entraînement : (125973, 122) | test : (22544, 122)\n"}
+,{"stream_name":"stdout","time":34.19755816,"data":"binaire     LinearSVC  standard    graine=None | acc=0.7517 F1 macro=0.7512 rappel macro=0.7728 | 13 s\n"}
+,{"stream_name":"stdout","time":34.52345679,"data":"binaire     NaiveBayes standard    graine=None | acc=0.5664 F1 macro=0.5269 rappel macro=0.6183 | 0 s\n"}
+,{"stream_name":"stdout","time":43.800471047,"data":"binaire     LinearSVC  ponderation graine=None | acc=0.7532 F1 macro=0.7528 rappel macro=0.7740 | 9 s\n"}
+,{"stream_name":"stdout","time":44.370406188,"data":"binaire     NaiveBayes ponderation graine=None | acc=0.5664 F1 macro=0.5269 rappel macro=0.6183 | 0 s\n"}
+,{"stream_name":"stdout","time":62.593695905,"data":"  SMOTE graine 0 : 125973 -\u003e 134686 lignes (18 s)\n"}
+,{"stream_name":"stdout","time":75.046943987,"data":"binaire     LinearSVC  smote       graine=0 | acc=0.7532 F1 macro=0.7528 rappel macro=0.7741 | 12 s\n"}
+,{"stream_name":"stdout","time":75.350880405,"data":"binaire     NaiveBayes smote       graine=0 | acc=0.5666 F1 macro=0.5272 rappel macro=0.6184 | 0 s\n"}
+,{"stream_name":"stdout","time":93.635409811,"data":"  SMOTE graine 1 : 125973 -\u003e 134686 lignes (18 s)\n"}
+,{"stream_name":"stdout","time":123.722845965,"data":"binaire     LinearSVC  smote       graine=1 | acc=0.7518 F1 macro=0.7513 rappel macro=0.7728 | 30 s\n"}
+,{"stream_name":"stdout","time":124.043273686,"data":"binaire     NaiveBayes smote       graine=1 | acc=0.5666 F1 macro=0.5272 rappel macro=0.6184 | 0 s\n"}
+,{"stream_name":"stdout","time":142.07683543,"data":"  SMOTE graine 2 : 125973 -\u003e 134686 lignes (18 s)\n"}
+,{"stream_name":"stdout","time":147.878444821,"data":"binaire     LinearSVC  smote       graine=2 | acc=0.7522 F1 macro=0.7517 rappel macro=0.7731 | 6 s\n"}
+,{"stream_name":"stdout","time":148.207984219,"data":"binaire     NaiveBayes smote       graine=2 | acc=0.5666 F1 macro=0.5272 rappel macro=0.6184 | 0 s\n"}
+,{"stream_name":"stdout","time":234.244913787,"data":"multiclasse LinearSVC  standard    graine=None | acc=0.7421 F1 macro=0.5539 rappel macro=0.5328 | 86 s\n"}
+,{"stream_name":"stdout","time":234.762550111,"data":"multiclasse NaiveBayes standard    graine=None | acc=0.4729 F1 macro=0.3299 rappel macro=0.4324 | 0 s\n"}
+,{"stream_name":"stdout","time":397.384030246,"data":"multiclasse LinearSVC  ponderation graine=None | acc=0.7510 F1 macro=0.5317 rappel macro=0.5805 | 162 s\n"}
+,{"stream_name":"stdout","time":398.178312821,"data":"multiclasse NaiveBayes ponderation graine=None | acc=0.4726 F1 macro=0.3297 rappel macro=0.4322 | 0 s\n"}
+,{"stream_name":"stdout","time":410.804349233,"data":"  SMOTE graine 0 : 125973 -\u003e 336715 lignes (12 s)\n"}
+,{"stream_name":"stdout","time":556.041853631,"data":"multiclasse LinearSVC  smote       graine=0 | acc=0.7811 F1 macro=0.5984 rappel macro=0.6568 | 145 s\n"}
+,{"stream_name":"stdout","time":557.184409291,"data":"multiclasse NaiveBayes smote       graine=0 | acc=0.7441 F1 macro=0.5476 rappel macro=0.6217 | 1 s\n"}
+,{"stream_name":"stdout","time":569.810533859,"data":"  SMOTE graine 1 : 125973 -\u003e 336715 lignes (12 s)\n"}
+,{"stream_name":"stdout","time":802.0809228,"data":"multiclasse LinearSVC  smote       graine=1 | acc=0.7803 F1 macro=0.5964 rappel macro=0.6552 | 232 s\n"}
+,{"stream_name":"stdout","time":803.220705542,"data":"multiclasse NaiveBayes smote       graine=1 | acc=0.7395 F1 macro=0.5438 rappel macro=0.6189 | 1 s\n"}
+,{"stream_name":"stdout","time":815.751142244,"data":"  SMOTE graine 2 : 125973 -\u003e 336715 lignes (12 s)\n"}
+,{"stream_name":"stdout","time":1013.399936982,"data":"multiclasse LinearSVC  smote       graine=2 | acc=0.7793 F1 macro=0.5966 rappel macro=0.6557 | 198 s\n"}
+,{"stream_name":"stdout","time":1014.257518747,"data":"multiclasse NaiveBayes smote       graine=2 | acc=0.7427 F1 macro=0.5462 rappel macro=0.6206 | 1 s\n"}
+,{"stream_name":"stdout","time":1014.348863262,"data":"Terminé en 16.6 min. Fichiers dans /kaggle/working/resultats/nslkdd\n"}
+,{"stream_name":"stderr","time":1018.341617583,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1018.341655332,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1018.584227467,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1018.584265488,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1019.529020643,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1019.630362549,"data":"[NbConvertApp] Writing 54744 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1022.868091315,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1023.605262813,"data":"[NbConvertApp] Writing 378752 bytes to __results__.html\n"}
+]

@@ -45,3 +45,62 @@
 5. **Early stopping** : sur val loss ou val macro-F1 ?
 6. **Encodage catégoriel** : garder `<unknown>` ou coller exactement au one-hot 84 dims du labo ?
 7. **Périmètre** : NSL-KDD seul pour la comparaison croisée, ou UNSW-NB15 / BoT-IoT aussi ?
+
+---
+
+## Comparaison avec les autres travaux (ajout de Daniel, 23/12)
+
+Relevé dans le code de chacun. La colonne d'Appolinaire reprend son brouillon ci-dessus. Une case vide veut dire « sans objet » ou « pas encore fait ».
+
+### Données et découpage
+
+| Point | Appolinaire | Mame Lesse | Daniel |
+|---|---|---|---|
+| Test NSL-KDD | KDDTest+ (KDDTest-21 en variante) | KDDTest+ | KDDTest+ |
+| Test UNSW-NB15 | | partition officielle | partition officielle |
+| Bot-IoT | en cours | prévu : tirage stratifié 70 / 30 | version 5 %, tirage stratifié 80 / 20 (graine 42) |
+| Validation | 80 / 20 stratifié | 20 % de l'entraînement pour le balayage de profondeur ; arbres de base sans validation | 80 / 20 stratifié (graine 42) |
+
+### Prétraitement
+
+| Point | Appolinaire | Mame Lesse | Daniel |
+|---|---|---|---|
+| Variables catégorielles | one-hot + colonne `<unknown>` | encodage ordinal (inconnue → −1) | one-hot, modalités inconnues ignorées (ligne à zéro) |
+| Variables numériques | z-score ajusté sur l'entraînement | aucune (inutile pour les arbres) | z-score ajusté sur l'entraînement |
+
+### Entraînement des réseaux
+
+| Paramètre | Appolinaire | Daniel |
+|---|---|---|
+| Réseau | 512, 256, 128 | 512, 256, 128, et aussi dnn1, dnn2, cnn1 à cnn3 |
+| Optimiseur | Adam, lr = 1e-4, decay = 0.004 | Adam, lr = 1e-3 |
+| Batch | 64 | 1 024 |
+| Epochs max / patience | 250 / 25 | 100 / 10 |
+| Critère d'arrêt | macro-F1 de validation (à confirmer) | macro-F1 de validation |
+| Sortie binaire | sigmoïde + BCE | softmax à 2 sorties + CE |
+| Focal Loss | γ = 2, α = 0,25 | γ = 2, α = 0,25 |
+| Poids de la CE pondérée | `sqrt(n_max / n_c)` | `N / (K · N_c)` |
+| Seeds | 42, 43, 44 | 0, 1, 2 |
+
+Mame Lesse : 1 graine (42), modèles scikit-learn.
+
+### Mesures
+
+| | Appolinaire | Mame Lesse | Daniel |
+|---|---|---|---|
+| Principale | macro-F1 | macro-F1 | macro-F1 |
+| En plus | micro-F1, précision et rappel par classe | exactitude, exactitude équilibrée, détection, fausses alertes | exactitude, rappel macro, détection, fausses alertes, rappel par classe |
+| Écart « significatif » | moyenne ± écart type | | « séparés » : les 3 graines d'une variante toutes au-dessus des 3 de l'autre |
+
+## Points ouverts en plus des 7 ci-dessus
+
+8. **Taille du lot, taux d'apprentissage, patience** : nos deux chaînes DNN diffèrent surtout là (64 / 1e-4 / 25 contre 1 024 / 1e-3 / 10). C'est la piste la plus probable pour nos écarts de 3 à 5 points sur NSL-KDD (voir `SYNTHESE-EQUIPE.md`, § 4).
+9. **Poids de la CE pondérée** : une forme commune, ou les deux comparées ?
+10. **Découpage de Bot-IoT** : 70 / 30 ou 80 / 20, version 5 % ?
+11. **Liste minimale de mesures** pour tous, et un critère commun pour dire qu'un écart dépasse le hasard des graines.
+
+## Décisions
+
+| Date | Point | Décision |
+|---|---|---|
+| | | |

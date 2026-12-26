@@ -1,0 +1,73 @@
+[{"stream_name":"stderr","time":8.635727211,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.6357804,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":9.911173392,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.911208359,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.911214159,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.911219101,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.76142599,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.761467205,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.761473472,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.761478362,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":17.254548325000002,"data":"Python 3.13.18 | scikit-learn 1.6.1 | imbalanced-learn 0.14.2\n"}
+,{"stream_name":"stdout","time":17.738233661,"data":"Bot-IoT : fichiers 5 % complets, découpage stratifié 80/20 (graine 42), comme le découpage officiel\n"}
+,{"stream_name":"stdout","time":39.780510915,"data":"botiot : 2934817 lignes d'entraînement, 733705 de test, 11 caractéristiques (22 s)\n"}
+,{"stream_name":"stdout","time":40.934960584,"data":"binaire : IR = 7 682\n"}
+,{"stream_name":"stdout","time":40.935001493,"data":"multiclasse : IR = 24 465\n"}
+,{"stream_name":"stdout","time":47.413619737,"data":"Matrice d'entraînement : (2934817, 15) | test : (733705, 15)\n"}
+,{"stream_name":"stdout","time":52.202950292,"data":"Réglage : entraînement (2347853, 15) | validation (586964, 15)\n"}
+,{"stream_name":"stdout","time":149.219838002,"data":"  validation binaire     standard    C=0.001  F1 macro=0.5256\n"}
+,{"stream_name":"stdout","time":149.219872529,"data":"  validation binaire     standard    C=0.01   F1 macro=0.6808\n"}
+,{"stream_name":"stdout","time":149.219879429,"data":"  validation binaire     standard    C=0.1    F1 macro=0.7977\n"}
+,{"stream_name":"stdout","time":149.219885445,"data":"  validation binaire     standard    C=1.0    F1 macro=0.8381\n"}
+,{"stream_name":"stdout","time":149.219900718,"data":"  validation binaire     standard    C=10.0   F1 macro=0.8333\n"}
+,{"stream_name":"stdout","time":149.219911009,"data":"binaire standard : C retenu = 1.0 (96 s)\n"}
+,{"stream_name":"stdout","time":184.518226514,"data":"TEST binaire     standard    C=1.0 graine=None | F1 macro=0.8672\n"}
+,{"stream_name":"stdout","time":1090.529731949,"data":"  validation binaire     ponderation C=0.001  F1 macro=0.5287\n"}
+,{"stream_name":"stdout","time":1090.530014742,"data":"  validation binaire     ponderation C=0.01   F1 macro=0.5305 | NON CONVERGÉ\n"}
+,{"stream_name":"stdout","time":1090.53002671,"data":"  validation binaire     ponderation C=0.1    F1 macro=0.5598\n"}
+,{"stream_name":"stdout","time":1090.530033827,"data":"  validation binaire     ponderation C=1.0    F1 macro=0.5646\n"}
+,{"stream_name":"stdout","time":1090.530047155,"data":"  validation binaire     ponderation C=10.0   F1 macro=0.5553 | NON CONVERGÉ\n"}
+,{"stream_name":"stdout","time":1090.530051007,"data":"binaire ponderation : C retenu = 1.0 (906 s)\n"}
+,{"stream_name":"stdout","time":1682.770731508,"data":"TEST binaire     ponderation C=1.0 graine=None | F1 macro=0.5343 | NON CONVERGÉ\n"}
+,{"stream_name":"stdout","time":1759.805993645,"data":"  validation binaire     smote       C=0.001  F1 macro=0.5379\n"}
+,{"stream_name":"stdout","time":1759.806031532,"data":"  validation binaire     smote       C=0.01   F1 macro=0.5582\n"}
+,{"stream_name":"stdout","time":1759.806036682,"data":"  validation binaire     smote       C=0.1    F1 macro=0.5702\n"}
+,{"stream_name":"stdout","time":1759.806040749,"data":"  validation binaire     smote       C=1.0    F1 macro=0.5722\n"}
+,{"stream_name":"stdout","time":1759.806044924,"data":"  validation binaire     smote       C=10.0   F1 macro=0.5721\n"}
+,{"stream_name":"stdout","time":1759.806050589,"data":"binaire smote : C retenu = 1.0 (77 s)\n"}
+,{"stream_name":"stdout","time":1857.606896812,"data":"TEST binaire     smote       C=1.0 graine=0 | F1 macro=0.5770\n"}
+,{"stream_name":"stdout","time":1857.606952802,"data":"TEST binaire     smote       C=1.0 graine=1 | F1 macro=0.5643\n"}
+,{"stream_name":"stdout","time":1857.606959461,"data":"TEST binaire     smote       C=1.0 graine=2 | F1 macro=0.5784\n"}
+,{"stream_name":"stdout","time":2275.774981788,"data":"  validation multiclasse standard    C=0.001  F1 macro=0.4476\n"}
+,{"stream_name":"stdout","time":2275.775021965,"data":"  validation multiclasse standard    C=0.01   F1 macro=0.4874\n"}
+,{"stream_name":"stdout","time":2275.775028817,"data":"  validation multiclasse standard    C=0.1    F1 macro=0.4927\n"}
+,{"stream_name":"stdout","time":2275.775034627,"data":"  validation multiclasse standard    C=1.0    F1 macro=0.5051\n"}
+,{"stream_name":"stdout","time":2275.77504063,"data":"  validation multiclasse standard    C=10.0   F1 macro=0.5048\n"}
+,{"stream_name":"stdout","time":2275.775044918,"data":"multiclasse standard : C retenu = 1.0 (415 s)\n"}
+,{"stream_name":"stdout","time":2584.853794638,"data":"TEST multiclasse standard    C=1.0 graine=None | F1 macro=0.4983\n"}
+,{"stream_name":"stdout","time":2795.244325333,"data":"  validation multiclasse ponderation C=0.001  F1 macro=0.5217\n"}
+,{"stream_name":"stdout","time":2795.244376253,"data":"  validation multiclasse ponderation C=0.01   F1 macro=0.5248\n"}
+,{"stream_name":"stdout","time":2795.244383526,"data":"  validation multiclasse ponderation C=0.1    F1 macro=0.5242\n"}
+,{"stream_name":"stdout","time":2795.244389603,"data":"  validation multiclasse ponderation C=1.0    F1 macro=0.5078\n"}
+,{"stream_name":"stdout","time":2795.244395228,"data":"  validation multiclasse ponderation C=10.0   F1 macro=0.5048\n"}
+,{"stream_name":"stdout","time":2795.244401075,"data":"multiclasse ponderation : C retenu = 0.01 (208 s)\n"}
+,{"stream_name":"stdout","time":2879.100672383,"data":"TEST multiclasse ponderation C=0.01 graine=None | F1 macro=0.5117\n"}
+,{"stream_name":"stdout","time":4132.271149827,"data":"  validation multiclasse smote       C=0.001  F1 macro=0.4521\n"}
+,{"stream_name":"stdout","time":4132.271242741,"data":"  validation multiclasse smote       C=0.01   F1 macro=0.4664\n"}
+,{"stream_name":"stdout","time":4132.271250389,"data":"  validation multiclasse smote       C=0.1    F1 macro=0.4752\n"}
+,{"stream_name":"stdout","time":4132.271256739,"data":"  validation multiclasse smote       C=1.0    F1 macro=0.4844\n"}
+,{"stream_name":"stdout","time":4132.271262997,"data":"  validation multiclasse smote       C=10.0   F1 macro=0.4848\n"}
+,{"stream_name":"stdout","time":4132.271269159,"data":"multiclasse smote : C retenu = 10.0 (1253 s)\n"}
+,{"stream_name":"stdout","time":5441.734009097,"data":"TEST multiclasse smote       C=10.0 graine=0 | F1 macro=0.4861\n"}
+,{"stream_name":"stdout","time":5441.734053098,"data":"TEST multiclasse smote       C=10.0 graine=1 | F1 macro=0.4844\n"}
+,{"stream_name":"stdout","time":5441.734060495,"data":"TEST multiclasse smote       C=10.0 graine=2 | F1 macro=0.4773\n"}
+,{"stream_name":"stdout","time":5441.889700576,"data":"Terminé en 90.4 min. Fichiers dans /kaggle/working/reglage_c/botiot\n"}
+,{"stream_name":"stderr","time":5448.120612525,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5448.120657108,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5448.350558065,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5448.350588451,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5449.373322671,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":5449.488287697,"data":"[NbConvertApp] Writing 58603 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":5452.927441357,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5453.802333825,"data":"[NbConvertApp] Writing 404313 bytes to __results__.html\n"}
+]
