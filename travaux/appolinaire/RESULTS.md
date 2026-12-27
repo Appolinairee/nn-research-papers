@@ -18,6 +18,25 @@ Avec le protocole exact du papier (sigmoid+BCE), FL < CE de ~1.9 pts —
 **inverse du résultat papier** (FL > CE de +3 pts). Les valeurs absolues
 restent ~5-8 pts sous le papier (76 vs ~81-84 F1).
 
+## Classification binaire — protocole labo NTUST (KDDTest-21 + MinMax par split)
+
+Variante de preprocessing inspirée du pipeline du co-auteur du papier
+(`setyawp25`, repo KDD-CNNLSTM) : test = **KDDTest-21** (attaques absentes du
+train), MinMaxScaler **fit séparément sur train et test**. Run CPU Kaggle,
+12 runs (2 losses × plain/pondéré × seeds 42/43/44).
+
+| Loss | Seeds 42/43/44 (macro-F1) | Moyenne |
+|---|---|---|
+| BCE plain | .5128 / .5228 / .5156 | **.5171 ± .005** |
+| BFL γ=2 α=.25 | .4942 / .5022 / .4948 | **.4970 ± .005** |
+| BCE pondérée | .5143 / .5238 / .5165 | **.5182 ± .005** |
+| BFL pondérée | .4950 / .5021 / .4963 | **.4978 ± .004** |
+
+**FL < CE reproduit une 3ᵉ fois** (~2 pts, stable sur les 6 seeds) — le
+preprocessing labo n'explique pas l'écart avec le papier. Les scores absolus
+(~0.52) sont très inférieurs au 0.84 rapporté : KDDTest-21 est beaucoup plus
+dur (distribution shift) et/ou leur F1 n'est pas un macro-F1.
+
 ## Classification multiclass (5 classes) — NSL-KDD
 
 Le papier observe l'**anomalie inverse** : FL < CE à toutes les profondeurs
@@ -37,8 +56,10 @@ Le papier observe l'**anomalie inverse** : FL < CE à toutes les profondeurs
 - **Multiclass** : reproduction fidèle du papier, anomalie « FL < CE » incluse.
 - **Binaire** : le gain FL du papier **n'est pas reproduit** — avec sigmoid+BCE
   (protocole exact), FL < CE de ~1.9 pts là où le papier a FL > CE de +3 pts.
+  Idem sous protocole labo NTUST (KDDTest-21 + MinMax) : FL < CE de ~2 pts.
   Écart résiduel ~5-8 pts sur les valeurs absolues (split/normalisation
-  non spécifiés dans le papier).
+  non spécifiés dans le papier ; rappel : leurs baselines CE/SMOTE sont
+  **citées d'autres papiers**, pas leurs propres runs).
 - La **pondération de classes** apporte +5.5 pts de macro-F1 en multiclass —
   plus que le facteur focal seul. Extension maison, absente du papier.
 - **GBDT > DNN** en binaire (+10 pts), ~1000× plus rapide (9 s vs ~15 min).
@@ -49,4 +70,5 @@ Le papier observe l'**anomalie inverse** : FL < CE à toutes les profondeurs
 - [DNN binaire sigmoid+BCE](https://www.kaggle.com/code/appolinaireadande/nids-dnn-binary-nsl-kdd) — protocole exact du papier
 - [CNN Conv1D NSL-KDD](https://www.kaggle.com/code/appolinaireadande/nids-cnn-nsl-kdd) — multiclass + binaire
 - [GBDT baseline NSL-KDD](https://www.kaggle.com/code/appolinaireadande/gbdt-baseline-nsl-kdd) — LightGBM
-- [DNN BoT-IoT](https://www.kaggle.com/code/tonyadande/nids-dnn-bot-iot) — compte secondaire, en cours
+- [DNN BoT-IoT](https://www.kaggle.com/code/tonyadande/nids-dnn-bot-iot) — compte secondaire, annulé (timeout 12h)
+- `nids-dnn-lab-bin-cpu` (tonyadande, privé) — protocole labo NTUST binaire, COMPLETE
