@@ -2,11 +2,6 @@
 
 ## Classification binaire (normal vs attack) — NSL-KDD
 
-Le papier y observe un gain FL > CE de ~3 pts de F1 (Table 8, DNN layer 3 :
-CE 0.807 vs FL 0.839). Attention : ce n'est **pas** son plus fort gain —
-Table 8 montre +4.9 pts sur UNSW-NB15, et la Table 9 (CNN) montre même
-FL < CE sur UNSW-NB15 (−0.3 pt).
-
 | Modèle | Loss | Accuracy | Macro-F1 | Papier F1 |
 |---|---|---|---|---|
 | **DNN sigmoid+BCE** | CE | 75.95 ± 1.14 | **75.91 ± 1.07** | 0.807 |
@@ -16,16 +11,11 @@ FL < CE sur UNSW-NB15 (−0.3 pt).
 | **GBDT** (LightGBM) | — | 78.75 | **78.70** | baseline ~0.78-0.80 |
 | CNN | CE / FL | *annulé (timeout 12h ×3)* | *idem* | FL > CE |
 
-Avec le protocole exact du papier (sigmoid+BCE), FL < CE de ~1.9 pts —
-**inverse du résultat papier** (FL > CE de +3 pts). Les valeurs absolues
-restent ~5-8 pts sous le papier (76 vs ~81-84 F1).
+FL < CE de ~1.9 pts
+Un effet **inverse du résultat papier** (FL > CE de +3 pts).
+Pour le binaire, le Gradient Boosting Decision Tree surplante les réseaux de neurones.
 
 ## Classification binaire — protocole labo NTUST (KDDTest-21 + MinMax par split)
-
-Variante de preprocessing inspirée du pipeline du co-auteur du papier
-(`setyawp25`, repo KDD-CNNLSTM) : test = **KDDTest-21** (attaques absentes du
-train), MinMaxScaler **fit séparément sur train et test**. Run CPU Kaggle,
-12 runs (2 losses × plain/pondéré × seeds 42/43/44).
 
 | Loss | Seeds 42/43/44 (macro-F1) | Moyenne |
 |---|---|---|
@@ -34,10 +24,7 @@ train), MinMaxScaler **fit séparément sur train et test**. Run CPU Kaggle,
 | BCE pondérée | .5143 / .5238 / .5165 | **.5182 ± .005** |
 | BFL pondérée | .4950 / .5021 / .4963 | **.4978 ± .004** |
 
-**FL < CE reproduit une 3ᵉ fois** (~2 pts, stable sur les 6 seeds) — le
-preprocessing labo n'explique pas l'écart avec le papier. Les scores absolus
-(~0.52) sont très inférieurs au 0.84 rapporté : KDDTest-21 est beaucoup plus
-dur (distribution shift) et/ou leur F1 n'est pas un macro-F1.
+FL < CE
 
 ## Classification multiclass (5 classes) — NSL-KDD
 
@@ -53,18 +40,45 @@ Le papier observe l'**anomalie inverse** : FL < CE à toutes les profondeurs
 | **GBDT** (LightGBM) | — | 76.30 | 57.05 | — |
 | CNN | CE / FL | *annulé (timeout 12h ×3)* | *idem* | L1 : 0.523 / **0.555** |
 
+*± = écart-type sur 3 seeds. Le seed agit sur : initialisation des poids,
+masques de dropout à chaque batch, ordre de mélange des données (shuffling),
+split train/val stratifié.*
+
 ## Enseignements
 
 - **Multiclass** : reproduction fidèle du papier, anomalie « FL < CE » incluse.
-- **Binaire** : le gain FL du papier **n'est pas reproduit** — avec sigmoid+BCE
-  (protocole exact), FL < CE de ~1.9 pts là où le papier a FL > CE de +3 pts.
-  Idem sous protocole labo NTUST (KDDTest-21 + MinMax) : FL < CE de ~2 pts.
-  Écart résiduel ~5-8 pts sur les valeurs absolues (split/normalisation
-  non spécifiés dans le papier ; rappel : leurs baselines CE/SMOTE sont
-  **citées d'autres papiers**, pas leurs propres runs).
+- **Binaire** : le gain FL du papier **n'est pas reproduit**
 - La **pondération de classes** apporte +5.5 pts de macro-F1 en multiclass —
-  plus que le facteur focal seul. Extension maison, absente du papier.
+  plus que le facteur focal seul. Une extension propre non prise en compte par le papier.
 - **GBDT > DNN** en binaire (+10 pts), ~1000× plus rapide (9 s vs ~15 min).
+
+## Pourquoi ?
+
+**Côté papier (référence non contrôlée)** :
+
+- Les baselines CE et SMOTE ne sont **pas leurs runs** : chiffres cités des
+  références [6], [4], [21] — préprocessing, split et seeds de ces travaux
+  sont inconnus. La comparaison « FL > CE » est inter-papiers, pas contrôlée.
+- Protocole sous-spécifié : encodage des features catégoorielles,
+  normalisation, split train/test, nombre de runs/seeds — rien n'est documenté.
+- Variante de F1 rapportée jamais précisée (micro / macro / par classe).
+- Runs probablement non répliqués : les valeurs sont des scalaires uniques,
+  sans moyenne ni variance — un coup de chance suffit à produire un écart
+  de 3 pts.
+- Code source jamais publié (`Mulyanto/FL-NIDS` vide) → vérification impossible.
+
+**Côté mécanisme (pourquoi FL échoue chez nous)** :
+
+- α = 0.25 **dévalue la classe attaque** (poids 0.25 vs 0.75) : les erreurs
+  sur la minorité coûtent 3× moins cher → le modèle tolère les faux négatifs.
+- Réglage calibré pour RetinaNet (déséquilibre ~1:1000) ; sur NSL-KDD le
+  ratio est ~2:1 — le terme γ=(1−p_t)^γ corrige déjà partiellement le
+  déséquilibre, α ne fait qu'annuler une partie de ce bénéfice.
+- Sur données tabulaires, les benchmarks récents (CLIMB NeurIPS'25,
+  Neurocomputing'25) montrent focal loss neutre ou nuisible ; la
+  **pondération de classes** est le remède le plus fiable.
+- FL < CE reproduit **3 fois** (protocole standard, protocole labo NTUST,
+  multiclass) — l'effet est stable, pas du bruit de seed.
 
 ## Notebooks Kaggle
 
