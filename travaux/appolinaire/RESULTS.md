@@ -59,12 +59,16 @@ split train/val stratifié.*
 - Les baselines CE et SMOTE ne sont **pas leurs runs** : chiffres cités des
   références [6], [4], [21] — préprocessing, split et seeds de ces travaux
   sont inconnus. La comparaison « FL > CE » est inter-papiers, pas contrôlée.
+
 - Protocole sous-spécifié : encodage des features catégoorielles,
   normalisation, split train/test, nombre de runs/seeds — rien n'est documenté.
-- Variante de F1 rapportée jamais précisée (micro / macro / par classe).
+
+- Variante de F1 rapportée jamais précisée (micro / macro / par classe)
+
 - Runs probablement non répliqués : les valeurs sont des scalaires uniques,
   sans moyenne ni variance — un coup de chance suffit à produire un écart
-  de 3 pts.
+  de 3 pts
+  
 - Code source jamais publié (`Mulyanto/FL-NIDS` vide) → vérification impossible.
 
 **Côté mécanisme (pourquoi FL échoue chez nous)** :
