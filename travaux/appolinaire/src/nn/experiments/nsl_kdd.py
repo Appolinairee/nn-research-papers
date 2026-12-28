@@ -10,10 +10,11 @@ from src.core.backend import NumpyBackend
 from src.core.types import Array
 from src.data.nsl_kdd import NSLKDD_CLASSES, NSLKDDData
 from src.evaluation.classification import ClassificationReport, evaluate_multiclass, report_from_predictions
-from src.models.dnn import create_dnn_binary, create_dnn_nsl_kdd
+from src.models.dnn import create_dnn_binary, create_dnn_nsl_kdd, create_dnn_nsl_kdd_sigmoid
 from src.nn.activations import Dropout, Softmax
 from src.nn.layers import Dense
 from src.nn.losses import (
+    BinaryAsymmetricLoss,
     BinaryCrossEntropy,
     BinaryFocalLoss,
     MulticlassCrossEntropy,
@@ -205,10 +206,13 @@ def build_nsl_kdd_binary_losses(config, backend=None, *, pos_weight=None):
         gamma=config.focal_gamma, alpha=config.focal_alpha, backend=backend,
         pos_weight=pos_weight,
     )
-    return {
+    losses = {
         "binary_cross_entropy": BinaryCrossEntropy(backend=backend, pos_weight=pos_weight),
         "binary_focal_loss": focal,
     }
+    if pos_weight is None:
+        losses["binary_asymmetric_loss"] = BinaryAsymmetricLoss(backend=backend)
+    return losses
 
 
 def _run_binary(X_train, y_train, X_val, y_val, X_test, y_test_idx, config, loss, seed, backend, verbose, model_factory=None):
@@ -265,6 +269,29 @@ def _binary_eval_loss(model, X, y_idx, config, backend):
         ) * len(batch)
         count += len(batch)
     return total / count
+
+
+def run_nsl_kdd_multiclass_asl(
+    X_train, y_train, X_val, y_val, X_test, y_test,
+    config, seed=42, backend=None, verbose=False,
+):
+    """Multiclass ASL in one-vs-rest mode: sigmoid per class + BinaryAsymmetricLoss.
+
+    y_* are one-hot arrays (n, K). Returns an NSLKDDResult like the other runs.
+    """
+    backend = backend or NumpyBackend()
+    loss = BinaryAsymmetricLoss(backend=backend)
+
+    def factory(input_dim, class_count, seed, backend):
+        return create_dnn_nsl_kdd_sigmoid(
+            input_dim, class_count, config.architecture, config.dropout_rate,
+            seed, backend, dropout_after=config.dropout_after,
+        )
+
+    return _run(
+        X_train, y_train, X_val, y_val, X_test, y_test,
+        config, loss, seed, backend, False, verbose, factory,
+    )
 
 
 def run_nsl_kdd_binary_comparison(
