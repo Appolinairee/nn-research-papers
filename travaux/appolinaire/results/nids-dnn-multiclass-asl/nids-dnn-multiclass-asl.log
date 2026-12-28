@@ -1,0 +1,48 @@
+[{"stream_name":"stderr","time":8.218410831,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.218452016,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.218457356,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.218460861,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.832836135,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.83287112,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.832877298,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.832881541999999,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":16.000574067,"data":"CuPy 14.0.1 | CUDA: True\n"}
+,{"stream_name":"stdout","time":23.171105169,"data":"backend: cupy\n"}
+,{"stream_name":"stdout","time":27.124563738,"data":"multiclass classes: ('normal', 'dos', 'probe', 'r2l', 'u2r')\n"}
+,{"stream_name":"stdout","time":27.124602885,"data":"train (100778, 125) | val (25195, 125) | test (22544, 125)\n"}
+,{"stream_name":"stdout","time":27.38248798,"data":"Début de l’entraînement sur cupy avec BinaryAsymmetricLoss\n"}
+,{"stream_name":"stdout","time":120.484943927,"data":"Epoch 10/250 - loss: 0.0050 - val_loss: 0.0058\n"}
+,{"stream_name":"stdout","time":207.793742092,"data":"Epoch 20/250 - loss: 0.0046 - val_loss: 0.0053\n"}
+,{"stream_name":"stdout","time":294.768014764,"data":"Epoch 30/250 - loss: 0.0044 - val_loss: 0.0052\n"}
+,{"stream_name":"stdout","time":381.555105936,"data":"Epoch 40/250 - loss: 0.0043 - val_loss: 0.0050\n"}
+,{"stream_name":"stdout","time":468.207107686,"data":"Epoch 50/250 - loss: 0.0042 - val_loss: 0.0050\n"}
+,{"stream_name":"stdout","time":554.727226633,"data":"Epoch 60/250 - loss: 0.0041 - val_loss: 0.0049\n"}
+,{"stream_name":"stdout","time":640.925113213,"data":"Epoch 70/250 - loss: 0.0041 - val_loss: 0.0049\n"}
+,{"stream_name":"stdout","time":727.202747138,"data":"Epoch 80/250 - loss: 0.0041 - val_loss: 0.0048\n"}
+,{"stream_name":"stdout","time":813.752979495,"data":"Epoch 90/250 - loss: 0.0040 - val_loss: 0.0048\n"}
+,{"stream_name":"stdout","time":900.687468197,"data":"Epoch 100/250 - loss: 0.0040 - val_loss: 0.0047\n"}
+,{"stream_name":"stdout","time":987.311398246,"data":"Epoch 110/250 - loss: 0.0040 - val_loss: 0.0047\n"}
+,{"stream_name":"stdout","time":1073.733768786,"data":"Epoch 120/250 - loss: 0.0039 - val_loss: 0.0047\n"}
+,{"stream_name":"stdout","time":1159.730365312,"data":"Epoch 130/250 - loss: 0.0039 - val_loss: 0.0047\n"}
+,{"stream_name":"stdout","time":1246.453382717,"data":"Epoch 140/250 - loss: 0.0039 - val_loss: 0.0047\n"}
+,{"stream_name":"stdout","time":1332.847824192,"data":"Epoch 150/250 - loss: 0.0039 - val_loss: 0.0046\n"}
+,{"stream_name":"stdout","time":1419.703669844,"data":"Epoch 160/250 - loss: 0.0039 - val_loss: 0.0046\n"}
+,{"stream_name":"stdout","time":1506.676106415,"data":"Epoch 170/250 - loss: 0.0038 - val_loss: 0.0046\n"}
+,{"stream_name":"stdout","time":1594.008464861,"data":"Epoch 180/250 - loss: 0.0038 - val_loss: 0.0046\n"}
+,{"stream_name":"stdout","time":1681.074517039,"data":"Epoch 190/250 - loss: 0.0038 - val_loss: 0.0046\n"}
+,{"stream_name":"stdout","time":1767.686383155,"data":"Epoch 200/250 - loss: 0.0038 - val_loss: 0.0046\n"}
+,{"stream_name":"stdout","time":1854.166526125,"data":"Epoch 210/250 - loss: 0.0038 - val_loss: 0.0046\n"}
+,{"stream_name":"stdout","time":1940.825649362,"data":"Epoch 220/250 - loss: 0.0038 - val_loss: 0.0045\n"}
+,{"stream_name":"stdout","time":2027.785863392,"data":"Epoch 230/250 - loss: 0.0038 - val_loss: 0.0045\n"}
+,{"stream_name":"stdout","time":2114.793728342,"data":"Epoch 240/250 - loss: 0.0038 - val_loss: 0.0045\n"}
+,{"stream_name":"stdout","time":2201.089351898,"data":"Epoch 250/250 - loss: 0.0038 - val_loss: 0.0045\n"}
+,{"stream_name":"stdout","time":2202.286033869,"data":"{'seed': 42, 'loss': 'asl', 'accuracy': 0.7540365507452094, 'macro_precision': 0.6861967972353442, 'macro_recall': 0.4925868625798103, 'macro_f1': 0.48613248871650583, 'best_epoch': 250, 'test_loss': 1.1526759379724854, 'seconds': 2173.7}\n"}
+,{"stream_name":"stderr","time":2207.519448688,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2207.51947653,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2207.697233956,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2207.697276486,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2208.514679564,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":2208.592849573,"data":"[NbConvertApp] Writing 9907 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":2211.215215462,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2211.738889406,"data":"[NbConvertApp] Writing 293054 bytes to __results__.html\n"}
+]

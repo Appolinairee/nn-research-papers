@@ -8,12 +8,18 @@
 | **DNN sigmoid+BFL** | FL | 74.15 ± 0.64 | 74.01 ± 0.62 | **0.839** |
 | **DNN sigmoid+BCE** | CE pondérée *(ext.)* | 76.23 ± 1.17 | **76.19 ± 1.18** | — |
 | **DNN sigmoid+BCE** | FL pondérée *(ext.)* | 74.29 ± 0.61 | 74.13 ± 0.57 | — |
+| **DNN sigmoid+ASL** | ASL (γ⁺=0, γ⁻=4, m=0.05) | 81.13 | **81.12** | — |
 | **GBDT** (LightGBM) | — | 78.75 | **78.70** | baseline ~0.78-0.80 |
 | CNN | CE / FL | *annulé (timeout 12h ×3)* | *idem* | FL > CE |
 
 FL < CE de ~1.9 pts
 Un effet **inverse du résultat papier** (FL > CE de +3 pts).
 Pour le binaire, le Gradient Boosting Decision Tree surplante les réseaux de neurones.
+
+**ASL** (Ridnik et al., ICCV 2021) : seed 42 unique, même protocole.
+**+5.4 pts vs BCE, +6.4 pts vs BFL** — le meilleur score DNN binaire obtenu.
+Le mécanisme corrigé : γ⁻=4 filtre les négatifs « faciles » sans jamais
+atténuer les positifs (γ⁺=0), contrairement à α=0.25 qui dévalue la minorité.
 
 ## Classification binaire — protocole labo NTUST (KDDTest-21 + MinMax par split)
 
@@ -37,17 +43,25 @@ Le papier observe l'**anomalie inverse** : FL < CE à toutes les profondeurs
 | DNN | FL | 76.42 ± 0.35 | 53.94 ± 0.77 | 0.473 |
 | DNN | CE pondérée *(ext.)* | 76.53 ± 1.50 | 60.44 ± 2.79 | — |
 | DNN | FL pondérée *(ext.)* | 76.83 ± 1.03 | 59.77 ± 2.17 | — |
+| DNN OvR sigmoid | ASL (γ⁺=0, γ⁻=4, m=0.05) | 75.40 | 48.61 | — |
 | **GBDT** (LightGBM) | — | 76.30 | 57.05 | — |
 | CNN | CE / FL | *annulé (timeout 12h ×3)* | *idem* | L1 : 0.523 / **0.555** |
 
 *± = écart-type sur 3 seeds. Le seed agit sur : initialisation des poids,
 masques de dropout à chaque batch, ordre de mélange des données (shuffling),
-split train/val stratifié.*
+split train/val stratifié. ASL OvR : seed 42 unique, 250 epochs (pas
+d'early stop — la val_loss continuait de baisser pendant que le macro-F1
+se dégradait) ; accuracy stable mais classes rares sacrifiées → le vrai
+problème multiclass est le déséquilibre de classes, pas la forme de la loss.*
 
 ## Enseignements
 
 - **Multiclass** : reproduction fidèle du papier, anomalie « FL < CE » incluse.
-- **Binaire** : le gain FL du papier **n'est pas reproduit**
+- **Binaire** : le gain FL du papier **n'est pas reproduit** — mais **ASL
+  le dépasse largement** (+5.4 pts vs BCE) : le défaut de focal loss est
+  bien α=0.25, pas l'idée de modulation par la confiance.
+- **Multiclass** : ni focal ni ASL n'aiment les classes rares sans
+  pondération — CE pondérée reste la meilleure loss multiclass.
 - La **pondération de classes** apporte +5.5 pts de macro-F1 en multiclass —
   plus que le facteur focal seul. Une extension propre non prise en compte par le papier.
 - **GBDT > DNN** en binaire (+10 pts), ~1000× plus rapide (9 s vs ~15 min).
@@ -92,3 +106,5 @@ split train/val stratifié.*
 - [GBDT baseline NSL-KDD](https://www.kaggle.com/code/appolinaireadande/gbdt-baseline-nsl-kdd) — LightGBM
 - [DNN BoT-IoT](https://www.kaggle.com/code/tonyadande/nids-dnn-bot-iot) — compte secondaire, annulé (timeout 12h)
 - `nids-dnn-lab-bin-cpu` (tonyadande, privé) — protocole labo NTUST binaire, COMPLETE
+- [DNN binaire ASL](https://www.kaggle.com/code/appolinaireadande/nids-dnn-binary-asl) — BCE/BFL/ASL, seed 42 — COMPLETE
+- [DNN multiclass ASL OvR](https://www.kaggle.com/code/tonyadande/nids-dnn-multiclass-asl) — seed 42 — COMPLETE
