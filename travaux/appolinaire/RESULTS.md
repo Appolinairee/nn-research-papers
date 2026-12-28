@@ -2,8 +2,10 @@
 
 ## Classification binaire (normal vs attack) — NSL-KDD
 
-Le papier observe ici le **plus fort gain du focal loss** : FL > CE de ~3 pts
-de F1 (Table 8, DNN layer 3 : CE 0.807 vs FL 0.839 ; gains aussi sur CNN).
+Le papier y observe un gain FL > CE de ~3 pts de F1 (Table 8, DNN layer 3 :
+CE 0.807 vs FL 0.839). Attention : ce n'est **pas** son plus fort gain —
+Table 8 montre +4.9 pts sur UNSW-NB15, et la Table 9 (CNN) montre même
+FL < CE sur UNSW-NB15 (−0.3 pt).
 
 | Modèle | Loss | Accuracy | Macro-F1 | Papier F1 |
 |---|---|---|---|---|
@@ -12,7 +14,7 @@ de F1 (Table 8, DNN layer 3 : CE 0.807 vs FL 0.839 ; gains aussi sur CNN).
 | **DNN sigmoid+BCE** | CE pondérée *(ext.)* | 76.23 ± 1.17 | **76.19 ± 1.18** | — |
 | **DNN sigmoid+BCE** | FL pondérée *(ext.)* | 74.29 ± 0.61 | 74.13 ± 0.57 | — |
 | **GBDT** (LightGBM) | — | 78.75 | **78.70** | baseline ~0.78-0.80 |
-| CNN | CE / FL | *en cours* | *en cours* | FL > CE |
+| CNN | CE / FL | *annulé (timeout 12h ×3)* | *idem* | FL > CE |
 
 Avec le protocole exact du papier (sigmoid+BCE), FL < CE de ~1.9 pts —
 **inverse du résultat papier** (FL > CE de +3 pts). Les valeurs absolues
@@ -49,7 +51,7 @@ Le papier observe l'**anomalie inverse** : FL < CE à toutes les profondeurs
 | DNN | CE pondérée *(ext.)* | 76.53 ± 1.50 | 60.44 ± 2.79 | — |
 | DNN | FL pondérée *(ext.)* | 76.83 ± 1.03 | 59.77 ± 2.17 | — |
 | **GBDT** (LightGBM) | — | 76.30 | 57.05 | — |
-| CNN | CE / FL | *en cours* | *en cours* | L1 : 0.523 / **0.555** |
+| CNN | CE / FL | *annulé (timeout 12h ×3)* | *idem* | L1 : 0.523 / **0.555** |
 
 ## Enseignements
 
