@@ -108,6 +108,31 @@ positif disponible.
 | **FL** | 99.13 | **79.28** |
 | ASL single-label | 99.09 | 76.63 |
 
+## Le mécanisme unifié — le vrai rôle de α = 0.25
+
+Part de la classe positive (attack) dans le train binaire :
+
+| Dataset | % attack | Statut | BFL − BCE |
+|---|---|---|---|
+| NSL-KDD | 46.5 % | minorité | **−1.0 pt** |
+| UNSW-NB15 | 68.1 % | majorité | **+5.8 pts** |
+| Bot-IoT | 99.84 % | quasi-totalité | **+4.2 pts** |
+
+α = 0.25 multiplie la loss de la classe **positive** par 0.25 — c'est un
+poids de classe déguisé, dont l'effet dépend de la fréquence de cette
+classe :
+
+- **NSL-KDD** : attack est la minorité à détecter → α la dévalue → focal nuit.
+- **UNSW / Bot-IoT** : attack est la majorité → α la dévalue *implicitement*
+  → rééquilibre effectif vers la classe rare → focal aide.
+
+Le papier a calibré α en supposant « positif = rare » (contexte RetinaNet) ;
+cette hypothèse tombe dès qu'attack est majoritaire — le cas typique d'UNSW
+et Bot-IoT. **ASL s'explique par le même mécanisme** : γ⁺ = 0 ne dévalue
+jamais les positifs → il gagne quand attack est minoritaire (NSL-KDD,
+0.811) et s'effondre quand il est ultra-majoritaire (Bot-IoT, 0.500 — le
+modèle n'apprend jamais à voir les 0.16 % de normal).
+
 ## Enseignements
 
 - **Multiclass** : reproduction fidèle du papier, anomalie « FL < CE » incluse.
@@ -115,10 +140,11 @@ positif disponible.
   **ASL le dépasse largement** (+5.4 pts vs BCE) : le défaut de focal loss
   est bien α=0.25, pas l'idée de modulation par la confiance.
 - **Binaire UNSW-NB15 et Bot-IoT** : effet **inverse de NSL-KDD** — focal
-  > CE de +5.8 et +4.2 pts (confirmé multi-seeds sur UNSW). L'effet du
-  focal loss est **dépendant du dataset** (régime d'imbalance), pas
-  universel. ASL n'est pas un remède universel : il gagne sur NSL-KDD
-  mais s'effondre sur Bot-IoT (imbalance trop extrême).
+  > CE de +5.8 et +4.2 pts (confirmé multi-seeds sur UNSW). L'effet dépend
+  du **sens de l'imbalance** : α = 0.25 n'aide que quand la classe positive
+  est majoritaire (voir section « mécanisme unifié »). ASL n'est pas un
+  remède universel non plus : il gagne sur NSL-KDD mais s'effondre sur
+  Bot-IoT.
 - **Multiclass** : ni focal ni ASL n'aiment les classes rares sans
   pondération — CE pondérée reste la meilleure loss multiclass (NSL-KDD) ;
   sur UNSW tout le monde stagne ~34 macro-F1 ; sur Bot-IoT FL fait
