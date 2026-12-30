@@ -1,0 +1,41 @@
+[{"stream_name":"stderr","time":9.548048049,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.548090445,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.54809592,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.548099543,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.190771793,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.190802655,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.190807996,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.190811969,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":18.032638019,"data":"CuPy 14.0.1 | CUDA: True\n"}
+,{"stream_name":"stdout","time":25.565898471,"data":"backend: cupy\n"}
+,{"stream_name":"stdout","time":25.768977891,"data":"csvs: ['UNSW_2018_IoT_Botnet_Full5pc_1.csv', 'UNSW_2018_IoT_Botnet_Full5pc_2.csv', 'UNSW_2018_IoT_Botnet_Full5pc_3.csv', 'UNSW_2018_IoT_Botnet_Full5pc_4.csv']\n"}
+,{"stream_name":"stdout","time":58.49439627,"data":"classes: ('Normal', 'DDoS', 'DoS', 'Reconnaissance', 'Theft')\n"}
+,{"stream_name":"stdout","time":58.494428645,"data":"binary classes: ('normal', 'attack')\n"}
+,{"stream_name":"stdout","time":58.494435572,"data":"train (192000, 34) pos_rate=0.9984 | test (60000, 34) pos_rate=0.9984\n"}
+,{"stream_name":"stdout","time":58.755499327,"data":"Début binaire sur cupy avec BinaryCrossEntropy\n"}
+,{"stream_name":"stdout","time":222.108170854,"data":"Epoch 10/250 - loss: 0.0099 - val_loss: 0.0100\n"}
+,{"stream_name":"stdout","time":379.215562606,"data":"Epoch 20/250 - loss: 0.0096 - val_loss: 0.0096\n"}
+,{"stream_name":"stdout","time":533.90698774,"data":"Epoch 30/250 - loss: 0.0095 - val_loss: 0.0094\n"}
+,{"stream_name":"stdout","time":643.737720312,"data":"Début binaire sur cupy avec BinaryFocalLoss\n"}
+,{"stream_name":"stdout","time":806.286586494,"data":"Epoch 10/250 - loss: 0.0040 - val_loss: 0.0032\n"}
+,{"stream_name":"stdout","time":969.820112,"data":"Epoch 20/250 - loss: 0.0039 - val_loss: 0.0032\n"}
+,{"stream_name":"stdout","time":1100.884384467,"data":"Début binaire sur cupy avec BinaryAsymmetricLoss\n"}
+,{"stream_name":"stdout","time":1271.843697369,"data":"Epoch 10/250 - loss: 0.0039 - val_loss: 0.0039\n"}
+,{"stream_name":"stdout","time":1443.865759714,"data":"Epoch 20/250 - loss: 0.0039 - val_loss: 0.0039\n"}
+,{"stream_name":"stdout","time":1546.604817332,"data":"42 binary_binary_cross_entropy acc=0.9996 f1=0.9241\n"}
+,{"stream_name":"stdout","time":1546.605788308,"data":"42 binary_binary_focal_loss acc=0.9998 f1=0.9662\n"}
+,{"stream_name":"stdout","time":1546.606684646,"data":"42 binary_binary_asymmetric_loss acc=0.9984 f1=0.4996\n"}
+,{"stream_name":"stdout","time":1546.641882005,"data":"                               accuracy  macro_f1\n"}
+,{"stream_name":"stdout","time":1546.641902167,"data":"loss                                             \n"}
+,{"stream_name":"stdout","time":1546.641908268,"data":"binary_binary_asymmetric_loss    0.9984    0.4996\n"}
+,{"stream_name":"stdout","time":1546.64191292,"data":"binary_binary_cross_entropy      0.9996    0.9241\n"}
+,{"stream_name":"stdout","time":1546.641917898,"data":"binary_binary_focal_loss         0.9998    0.9662\n"}
+,{"stream_name":"stderr","time":1551.767737107,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1551.767808678,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1551.945130109,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1551.945158724,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1552.783148622,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1552.860790277,"data":"[NbConvertApp] Writing 9150 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1555.47571041,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1556.018712384,"data":"[NbConvertApp] Writing 293685 bytes to __results__.html\n"}
+]

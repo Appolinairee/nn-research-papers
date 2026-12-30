@@ -10,13 +10,14 @@ from src.core.backend import NumpyBackend
 from src.core.types import Array
 from src.data.nsl_kdd import NSLKDD_CLASSES, NSLKDDData
 from src.evaluation.classification import ClassificationReport, evaluate_multiclass, report_from_predictions
-from src.models.dnn import create_dnn_binary, create_dnn_nsl_kdd, create_dnn_nsl_kdd_sigmoid
+from src.models.dnn import create_dnn_binary, create_dnn_nsl_kdd
 from src.nn.activations import Dropout, Softmax
 from src.nn.layers import Dense
 from src.nn.losses import (
     BinaryAsymmetricLoss,
     BinaryCrossEntropy,
     BinaryFocalLoss,
+    MulticlassAsymmetricLoss,
     MulticlassCrossEntropy,
     MulticlassFocalLoss,
     dataset_binary_cross_entropy,
@@ -275,22 +276,16 @@ def run_nsl_kdd_multiclass_asl(
     X_train, y_train, X_val, y_val, X_test, y_test,
     config, seed=42, backend=None, verbose=False,
 ):
-    """Multiclass ASL in one-vs-rest mode: sigmoid per class + BinaryAsymmetricLoss.
+    """Multiclass ASL single-label (ASLSingleLabel, Ridnik et al. ICCV 2021).
 
-    y_* are one-hot arrays (n, K). Returns an NSLKDDResult like the other runs.
+    Exact port of the official loss: softmax probabilities, gamma_pos=0,
+    gamma_neg=4, label smoothing eps=0.1. y_* are one-hot arrays (n, K).
     """
     backend = backend or NumpyBackend()
-    loss = BinaryAsymmetricLoss(backend=backend)
-
-    def factory(input_dim, class_count, seed, backend):
-        return create_dnn_nsl_kdd_sigmoid(
-            input_dim, class_count, config.architecture, config.dropout_rate,
-            seed, backend, dropout_after=config.dropout_after,
-        )
-
     return _run(
         X_train, y_train, X_val, y_val, X_test, y_test,
-        config, loss, seed, backend, False, verbose, factory,
+        config, MulticlassAsymmetricLoss(backend=backend),
+        seed, backend, False, verbose,
     )
 
 

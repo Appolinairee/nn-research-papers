@@ -43,25 +43,86 @@ Le papier observe l'**anomalie inverse** : FL < CE à toutes les profondeurs
 | DNN | FL | 76.42 ± 0.35 | 53.94 ± 0.77 | 0.473 |
 | DNN | CE pondérée *(ext.)* | 76.53 ± 1.50 | 60.44 ± 2.79 | — |
 | DNN | FL pondérée *(ext.)* | 76.83 ± 1.03 | 59.77 ± 2.17 | — |
-| DNN OvR sigmoid | ASL (γ⁺=0, γ⁻=4, m=0.05) | 75.40 | 48.61 | — |
+| DNN softmax | ASL single-label (γ⁺=0, γ⁻=4, ε=0.1) | 75.60 | 54.41 | — |
 | **GBDT** (LightGBM) | — | 76.30 | 57.05 | — |
 | CNN | CE / FL | *annulé (timeout 12h ×3)* | *idem* | L1 : 0.523 / **0.555** |
 
 *± = écart-type sur 3 seeds. Le seed agit sur : initialisation des poids,
 masques de dropout à chaque batch, ordre de mélange des données (shuffling),
-split train/val stratifié. ASL OvR : seed 42 unique, 250 epochs (pas
-d'early stop — la val_loss continuait de baisser pendant que le macro-F1
-se dégradait) ; accuracy stable mais classes rares sacrifiées → le vrai
-problème multiclass est le déséquilibre de classes, pas la forme de la loss.*
+split train/val stratifié. ASL single-label : port exact d'`ASLSingleLabel`
+(implémentation officielle, vérifié identique + gradient FD) ; seed 42
+unique, 250 epochs sans early stop. Une variante one-vs-rest antérieure
+donnait 48.61 — l'adaptation compte : la vraie formule se place au niveau
+de CE, toujours sous CE pondérée → le vrai problème multiclass est le
+déséquilibre de classes, pas la forme de la loss.*
+
+## Classification binaire — UNSW-NB15 (seed 42)
+
+| Loss | Accuracy | Macro-F1 |
+|---|---|---|
+| BCE | 83.02 | 81.86 |
+| **BFL** (γ=2, α=0.25) | 88.18 | **87.97** |
+| ASL (γ⁺=0, γ⁻=4, m=0.05) | 80.87 | 79.09 |
+
+**Effet inverse de NSL-KDD** : ici focal > CE — la direction du papier
+est reproduite. ASL, lui, est le pire.
+
+Confirmation seeds 43/44 (macro-F1) :
+
+| Loss | seed 42 | seed 43 | seed 44 | Moyenne |
+|---|---|---|---|---|
+| BCE | .8186 | .8160 | .8179 | .8175 |
+| **BFL** | .8797 | .8816 | .8653 | **.8755** |
+| ASL | .7909 | .7883 | .7884 | .7892 |
+
+→ BFL > BCE de **+5.8 pts**, stable sur 3 seeds — pas du bruit.
+
+## Classification multiclass — UNSW-NB15 (10 classes, seed 42)
+
+| Loss | Accuracy | Macro-F1 |
+|---|---|---|
+| CE | 71.29 | 34.11 |
+| FL | 71.69 | 34.35 |
+| ASL single-label | 71.32 | 34.06 |
+
+Quasi-égalité : le déséquilibre extrême des 10 classes (Worms, Analysis
+quasi absents du train) plafonne tout le monde autour de 34 macro-F1.
+
+## Classification binaire — Bot-IoT (seed 42, 300k lignes max)
+
+| Loss | Accuracy | Macro-F1 |
+|---|---|---|
+| BCE | 99.96 | 92.41 |
+| **BFL** (γ=2, α=0.25) | 99.98 | **96.62** |
+| ASL | 99.84 | 49.96 ← collapse (best_epoch=1) |
+
+Même direction qu'UNSW : focal > CE de +4.2 pts. ASL s'effondre —
+avec un déséquilibre aussi extrême, γ⁻=4/m=0.05 étouffe le peu de signal
+positif disponible.
+
+## Classification multiclass — Bot-IoT (5 classes, seed 42)
+
+| Loss | Accuracy | Macro-F1 |
+|---|---|---|
+| CE | 98.86 | 78.62 |
+| **FL** | 99.13 | **79.28** |
+| ASL single-label | 99.09 | 76.63 |
 
 ## Enseignements
 
 - **Multiclass** : reproduction fidèle du papier, anomalie « FL < CE » incluse.
-- **Binaire** : le gain FL du papier **n'est pas reproduit** — mais **ASL
-  le dépasse largement** (+5.4 pts vs BCE) : le défaut de focal loss est
-  bien α=0.25, pas l'idée de modulation par la confiance.
+- **Binaire NSL-KDD** : le gain FL du papier **n'est pas reproduit** — mais
+  **ASL le dépasse largement** (+5.4 pts vs BCE) : le défaut de focal loss
+  est bien α=0.25, pas l'idée de modulation par la confiance.
+- **Binaire UNSW-NB15 et Bot-IoT** : effet **inverse de NSL-KDD** — focal
+  > CE de +5.8 et +4.2 pts (confirmé multi-seeds sur UNSW). L'effet du
+  focal loss est **dépendant du dataset** (régime d'imbalance), pas
+  universel. ASL n'est pas un remède universel : il gagne sur NSL-KDD
+  mais s'effondre sur Bot-IoT (imbalance trop extrême).
 - **Multiclass** : ni focal ni ASL n'aiment les classes rares sans
-  pondération — CE pondérée reste la meilleure loss multiclass.
+  pondération — CE pondérée reste la meilleure loss multiclass (NSL-KDD) ;
+  sur UNSW tout le monde stagne ~34 macro-F1 ; sur Bot-IoT FL fait
+  légèrement mieux (+0.7 pt).
 - La **pondération de classes** apporte +5.5 pts de macro-F1 en multiclass —
   plus que le facteur focal seul. Une extension propre non prise en compte par le papier.
 - **GBDT > DNN** en binaire (+10 pts), ~1000× plus rapide (9 s vs ~15 min).
@@ -108,3 +169,8 @@ problème multiclass est le déséquilibre de classes, pas la forme de la loss.*
 - `nids-dnn-lab-bin-cpu` (tonyadande, privé) — protocole labo NTUST binaire, COMPLETE
 - [DNN binaire ASL](https://www.kaggle.com/code/appolinaireadande/nids-dnn-binary-asl) — BCE/BFL/ASL, seed 42 — COMPLETE
 - [DNN multiclass ASL OvR](https://www.kaggle.com/code/tonyadande/nids-dnn-multiclass-asl) — seed 42 — COMPLETE
+- [UNSW binaire ASL](https://www.kaggle.com/code/appolinaireadande/unsw-dnn-binary-asl) — BCE/BFL/ASL — COMPLETE
+- [UNSW multiclass ASL](https://www.kaggle.com/code/tonyadande/unsw-dnn-multiclass-asl) — CE/FL/ASL — COMPLETE
+- [UNSW binaire seeds 43/44](https://www.kaggle.com/code/appolinaireadande/unsw-dnn-binary-asl) — confirmation BFL — COMPLETE
+- [Bot-IoT binaire ASL](https://www.kaggle.com/code/appolinaireadande/botiot-dnn-binary-asl) — BCE/BFL/ASL — COMPLETE
+- [Bot-IoT multiclass ASL](https://www.kaggle.com/code/tonyadande/botiot-dnn-multiclass-asl) — CE/FL/ASL — COMPLETE
