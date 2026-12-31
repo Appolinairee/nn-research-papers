@@ -16,10 +16,37 @@ FL < CE de ~1.9 pts
 Un effet **inverse du résultat papier** (FL > CE de +3 pts).
 Pour le binaire, le Gradient Boosting Decision Tree surplante les réseaux de neurones.
 
-**ASL** (Ridnik et al., ICCV 2021) : seed 42 unique, même protocole.
-**+5.4 pts vs BCE, +6.4 pts vs BFL** — le meilleur score DNN binaire obtenu.
-Le mécanisme corrigé : γ⁻=4 filtre les négatifs « faciles » sans jamais
-atténuer les positifs (γ⁺=0), contrairement à α=0.25 qui dévalue la minorité.
+**ASL** (Ridnik et al., ICCV 2021) : 3 seeds (42/43/44), même protocole.
+Moyenne macro-F1 : **ASL 80.61** vs BCE 75.91 vs BFL 74.01 — **+4.7 pts**,
+gagné sur les 3 seeds. Le mécanisme corrigé : γ⁻=4 filtre les négatifs
+« faciles » sans jamais atténuer les positifs (γ⁺=0), contrairement à
+α=0.25 qui dévalue la minorité.
+
+**SMOTE + DNN** (seed 42, `imblearn` sur train, pos_rate → 0.500) :
+
+| Loss | macro-F1 | vs sans SMOTE |
+|---|---|---|
+| BCE | 76.04 | +0.3 pt |
+| BFL | 74.79 | +0.8 pt |
+| ASL | 81.23 | +0.1 pt |
+
+→ SMOTE est **neutre** : aucun gain significatif sur aucune loss.
+L'oversampling ne corrige pas ce que les losses corrigent déjà — et sur
+NSL-KDD (attack = 46.5 %, quasi-équilibré) il n'y a presque rien à corriger.
+
+**Seuil de décision optimisé sur la validation** (grille 0.05–0.95, seed 42) :
+
+| Loss | seuil choisi | macro-F1 test | vs seuil 0.5 |
+|---|---|---|---|
+| BCE | 0.50 | 75.70 | — |
+| BFL | 0.43 | 76.03 | +1.3 pt |
+| ASL | 0.74 | 77.61 | **−3.5 pts** |
+
+→ Le seuil ne fait que déplacer le compromis précision/rappel le long de la
+même courbe : il aide BFL (qui sous-détecte à 0.5) mais **détruit ASL** —
+son margin m=0.05 produit déjà des probabilités bien calibrées, et le seuil
+0.74 choisi sur val sur-apprend la validation (perte de 3.5 pts sur test).
+Le seuil est un réglage bon marché, pas un substitut à une loss adaptée.
 
 ## Classification binaire — protocole labo NTUST (KDDTest-21 + MinMax par split)
 
@@ -152,6 +179,11 @@ modèle n'apprend jamais à voir les 0.16 % de normal).
 - La **pondération de classes** apporte +5.5 pts de macro-F1 en multiclass —
   plus que le facteur focal seul. Une extension propre non prise en compte par le papier.
 - **GBDT > DNN** en binaire (+10 pts), ~1000× plus rapide (9 s vs ~15 min).
+- **SMOTE est neutre** sur DNN (±0.8 pt max) : l'oversampling n'apporte rien
+  quand la loss traite déjà l'imbalance — et NSL-KDD est quasi-équilibré.
+- **Le seuil de décision n'est pas un substitut** : il peut aider une loss
+  mal calibrée (BFL +1.3 pt) mais dégrade une loss bien calibrée (ASL
+  −3.5 pt par sur-apprentissage de la validation).
 
 ## Pourquoi ?
 
@@ -198,5 +230,9 @@ modèle n'apprend jamais à voir les 0.16 % de normal).
 - [UNSW binaire ASL](https://www.kaggle.com/code/appolinaireadande/unsw-dnn-binary-asl) — BCE/BFL/ASL — COMPLETE
 - [UNSW multiclass ASL](https://www.kaggle.com/code/tonyadande/unsw-dnn-multiclass-asl) — CE/FL/ASL — COMPLETE
 - [UNSW binaire seeds 43/44](https://www.kaggle.com/code/appolinaireadande/unsw-dnn-binary-asl) — confirmation BFL — COMPLETE
+- [NSL-KDD binaire SMOTE](https://www.kaggle.com/code/tonyadande/nids-dnn-binary-smote) — SMOTE + BCE/BFL/ASL — COMPLETE
+- [NSL-KDD binaire seuil optimisé](https://www.kaggle.com/code/tonyadande/nids-dnn-binary-threshold) — seuil sur val — COMPLETE
+- `nids-dnn-binary-alpha-sweep` (tonyadande) — sweep α ∈ {0.1,0.5,0.75,1.0} — en cours
+- `botiot-dnn-binary-asl-seeds` (tonyadande) — Bot-IoT seeds 43/44 — en cours
 - [Bot-IoT binaire ASL](https://www.kaggle.com/code/appolinaireadande/botiot-dnn-binary-asl) — BCE/BFL/ASL — COMPLETE
 - [Bot-IoT multiclass ASL](https://www.kaggle.com/code/tonyadande/botiot-dnn-multiclass-asl) — CE/FL/ASL — COMPLETE

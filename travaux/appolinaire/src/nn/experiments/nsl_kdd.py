@@ -43,6 +43,7 @@ class NSLKDDModelConfig:
     eval_batch_size: int = 2048
     dropout_after: tuple[int, ...] | None = None
     selection_metric: str = "val_macro_f1"
+    tune_threshold: bool = False
 
 
 @dataclass
@@ -54,6 +55,7 @@ class NSLKDDResult:
     hidden_activations: np.ndarray
     test_loss: float
     elapsed_seconds: float
+    threshold: float = 0.5
 
 
 def build_nsl_kdd_model(config, input_dim, class_count=len(NSLKDD_CLASSES), *, seed=42, backend=None):
@@ -249,13 +251,32 @@ def _run_binary(X_train, y_train, X_val, y_val, X_test, y_test_idx, config, loss
         batch = X_test[start:start + config.eval_batch_size]
         probabilities.append(backend.to_host(model.predict_proba(batch)))
     probabilities = np.concatenate(probabilities).reshape(-1)
-    predictions = (probabilities >= 0.5).astype(int)
+    threshold = 0.5
+    if config.tune_threshold:
+        val_probs = []
+        for start in range(0, len(X_val), config.eval_batch_size):
+            batch = X_val[start:start + config.eval_batch_size]
+            val_probs.append(backend.to_host(model.predict_proba(batch)).reshape(-1))
+        val_probs = np.concatenate(val_probs)
+        y_val_idx = backend.to_host(y_val).reshape(-1).astype(int)
+        threshold = _best_binary_threshold(y_val_idx, val_probs)
+    predictions = (probabilities >= threshold).astype(int)
     report = report_from_predictions(y_test_idx, predictions, 2)
     test_loss = _binary_eval_loss(model, X_test, y_test_idx, config, backend)
     return NSLKDDResult(
         model, history, report, probabilities.reshape(-1, 1),
-        np.empty((len(X_test), 0)), test_loss, elapsed_seconds,
+        np.empty((len(X_test), 0)), test_loss, elapsed_seconds, threshold,
     )
+
+
+def _best_binary_threshold(y_val_idx: np.ndarray, probabilities: np.ndarray) -> float:
+    """Pick the decision threshold maximizing macro-F1 on validation."""
+    best_threshold, best_f1 = 0.5, -1.0
+    for threshold in np.arange(0.05, 0.951, 0.01):
+        report = report_from_predictions(y_val_idx, (probabilities >= threshold).astype(int), 2)
+        if report.macro_f1 > best_f1:
+            best_f1, best_threshold = report.macro_f1, float(threshold)
+    return best_threshold
 
 
 def _binary_eval_loss(model, X, y_idx, config, backend):
