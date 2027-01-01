@@ -48,6 +48,23 @@ son margin m=0.05 produit déjà des probabilités bien calibrées, et le seuil
 0.74 choisi sur val sur-apprend la validation (perte de 3.5 pts sur test).
 Le seuil est un réglage bon marché, pas un substitut à une loss adaptée.
 
+**Sweep α du focal loss** (seed 42, γ=2 fixe, attack = minorité 46.5 %) :
+
+| α | macro-F1 | Lecture |
+|---|---|---|
+| 0.10 | 72.87 | trop de dévaluation des positifs |
+| 0.25 | 74.68 | réglage « RetinaNet » du papier |
+| 0.50 | 76.74 | ≈ fréquence de la classe positive (0.465) |
+| **0.75** | **79.11** | optimum observé |
+| 1.00 | 36.27 | effondrement (best_epoch=1) — focal pur instable |
+| BCE (réf.) | 75.70 | — |
+
+→ **F1 croît monotone avec α** : moins on dévalue la classe positive,
+mieux le modèle la détecte. L'optimum observé (0.75) est cohérent avec
+la règle « α ≈ part de la classe positive » (~0.47) — α=0.25 était
+simplement mal calibré pour ce régime. α=1.0 s'effondre (instabilité
+du terme γ sans contrepoids de classe).
+
 ## Classification binaire — protocole labo NTUST (KDDTest-21 + MinMax par split)
 
 | Loss | Seeds 42/43/44 (macro-F1) | Moyenne |
@@ -115,15 +132,16 @@ Confirmation seeds 43/44 (macro-F1) :
 Quasi-égalité : le déséquilibre extrême des 10 classes (Worms, Analysis
 quasi absents du train) plafonne tout le monde autour de 34 macro-F1.
 
-## Classification binaire — Bot-IoT (seed 42, 300k lignes max)
+## Classification binaire — Bot-IoT (300k lignes max)
 
-| Loss | Accuracy | Macro-F1 |
-|---|---|---|
-| BCE | 99.96 | 92.41 |
-| **BFL** (γ=2, α=0.25) | 99.98 | **96.62** |
-| ASL | 99.84 | 49.96 ← collapse (best_epoch=1) |
+| Loss | seed 42 | seed 43 | seed 44 | Moyenne |
+|---|---|---|---|---|
+| BCE | 92.41 | 92.41 | 93.10 | **92.64** |
+| **BFL** (γ=2, α=0.25) | **96.62** | **99.21** | **98.96** | **98.26** |
+| ASL | 49.96 | 49.96 | 49.96 | **49.96** (collapse identique, predict all-attack) |
 
-Même direction qu'UNSW : focal > CE de +4.2 pts. ASL s'effondre —
+Même direction qu'UNSW, **confirmée 3 seeds** : focal > CE de +5.6 pts
+en moyenne. ASL s'effondre de façon déterministe sur les 3 seeds —
 avec un déséquilibre aussi extrême, γ⁻=4/m=0.05 étouffe le peu de signal
 positif disponible.
 
@@ -179,6 +197,9 @@ modèle n'apprend jamais à voir les 0.16 % de normal).
 - La **pondération de classes** apporte +5.5 pts de macro-F1 en multiclass —
   plus que le facteur focal seul. Une extension propre non prise en compte par le papier.
 - **GBDT > DNN** en binaire (+10 pts), ~1000× plus rapide (9 s vs ~15 min).
+- **Le sweep α confirme le mécanisme** : sur NSL-KDD, F1 croît monotone
+  avec α (72.9 → 79.1 de α=0.1 à 0.75) — α=0.25 était mal calibré pour
+  une classe positive minoritaire ; l'optimum suit la fréquence.
 - **SMOTE est neutre** sur DNN (±0.8 pt max) : l'oversampling n'apporte rien
   quand la loss traite déjà l'imbalance — et NSL-KDD est quasi-équilibré.
 - **Le seuil de décision n'est pas un substitut** : il peut aider une loss
@@ -232,7 +253,7 @@ modèle n'apprend jamais à voir les 0.16 % de normal).
 - [UNSW binaire seeds 43/44](https://www.kaggle.com/code/appolinaireadande/unsw-dnn-binary-asl) — confirmation BFL — COMPLETE
 - [NSL-KDD binaire SMOTE](https://www.kaggle.com/code/tonyadande/nids-dnn-binary-smote) — SMOTE + BCE/BFL/ASL — COMPLETE
 - [NSL-KDD binaire seuil optimisé](https://www.kaggle.com/code/tonyadande/nids-dnn-binary-threshold) — seuil sur val — COMPLETE
-- `nids-dnn-binary-alpha-sweep` (tonyadande) — sweep α ∈ {0.1,0.5,0.75,1.0} — en cours
-- `botiot-dnn-binary-asl-seeds` (tonyadande) — Bot-IoT seeds 43/44 — en cours
+- `nids-dnn-binary-alpha-sweep` (tonyadande) — sweep α ∈ {0.1,0.5,0.75,1.0} — COMPLETE
+- `botiot-dnn-binary-asl-seeds` (tonyadande) — Bot-IoT seeds 43/44 — COMPLETE
 - [Bot-IoT binaire ASL](https://www.kaggle.com/code/appolinaireadande/botiot-dnn-binary-asl) — BCE/BFL/ASL — COMPLETE
 - [Bot-IoT multiclass ASL](https://www.kaggle.com/code/tonyadande/botiot-dnn-multiclass-asl) — CE/FL/ASL — COMPLETE

@@ -1,0 +1,68 @@
+[{"stream_name":"stderr","time":8.040059952,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.040099732,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.040104771,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.040108321,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.650861814,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.650893639,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.650899952,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.650904896,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.660985794,"data":"CuPy 14.0.1 | CUDA: True\n"}
+,{"stream_name":"stdout","time":23.673746665,"data":"backend: cupy\n"}
+,{"stream_name":"stdout","time":23.889253898,"data":"csvs: ['UNSW_2018_IoT_Botnet_Full5pc_1.csv', 'UNSW_2018_IoT_Botnet_Full5pc_2.csv', 'UNSW_2018_IoT_Botnet_Full5pc_3.csv', 'UNSW_2018_IoT_Botnet_Full5pc_4.csv']\n"}
+,{"stream_name":"stdout","time":55.433774439,"data":"classes: ('Normal', 'DDoS', 'DoS', 'Reconnaissance', 'Theft')\n"}
+,{"stream_name":"stdout","time":55.433815707,"data":"binary classes: ('normal', 'attack')\n"}
+,{"stream_name":"stdout","time":55.43382199,"data":"train (192000, 34) pos_rate=0.9984 | test (60000, 34) pos_rate=0.9984\n"}
+,{"stream_name":"stdout","time":55.701322989,"data":"Début binaire sur cupy avec BinaryCrossEntropy\n"}
+,{"stream_name":"stdout","time":216.487123994,"data":"Epoch 10/250 - loss: 0.0104 - val_loss: 0.0106\n"}
+,{"stream_name":"stdout","time":370.850104942,"data":"Epoch 20/250 - loss: 0.0101 - val_loss: 0.0101\n"}
+,{"stream_name":"stdout","time":523.848895436,"data":"Epoch 30/250 - loss: 0.0100 - val_loss: 0.0099\n"}
+,{"stream_name":"stdout","time":675.928572815,"data":"Epoch 40/250 - loss: 0.0099 - val_loss: 0.0098\n"}
+,{"stream_name":"stdout","time":828.779244128,"data":"Epoch 50/250 - loss: 0.0098 - val_loss: 0.0098\n"}
+,{"stream_name":"stdout","time":905.950091798,"data":"Début binaire sur cupy avec BinaryFocalLoss\n"}
+,{"stream_name":"stdout","time":1067.794341589,"data":"Epoch 10/250 - loss: 0.0013 - val_loss: 0.0005\n"}
+,{"stream_name":"stdout","time":1229.261951968,"data":"Epoch 20/250 - loss: 0.0004 - val_loss: 0.0002\n"}
+,{"stream_name":"stdout","time":1391.021996269,"data":"Epoch 30/250 - loss: 0.0003 - val_loss: 0.0000\n"}
+,{"stream_name":"stdout","time":1553.990081426,"data":"Epoch 40/250 - loss: 0.0003 - val_loss: 0.0000\n"}
+,{"stream_name":"stdout","time":1715.932138374,"data":"Epoch 50/250 - loss: 0.0003 - val_loss: 0.0000\n"}
+,{"stream_name":"stdout","time":1878.169375664,"data":"Epoch 60/250 - loss: 0.0003 - val_loss: 0.0001\n"}
+,{"stream_name":"stdout","time":1910.897172391,"data":"Début binaire sur cupy avec BinaryAsymmetricLoss\n"}
+,{"stream_name":"stdout","time":2079.172597237,"data":"Epoch 10/250 - loss: 0.0039 - val_loss: 0.0039\n"}
+,{"stream_name":"stdout","time":2249.813395472,"data":"Epoch 20/250 - loss: 0.0039 - val_loss: 0.0039\n"}
+,{"stream_name":"stdout","time":2351.241505156,"data":"43 binary_binary_cross_entropy acc=0.9996 f1=0.9241\n"}
+,{"stream_name":"stdout","time":2351.242289805,"data":"43 binary_binary_focal_loss acc=1.0000 f1=0.9921\n"}
+,{"stream_name":"stdout","time":2351.244994448,"data":"43 binary_binary_asymmetric_loss acc=0.9984 f1=0.4996\n"}
+,{"stream_name":"stdout","time":2351.261923712,"data":"Début binaire sur cupy avec BinaryCrossEntropy\n"}
+,{"stream_name":"stdout","time":2503.195834592,"data":"Epoch 10/250 - loss: 0.0102 - val_loss: 0.0102\n"}
+,{"stream_name":"stdout","time":2655.197403551,"data":"Epoch 20/250 - loss: 0.0099 - val_loss: 0.0098\n"}
+,{"stream_name":"stdout","time":2807.994515272,"data":"Epoch 30/250 - loss: 0.0098 - val_loss: 0.0095\n"}
+,{"stream_name":"stdout","time":2960.307889844,"data":"Epoch 40/250 - loss: 0.0097 - val_loss: 0.0094\n"}
+,{"stream_name":"stdout","time":3112.246599927,"data":"Epoch 50/250 - loss: 0.0096 - val_loss: 0.0094\n"}
+,{"stream_name":"stdout","time":3264.654443229,"data":"Epoch 60/250 - loss: 0.0096 - val_loss: 0.0093\n"}
+,{"stream_name":"stdout","time":3416.292454387,"data":"Epoch 70/250 - loss: 0.0096 - val_loss: 0.0093\n"}
+,{"stream_name":"stdout","time":3477.729631453,"data":"Début binaire sur cupy avec BinaryFocalLoss\n"}
+,{"stream_name":"stdout","time":3637.120017376,"data":"Epoch 10/250 - loss: 0.0001 - val_loss: 0.0005\n"}
+,{"stream_name":"stdout","time":3796.248782189,"data":"Epoch 20/250 - loss: 0.0001 - val_loss: 0.0005\n"}
+,{"stream_name":"stdout","time":3955.493646035,"data":"Epoch 30/250 - loss: 0.0001 - val_loss: 0.0005\n"}
+,{"stream_name":"stdout","time":4035.345923827,"data":"Début binaire sur cupy avec BinaryAsymmetricLoss\n"}
+,{"stream_name":"stdout","time":4204.190306995,"data":"Epoch 10/250 - loss: 0.0039 - val_loss: 0.0039\n"}
+,{"stream_name":"stdout","time":4374.636605643,"data":"Epoch 20/250 - loss: 0.0039 - val_loss: 0.0039\n"}
+,{"stream_name":"stdout","time":4476.587007295,"data":"44 binary_binary_cross_entropy acc=0.9996 f1=0.9310\n"}
+,{"stream_name":"stdout","time":4476.587871048,"data":"44 binary_binary_focal_loss acc=0.9999 f1=0.9896\n"}
+,{"stream_name":"stdout","time":4476.58860962,"data":"44 binary_binary_asymmetric_loss acc=0.9984 f1=0.4996\n"}
+,{"stream_name":"stdout","time":4476.615405832,"data":"                                    accuracy  macro_f1\n"}
+,{"stream_name":"stdout","time":4476.615425703,"data":"seed loss                                             \n"}
+,{"stream_name":"stdout","time":4476.615432507,"data":"43   binary_binary_asymmetric_loss    0.9984    0.4996\n"}
+,{"stream_name":"stdout","time":4476.61543803,"data":"     binary_binary_cross_entropy      0.9996    0.9241\n"}
+,{"stream_name":"stdout","time":4476.61544334,"data":"     binary_binary_focal_loss         1.0000    0.9921\n"}
+,{"stream_name":"stdout","time":4476.615448764,"data":"44   binary_binary_asymmetric_loss    0.9984    0.4996\n"}
+,{"stream_name":"stdout","time":4476.615454199,"data":"     binary_binary_cross_entropy      0.9996    0.9310\n"}
+,{"stream_name":"stdout","time":4476.615458894,"data":"     binary_binary_focal_loss         0.9999    0.9896\n"}
+,{"stream_name":"stderr","time":4481.088620428,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4481.088645625,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4481.280472627,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4481.280554502,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4482.099797575,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4482.178686506,"data":"[NbConvertApp] Writing 10724 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4484.715199845,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4485.242983233,"data":"[NbConvertApp] Writing 295335 bytes to __results__.html\n"}
+]
