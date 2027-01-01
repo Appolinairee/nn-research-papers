@@ -1,0 +1,596 @@
+% ============================================================
+% Projet scientifique S7 - Rapport final (première version, 01/01/2027)
+% Groupe 40 - Compiler avec pdfLaTeX, deux fois.
+% 10 pages au plus, page de garde et références non comprises.
+% Les passages marqués [A COMPLÉTER] attendent les entraînements du protocole commun.
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=2.3cm,bottom=2.3cm,left=2.4cm,right=2.4cm,headheight=15pt]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{eso-pic}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\usepackage{csquotes}
+\usepackage{hyperref}
+\usepackage{titlesec}
+
+\graphicspath{{figures/}}
+\setstretch{1.04}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.15cm}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=5mm,itemsep=0.15em,topsep=0.15em}
+\setlist[enumerate]{leftmargin=6mm,itemsep=0.15em,topsep=0.15em}
+\captionsetup{font=small,labelfont=bf,labelsep=colon}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+\definecolor{accent}{HTML}{4C6078}
+\definecolor{Navy}{HTML}{17346D}
+\definecolor{Purple}{HTML}{7A63E8}
+\definecolor{Blue}{HTML}{67A7E8}
+\definecolor{TextGrey}{HTML}{526079}
+
+\titleformat{\section}{\Large\bfseries\color{Navy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{Navy}}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\frenchsetup{SmallCapsFigTabCaptions=false}
+\addto\captionsfrench{\renewcommand{\tablename}{Tableau}}
+
+\newtcolorbox{encadre}[1]{colback=Navy!4,colframe=Navy!70,boxrule=0.6pt,arc=1.2mm,
+  left=2.5mm,right=2.5mm,top=1.2mm,bottom=1.2mm,
+  fonttitle=\bfseries\small,coltitle=white,colbacktitle=Navy!70,title={#1}}
+\newtcolorbox{question}{colback=white,colframe=Purple,boxrule=0.9pt,arc=1.2mm,
+  left=3mm,right=3mm,top=1.5mm,bottom=1.5mm}
+% Démarche d'un point technique : ce qu'on cherche, la règle, le calcul, la conclusion
+\newcommand{\cherche}{\textbf{\textcolor{Purple}{Ce qu'on cherche à savoir.}}\ }
+\newcommand{\regle}{\textbf{\textcolor{Navy}{La règle.}}\ }
+\newcommand{\lecture}{\textbf{\textcolor{Navy}{Comment le lire.}}\ }
+\newcommand{\conclu}{\textbf{\textcolor{Navy}{Conclusion.}}\ }
+\newcommand{\acompleter}[1]{\textcolor{red!70!black}{\textbf{[À COMPLÉTER]} #1}}
+
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=accent,citecolor=accent,
+  pdftitle={Rapport final - Focal Loss et ajustement des logits pour la détection d'intrusions},
+  pdfauthor={Groupe 40 - ADANDE, AWAGA, FAYE, ZOUNGRANA}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Projet scientifique -- Rapport final}
+\fancyhead[R]{\small Classes rares et détection d'intrusions}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% ============================================================
+% Page de garde
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{\AtPageLowerLeft{\includegraphics[
+  width=\paperwidth,height=\paperheight]{fond_page_garde.png}}}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north west,text=Navy,align=left,
+  font=\bfseries\fontsize{40}{40}\selectfont]
+  at ([xshift=46mm,yshift=-58mm]current page.north west)
+  {RAPPORT\\FINAL};
+\shade[left color=Purple,right color=Blue]
+  ([xshift=47mm,yshift=-102mm]current page.north west)
+  rectangle ([xshift=170mm,yshift=-101.3mm]current page.north west);
+\node[anchor=north west,text=Navy,text width=125mm,align=left,
+  font=\fontsize{16.6}{18}\selectfont]
+  at ([xshift=47mm,yshift=-111mm]current page.north west)
+  {\textls[110]{PROJET SCIENTIFIQUE · S7}};
+\node[anchor=north west,text=Navy,text width=125mm,align=left,
+  font=\bfseries\fontsize{19}{24}\selectfont,
+  execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}]
+  at ([xshift=47mm,yshift=-128mm]current page.north west)
+  {Détecter les intrusions rares : de la Focal Loss à l'ajustement des logits};
+\draw[Purple,line width=2.5pt]
+  ([xshift=48mm,yshift=-181mm]current page.north west) --
+  ([xshift=48mm,yshift=-238mm]current page.north west);
+\node[anchor=north west,text=Navy,text width=115mm,align=left,
+  font=\bfseries\fontsize{14.5}{16}\selectfont]
+  at ([xshift=55mm,yshift=-180mm]current page.north west)
+  {Groupe 40 · Encadrant : M.~Jebrane};
+\node[anchor=north west,text=TextGrey,text width=115mm,align=left,
+  font=\fontsize{12}{14.5}\selectfont]
+  at ([xshift=55mm,yshift=-191mm]current page.north west)
+  {Article 1 : Mulyanto \textit{et al.}, \textit{Symmetry}, 2021\\
+   Article 2 : Menon \textit{et al.}, ICLR, 2021\\[4mm]
+   ADANDE Appolinaire\\ AWAGA Ephraïm\\ FAYE Mame Lesse\\ ZOUNGRANA Daniela};
+\node[anchor=center,text=Navy,font=\fontsize{10.5}{12}\selectfont]
+  at ([xshift=112.5mm,yshift=34mm]current page.south west)
+  {École Centrale Casablanca / 2026--2027};
+\end{tikzpicture}
+\null\clearpage
+\ClearShipoutPictureBG
+\setcounter{page}{1}
+
+% ============================================================
+\section{Introduction : une question, deux réponses}\label{sec:intro}
+
+Imaginons 1\,000 opérations bancaires, dont 10 frauduleuses. Un système qui valide tout
+prend la bonne décision 990 fois, soit une exactitude de 99\,\%, et laisse pourtant passer
+les dix fraudes. Un système de détection d'intrusions réseau (NIDS) fait face au même
+piège : certaines catégories d'attaques sont si rares qu'un modèle peut les ignorer tout en
+affichant un excellent score global.
+
+Les deux articles étudiés répondent à ce problème à deux endroits différents de la chaîne
+d'un classifieur (données, entraînement, décision, évaluation). \textbf{Mulyanto
+\textit{et al.}}~\cite{mulyanto} modifient l'\emph{entraînement} : ils remplacent la perte
+habituelle par la Focal Loss. \textbf{Menon \textit{et al.}}~\cite{menon} modifient la
+\emph{décision} : ils corrigent les scores du réseau selon la fréquence de chaque classe.
+
+\begin{question}
+\textbf{Question du rapport : pour qu'un détecteur ne sacrifie pas les classes rares, faut-il
+changer la perte qui guide l'apprentissage, ou la règle qui décide à partir des scores ?}\\[1mm]
+\textit{Fil conducteur :} la Focal Loss change la \textbf{difficulté} accordée aux exemples ;
+Menon change la \textbf{priorité} accordée aux classes, et la calcule.
+\end{question}
+
+Le rapport suit la démarche du groupe : l'article 1 et ses limites (section~\ref{sec:a1}),
+ce que nos propres expériences en ont montré (section~\ref{sec:exp}), l'article 2
+(section~\ref{sec:a2}), leur comparaison sur nos données (section~\ref{sec:comp}), puis les
+perspectives (section~\ref{sec:persp}).
+
+% ============================================================
+\section{L'article 1 : la Focal Loss pour les intrusions rares}\label{sec:a1}
+
+\subsection{Comment un réseau apprend, puis décide}
+
+Une connexion est décrite par un vecteur de caractéristiques $x$ (durée, protocole, nombre de
+paquets\ldots) ; pendant l'entraînement, sa classe réelle $y$ est connue. Le réseau calcule,
+pour chaque classe $y$, un score brut appelé \textbf{logit} et noté $f_y(x)$. Le
+\textbf{softmax} transforme ces scores en probabilités de somme~1 :
+\[
+p_y(x)=\frac{e^{f_y(x)}}{\sum_{y'} e^{f_{y'}(x)}} .
+\]
+On note $p_t$ la probabilité donnée à la \emph{vraie} classe. La \textbf{perte}, ici
+l'entropie croisée $\mathrm{CE}=-\log p_t$, est d'autant plus grande que $p_t$ est faible. La
+rétropropagation calcule comment chaque poids influence cette perte, et l'optimiseur Adam
+ajuste les poids en conséquence (figure~\ref{fig:train}). Une fois entraîné, le réseau répond
+la classe de plus grande probabilité : c'est la \textbf{règle de décision}.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.94\linewidth]{entrainement.pdf}
+\caption{Un pas d'entraînement d'un DNN (schéma du groupe). Les blocs~1 et~2 produisent une
+prédiction, le bloc~3 la compare à l'étiquette réelle, les blocs~4 et~5 ajustent les
+paramètres. SMOTE agit sur les données, la Focal Loss sur la perte (bloc~3). L'ajustement
+des logits de l'article~2 agira après le bloc~2, au moment de décider.}
+\label{fig:train}
+\end{figure}
+
+Les données sont séparées en trois : l'\emph{entraînement} ajuste les poids, la
+\emph{validation} sert à choisir les réglages et à arrêter l'entraînement avant le
+surapprentissage, le \emph{test} mesure la performance finale et ne sert à aucun choix.
+
+\subsection{Comment on juge un détecteur}
+
+Pour une classe donnée, la \textbf{précision} regarde ce que le modèle propose : parmi ses
+alertes, quelle part est justifiée ? Le \textbf{rappel} regarde ce qui existe : parmi les cas
+réels de la classe, quelle part est retrouvée ? Le $F_1$ est leur moyenne harmonique. Avec
+plusieurs classes, on calcule ces mesures classe par classe, puis leur moyenne \emph{macro},
+où chaque classe pèse autant. Une attaque rare manquée est un problème de \textbf{rappel} :
+c'est la mesure à suivre classe par classe, et celle que l'article~2 placera au centre.
+
+\subsection{La méthode : la Focal Loss}
+
+La Focal Loss vient de la détection d'objets en vision~\cite{lin}. Elle reprend l'entropie
+croisée et la multiplie par deux facteurs :
+\[
+\mathrm{FL}(p_t)=-\,\alpha_t\,(1-p_t)^{\gamma}\,\log p_t .
+\]
+\begin{itemize}
+\item $(1-p_t)^{\gamma}$ \textbf{réduit le poids des exemples faciles}, ceux que le réseau
+reconnaît déjà. Avec $\gamma=2$, un exemple à $p_t=0{,}9$ pèse $0{,}01$, contre $0{,}64$ pour
+un exemple à $p_t=0{,}2$ : 64 fois moins.
+\item $\alpha_t$ \textbf{pondère les classes} : $\alpha$ pour la classe positive (ici l'attaque),
+$1-\alpha$ pour l'autre. L'article reprend $\gamma=2$ et $\alpha=0{,}25$ de Lin \textit{et al.},
+sans réglage propre aux données réseau.
+\end{itemize}
+L'hypothèse implicite est que les exemples difficiles appartiennent surtout aux classes
+rares, de sorte qu'insister sur les premiers aide les secondes. Or la rareté d'une classe et
+la difficulté d'un exemple sont deux propriétés distinctes.
+
+L'article compare FL-NIDS à l'entropie croisée et à SMOTE, sur NSL-KDD, UNSW-NB15 et
+Bot-IoT, avec un DNN et un CNN de une à trois couches, en binaire (normal ou attaque) et en
+multiclasse (catégorie d'attaque). Il annonce une meilleure détection des intrusions.
+
+\subsection{Ce que montrent réellement ses résultats}
+
+\cherche la Focal Loss retrouve-t-elle davantage d'intrusions ?
+\regle une meilleure détection doit se lire dans le \emph{rappel}, pas seulement dans la
+précision. Pour chacune des 18 configurations multiclasses (tableaux 10 et 11 de
+l'article), nous comparons la FL à la meilleure des deux références.
+
+\begin{table}[H]
+\centering
+\caption{Configurations multiclasses où la FL dépasse la meilleure référence (CE ou SMOTE).
+Recomptage du groupe à partir des tableaux 10 et 11 de l'article~1.}
+\label{tab:recompte}
+\begin{tabular}{@{}lccc@{}}\toprule
+Gain de la FL & Précision & Rappel & $F_1$ \\\midrule
+Strictement positif & 14/18 & 7/18 & 8/18 \\
+D'au moins un point & 12/18 & 1/18 & 2/18 \\\bottomrule
+\end{tabular}
+\end{table}
+
+\conclu la FL gagne surtout en précision. Exemple : DNN à trois couches sur UNSW-NB15, la
+précision passe de 44,8 à 55,8\,\% avec la FL, mais le rappel reste à 41\,\% et le $F_1$
+baisse légèrement. Le modèle se trompe moins quand il annonce une classe, sans trouver plus de
+cas. Sur NSL-KDD en DNN multiclasse, la FL reste même derrière la CE sur les trois mesures, à
+toutes les profondeurs, ce qui contredit l'idée qu'elle marche mieux dans les réseaux profonds.
+
+\subsection{Les limites de l'article 1}
+
+\begin{itemize}
+\item \textbf{Pas de rappel par classe.} Les classes rares (U2R et R2L sur NSL-KDD, Worms sur
+UNSW-NB15) ne sont jamais évaluées séparément : l'amélioration annoncée n'est pas démontrée.
+\item \textbf{Pas de CE pondérée de référence.} Avec $\gamma=0$, la FL devient une CE pondérée
+par $\alpha_t$. Sans cette référence, impossible de savoir si le gain vient de $\gamma$ ou de
+$\alpha$.
+\item \textbf{Un objectif jamais fixé.} L'article veut « mieux détecter » sans dire quelle mesure
+doit progresser ; sa conclusion revient même à l'exactitude, qu'il juge pourtant trompeuse.
+\item \textbf{Un protocole incomplet.} Découpage, normalisation et type de moyenne du $F_1$ ne
+sont pas précisés ; une seule exécution par configuration ; les références CE et SMOTE sont
+reprises d'autres articles au lieu d'être relancées ; le code annoncé n'est pas publié.
+\item \textbf{Des pertes comparées à tort.} Le tableau 5 compare des valeurs de perte, alors que
+le facteur $\alpha_t(1-p_t)^\gamma$ change l'échelle de la perte : une FL plus basse ne prouve
+pas un meilleur modèle.
+\end{itemize}
+
+% ============================================================
+\section{Ce que nos expériences ont montré}\label{sec:exp}
+
+Pour trancher ces questions, le groupe a relancé toutes les méthodes dans un même cadre :
+mêmes découpages, mêmes réseaux, trois graines par configuration, et les références
+ré-exécutées. Trois chaînes de travail coexistent (réseaux codés à la main, réseaux
+PyTorch, arbres) ; un protocole commun les aligne désormais (section~\ref{sec:comp}).
+
+\subsection{L'effet de la Focal Loss dépend du jeu de données}
+
+\begin{table}[H]
+\centering
+\caption{$F_1$ macro en classification binaire (DNN, réglages de l'article, moyenne sur
+3 graines). La part d'attaques est mesurée sur l'entraînement.}
+\label{tab:binaire}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Jeu & Part d'attaques & CE & Focal Loss & Écart & CE pondérée \\\midrule
+NSL-KDD & 46,5\,\% & 75,9 & 74,0 & $-1{,}9$ & 76,2 \\
+UNSW-NB15 & 68,1\,\% & 81,8 & 87,6 & $+5{,}8$ & \\
+Bot-IoT & 99,8\,\% & 92,6 & 98,3 & $+5{,}6$ & \\\bottomrule
+\end{tabular}
+\end{table}
+
+\cherche pourquoi la même perte nuit sur un jeu et aide sur les deux autres ?
+\regle on compare l'écart au \emph{sens} du déséquilibre : dans la formule, $\alpha=0{,}25$
+multiplie par $0{,}25$ la perte des attaques et par $0{,}75$ celle du trafic normal.
+\conclu quand les attaques sont minoritaires (NSL-KDD), $\alpha$ affaiblit la classe à
+détecter, et la FL nuit. Quand elles sont majoritaires (UNSW-NB15, Bot-IoT), $\alpha$ affaiblit
+la classe dominante et rééquilibre \emph{par accident} dans le bon sens. \textbf{$\alpha=0{,}25$
+agit comme un poids de classe caché}, réglé pour la vision où « positif » veut dire « rare ».
+
+\subsection{Le gain vient de $\alpha$, pas de $\gamma$}
+
+Deux expériences isolent les deux facteurs :
+\begin{itemize}
+\item \textbf{Un témoin sans $\gamma$} (UNSW-NB15 binaire, DNN à trois couches) : une CE
+pondérée par le seul $\alpha$ de l'article donne un $F_1$ de 89,0, la FL complète 88,8, la CE
+simple 85,9. Retirer $\gamma$ ne change rien ; retirer $\alpha$ fait tout perdre.
+\item \textbf{Un balayage de $\alpha$} (NSL-KDD binaire, $\gamma=2$) : le $F_1$ monte de 72,9 à
+79,1 quand $\alpha$ passe de 0,1 à 0,75, et s'effondre à $\alpha=1$. Le réglage de l'article
+(74,7 à $\alpha=0{,}25$) n'est pas adapté à ce jeu.
+\end{itemize}
+
+\subsection{Deux mises en garde}
+
+\textbf{Le hasard pèse.} D'une graine à l'autre, le $F_1$ macro varie jusqu'à 4,7 points : un
+écart de 2 à 3 points sur une seule exécution, comme dans l'article, ne prouve rien.
+\textbf{Les réglages d'entraînement aussi.} Avec des lots de 1\,024 et un taux d'apprentissage de
+$10^{-3}$ au lieu de 64 et $10^{-4}$, la FL ne gagne plus sur Bot-IoT (93,4 contre 93,9 pour la
+CE) : l'effet n'est pas robuste au protocole.
+
+\subsection{Les classes rares restent presque invisibles}
+
+\begin{table}[H]
+\centering
+\caption{Rappel par classe sur NSL-KDD multiclasse (test officiel KDDTest+). DNN à trois
+couches, moyenne sur 3 graines ; arbre de décision, une graine.}
+\label{tab:rares}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Modèle & Normal & DoS & Probe & R2L & U2R \\\midrule
+DNN, CE & 96,0 & 84,7 & 68,9 & 8,7 & 27,4 \\
+DNN, Focal Loss & 97,2 & 83,0 & 68,7 & 9,0 & 25,4 \\
+Arbre de décision & 96,6 & 82,8 & 59,6 & 5,2 & 19,4 \\\bottomrule
+\end{tabular}
+\end{table}
+
+\conclu quelle que soit la perte ou le modèle, moins d'une attaque R2L sur dix et environ une
+U2R sur quatre sont retrouvées. La Focal Loss n'y change rien. Notre question devient donc :
+\emph{si seul un poids de classe agit, quel poids faut-il, et pour réussir quoi exactement ?}
+C'est la question de l'article~2.
+
+% ============================================================
+\section{L'article 2 : l'ajustement des logits}\label{sec:a2}
+
+Menon \textit{et al.}~\cite{menon} (Google Research, ICLR 2021) partent de la mesure à
+réussir, puis en déduisent la règle de décision. Nous suivons leur raisonnement sur un
+exemple fil rouge (tableau~\ref{tab:fil}).
+
+\begin{table}[H]
+\centering
+\caption{Exemple fil rouge, construit par le groupe : 10\,000 connexions, dont 130 ont
+exactement les mêmes caractéristiques $x$ (par exemple durée nulle, TCP, un seul paquet).}
+\label{tab:fil}
+\begin{tabular}{@{}lrr@{}}\toprule
+Classe & Connexions & Dont de caractéristiques $x$ \\\midrule
+Normal & 9\,500 & 95 \\
+Attaque & 500 & 35 \\
+Total & 10\,000 & 130 \\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Le problème : l'indice et l'habitude}
+
+Le réseau ne voit que $x$ : il donne la même réponse aux 130 connexions. Trois probabilités
+décrivent la situation. \lecture dans $P(a\mid b)$, on pioche parmi les connexions qui
+vérifient $b$, et on regarde si elles vérifient $a$.
+\begin{itemize}
+\item $P(\text{attaque})=500/10\,000=5\,\%$ : on pioche parmi toutes les connexions. C'est
+l'\textbf{habitude}, ou probabilité \emph{a priori} de la classe.
+\item $P(x\mid\text{attaque})=35/500=7\,\%$, contre $95/9\,500=1\,\%$ pour le trafic normal : on
+pioche parmi les attaques. C'est l'\textbf{indice} : les caractéristiques $x$ sont 7 fois plus
+fréquentes chez les attaques.
+\item $P(\text{attaque}\mid x)=35/130\approx27\,\%$ : on pioche parmi les 130 connexions. C'est
+ce qu'un réseau bien entraîné apprend à estimer.
+\end{itemize}
+La formule de Bayes relie les trois :
+\[
+P(y\mid x)\;\propto\;\underbrace{P(y)}_{\text{habitude}}\times\underbrace{P(x\mid y)}_{\text{indice}} .
+\]
+\conclu le réseau répond « normal » (73\,\%) alors que l'indice désigne l'attaque : l'habitude,
+19 fois plus forte pour le trafic normal, l'emporte. Avec 5\,000 attaques au lieu de 500,
+l'indice resterait à 7\,\% mais $P(\text{attaque}\mid x)$ passerait à 79\,\%. \textbf{Le réseau
+n'a pas mal appris : il a fidèlement appris un trafic où les attaques sont rares.}
+
+\subsection{L'objectif : l'erreur équilibrée}
+
+\cherche faut-il répondre « normal » ou « attaque » à ces 130 connexions ?
+\regle cela dépend de la mesure d'erreur. L'\textbf{erreur ordinaire} compte les connexions mal
+classées. L'\textbf{erreur équilibrée} (\textit{balanced error}, BER) calcule la part d'erreur de
+chaque classe, puis en fait la moyenne :
+\[
+\mathrm{BER}=\frac{1}{L}\sum_{y}\big(1-\text{rappel}_y\big)=1-\text{rappel macro}.
+\]
+
+\begin{table}[H]
+\centering
+\caption{Effet de chaque réponse sur les deux mesures, pour les 130 connexions.}
+\label{tab:ber}
+\begin{tabular}{@{}lll@{}}\toprule
+Réponse & Erreur ordinaire & Erreur équilibrée (moyenne sur 2 classes) \\\midrule
+« normal » & 35 connexions mal classées & $+\frac{35}{500}/2=+3{,}5$ points \\
+« attaque » & 95 connexions mal classées & $+\frac{95}{9\,500}/2=+0{,}5$ point \\\bottomrule
+\end{tabular}
+\end{table}
+
+\conclu l'erreur ordinaire choisit « normal », l'erreur équilibrée choisit « attaque » : avec
+cette mesure, une attaque manquée pèse 19 fois plus qu'une connexion normale manquée. Menon
+retient l'erreur équilibrée, qui revient à viser le \textbf{rappel de chaque classe}, la mesure
+que l'article~1 n'a jamais publiée.
+
+\subsection{La réponse : retirer l'habitude}
+
+\cherche quelle règle de décision minimise l'erreur équilibrée ?
+\regle juger sur l'indice seul, donc diviser la probabilité du réseau par l'habitude :
+\[
+\frac{P(y\mid x)}{P(y)}=\frac{P(x\mid y)}{P(x)},\qquad
+\text{attaque : }\frac{0{,}27}{0{,}05}=5{,}4\qquad \text{normal : }\frac{0{,}73}{0{,}95}=0{,}77 .
+\]
+\conclu $5{,}4>0{,}77$ : l'attaque l'emporte. Ce quotient compare deux parts : parmi les
+connexions de caractéristiques $x$, les attaques sont 5,4 fois plus présentes qu'en temps
+normal. Comme $P(x)$ est le même pour toutes les classes, comparer ces quotients revient à
+comparer les indices.
+
+\textbf{Sur les logits.} Comme $p_y(x)\propto e^{f_y(x)}$ et que
+$e^{f}/\pi=e^{f-\ln\pi}$, diviser par l'habitude revient à soustraire son logarithme au logit.
+Menon l'écrit avec un réglage $\tau$ (équation~9 de l'article), où $\pi_y$ est la fréquence de
+la classe mesurée sur l'entraînement :
+\[
+\hat y(x)=\operatorname*{argmax}_{y}\big[f_y(x)-\tau\ln\pi_y\big].
+\]
+Sur l'exemple, avec des logits 2 (normal) et 1 (attaque) et $\tau=1$ : $2-\ln0{,}95\approx2{,}05$
+et $1-\ln0{,}05\approx4{,}0$. C'est l'\textbf{ajustement après coup} (\textit{post-hoc}) : le
+réseau n'est pas réentraîné, seule la règle de décision change.
+
+\textbf{Dans la perte.} La seconde forme (équation~10) ajoute $\ln\pi_y$ aux logits
+\emph{pendant} l'entraînement, puis décide avec les logits seuls :
+\[
+\ell\big(y,f(x)\big)=-\ln\frac{e^{f_y(x)+\ln\pi_y}}{\sum_{y'}e^{f_{y'}(x)+\ln\pi_{y'}}} .
+\]
+\cherche pourquoi \emph{ajouter} l'habitude, alors qu'on veut la retirer ?
+\regle l'entraînement ajuste toujours ce qui entre dans le softmax jusqu'à reproduire les
+probabilités réelles, habitude comprise. \conclu si l'on fournit l'habitude de l'extérieur, le
+réseau n'a plus à l'apprendre : ses logits $f_y(x)$ ne contiennent que l'indice. Sur l'exemple,
+l'ajout avantage déjà « normal » de $\ln(0{,}95/0{,}05)\approx2{,}94$ ; pour reproduire 73\,\% contre
+27\,\%, il ne faut qu'un point d'avance, donc le réseau apprend à avantager l'attaque de
+$1{,}94$ point, exactement l'écart des logits ajustés. Les deux formes donnent la même décision
+en théorie ; il ne faut jamais les cumuler, ce qui retirerait l'habitude deux fois.
+
+\subsection{Une condition : des probabilités fiables}
+
+\cherche que se passe-t-il si le réseau annonce 3\,\% d'attaque au lieu de 27\,\% ?
+\regle la même : $0{,}03/0{,}05=0{,}6$ contre $0{,}97/0{,}95=1{,}02$. \conclu « normal » l'emporte,
+la correction échoue. Elle suppose un réseau \textbf{calibré} : parmi les connexions auxquelles il
+annonce une probabilité $q$, la part réelle doit valoir $q$. Or un réseau entraîné longtemps
+devient souvent trop sûr de lui~\cite{guo} : écarter ses logits réduit encore la perte sans
+changer ses réponses.
+
+Le réglage $\tau$ répare ce défaut, car
+$\operatorname{argmax}_y[f_y-\tau\ln\pi_y]=\operatorname{argmax}_y[f_y/\tau-\ln\pi_y]$ : choisir
+$\tau$, c'est diviser les logits par une \textbf{température} avant d'appliquer la correction
+complète. $\tau=1$ suppose un réseau calibré ; un réseau trop sûr de lui demande $\tau>1$. On
+choisit $\tau$ sur la validation, jamais sur le test.
+
+\subsection{Pourquoi cette correction plutôt qu'une autre}
+
+\cherche les méthodes concurrentes visent-elles vraiment l'erreur équilibrée ?
+\regle une méthode est dite \textbf{cohérente} (\textit{Fisher consistent}) pour une mesure si,
+avec des données infinies et un réseau assez souple, elle aboutit à la règle qui minimise
+cette mesure. Pour l'erreur équilibrée, elle doit donc retirer l'habitude de la décision.
+
+\begin{table}[H]
+\centering
+\caption{Ce que vise chaque méthode dans le cas idéal.}
+\label{tab:coherence}
+\small
+\begin{tabularx}{\linewidth}{@{}lXc@{}}\toprule
+Méthode & Ce qu'elle change & Vise la BER ? \\\midrule
+Entropie croisée & rien : elle vise l'erreur ordinaire & non \\
+Focal Loss, facteur $\gamma$ & le poids des exemples faciles, pas la fréquence des classes~\cite{charoen} & non \\
+Normalisation des poids~\cite{kang} & divise les logits : une classe à logit négatif ne peut jamais gagner ; suppose des poids liés aux fréquences, faux avec Adam & non \\
+Marges adaptative et égalisée~\cite{cao} & un bonus qui dépend d'une seule des deux classes comparées & non \\
+CE pondérée par $1/\pi_y$ & le poids de chaque classe ; effet presque nul quand le réseau classe parfaitement l'entraînement & oui \\
+\textbf{Ajustement des logits} & retire $\ln\pi_y$ ; la marge exigée dépend des deux classes, $\ln(\pi_{y'}/\pi_y)$ & \textbf{oui} \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Résultats de l'article.} Sur des images à classes déséquilibrées, l'erreur équilibrée
+passe par exemple de 27,2 à 22,6 (ajustement après coup, $\tau=1$) et 19,1 (meilleur $\tau$) sur
+CIFAR-10-LT, et de 38,7 à 34,0 et 33,6 (perte ajustée) sur iNaturalist. La cohérence garantit
+la bonne cible ; ces résultats montrent qu'elle se traduit en pratique, sur des images.
+
+% ============================================================
+\section{Comparaison des deux articles}\label{sec:comp}
+
+\begin{table}[H]
+\centering
+\caption{Les deux approches, point par point.}
+\label{tab:compare}
+\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+ & Focal Loss (article 1) & Ajustement des logits (article 2) \\\midrule
+Où elle agit & la perte, pendant l'entraînement & la décision (ou la perte) \\
+Ce qu'elle change & la difficulté accordée aux exemples & la priorité accordée aux classes \\
+Mesure visée & jamais fixée & l'erreur équilibrée, donc le rappel de chaque classe \\
+Réglage & $\gamma=2$, $\alpha=0{,}25$, repris de la vision & $\pi_y$ comptés sur les données ; $\tau$ choisi sur la validation \\
+Fondement & intuition, validée en détection d'objets & démonstration de cohérence \\
+Coût & un réentraînement par réglage & aucun réentraînement pour la forme après coup \\
+Limites & effet dépendant du jeu ; pas de rappel par classe & testé sur des images ; suppose des probabilités calibrées \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{L'article 2 explique les résultats de l'article 1}
+
+Nos expériences ont montré que seul $\alpha$ agissait, comme un poids de classe. L'article~2
+dit ce qu'un tel poids devrait être : la correction exacte de l'habitude, calculée à partir
+des fréquences, et non une constante reprise de la vision. Sur UNSW-NB15, les attaques sont
+majoritaires : $\alpha=0{,}25$ les affaiblit et se rapproche ainsi, par hasard, de la correction
+de Menon. Sur NSL-KDD, elles sont minoritaires : le même $\alpha$ corrige dans le mauvais sens.
+
+\subsection{L'ajustement des logits sur nos données}
+
+\cherche la théorie tient-elle sur du trafic réseau ?
+\regle nous appliquons l'ajustement après coup avec $\tau=1$ au même DNN à trois couches,
+sans réentraînement, et comparons les mesures (tableau~\ref{tab:menon}).
+
+\begin{table}[H]
+\centering
+\caption{Ajustement après coup ($\tau=1$) contre CE simple. DNN à trois couches, moyenne sur
+3 graines. Rappel macro $=1-\mathrm{BER}$.}
+\label{tab:menon}
+\small
+\begin{tabular}{@{}llcccccc@{}}\toprule
+ & & \multicolumn{2}{c}{Rappel macro} & \multicolumn{2}{c}{$F_1$ macro} & \multicolumn{2}{c}{Fausses alertes} \\
+Jeu & Tâche & CE & ajusté & CE & ajusté & CE & ajusté \\\midrule
+NSL-KDD & multiclasse & 57,1 & \textbf{65,2} & 60,3 & 56,3 & 4,0 & 5,8 \\
+UNSW-NB15 & binaire & 85,1 & \textbf{88,5} & 85,8 & \textbf{88,9} & 27,1 & 17,8 \\
+UNSW-NB15 & multiclasse & 48,1 & \textbf{62,0} & 45,8 & 41,2 & 23,3 & 40,4 \\
+Bot-IoT & binaire & 96,1 & \textbf{99,8} & 93,9 & 54,8 & 7,7 & 0,0 \\\bottomrule
+\end{tabular}
+\end{table}
+
+\conclu l'ajustement améliore l'erreur équilibrée partout, comme la théorie le prévoit, et
+sans réentraîner. Les classes rares en profitent nettement : U2R passe de 27 à 62\,\% de rappel
+sur NSL-KDD, Worms de 14 à 84\,\% sur UNSW-NB15. Sur UNSW-NB15 binaire, il égale la Focal Loss
+(88,9 contre 89,5 de $F_1$). Mais le $F_1$ macro baisse souvent, et les fausses alertes peuvent
+monter : \textbf{la méthode vise le rappel de chaque classe, pas le $F_1$}.
+
+\textbf{Le cas de Bot-IoT.} Ici, la classe rare est le trafic normal (95 connexions dans le test).
+L'ajustement fait gagner la classe rare : plus aucune fausse alerte, mais environ 2\,470
+attaques manquées de plus, pour 7 fausses alertes évitées. L'erreur équilibrée s'améliore, le
+$F_1$ s'effondre (93,9 à 54,8). La correction fait exactement ce qu'on lui demande ; c'est la
+mesure qui ne convient pas quand le test garde le déséquilibre de l'entraînement et que rater
+une attaque coûte plus cher qu'une fausse alerte. \textbf{Le choix de la mesure doit venir du
+coût réel des erreurs}, une question qu'aucun des deux articles ne traite.
+
+\subsection{Compléments en cours}
+
+\acompleter{Avec le protocole commun du groupe (réglages de l'article, 3 graines, logits
+sauvegardés) : balayage de $\tau\in\{0;0{,}5;1;1{,}5;2;3\}$ choisi sur la validation ; perte
+ajustée (équation~10) ; mesure de la calibration. Résultats et tableau commun à insérer ici.}
+
+% ============================================================
+\section{Perspectives et conclusion}\label{sec:persp}
+
+\textbf{Trois pistes restent ouvertes.}
+\begin{itemize}
+\item \textbf{Les attaques jamais vues.} Sur NSL-KDD, le test contient des types d'attaques
+absents de l'entraînement : seules 34\,\% sont détectées comme attaques par nos arbres, contre
+80\,\% pour les types connus. Aucune des deux méthodes ne traite ce problème, qui relève de la
+détection d'anomalies.
+\item \textbf{Le coût des erreurs.} Menon signale que l'ajustement s'étend à des coûts différents
+selon les classes ; c'est la voie pour Bot-IoT, où une attaque manquée et une fausse alerte
+n'ont pas le même prix.
+\item \textbf{Les modèles à base d'arbres.} Sur nos données tabulaires, le Gradient Boosting
+égale ou dépasse les réseaux (78,7 de $F_1$ en binaire sur NSL-KDD, contre 75,9), pour un
+temps de calcul bien moindre : le choix du modèle compte au moins autant que la perte.
+\end{itemize}
+
+\textbf{Réponse à la question.} Pour ne pas sacrifier les classes rares, il faut d'abord
+choisir la mesure à réussir, puis agir là où elle se décide. La Focal Loss change la
+difficulté accordée aux exemples ; sur nos trois jeux, son seul effet utile venait d'un poids
+de classe caché, réglé au jugé. L'ajustement des logits calcule ce poids, agit sur la décision
+sans réentraîner, et améliore l'erreur équilibrée sur tous nos jeux. Il rappelle enfin une
+leçon d'ingénieur : une correction n'est bonne que pour la mesure qu'elle vise, et cette
+mesure doit traduire le coût réel des erreurs.
+
+% ============================================================
+\begin{thebibliography}{9}\small
+\bibitem{mulyanto} M.~Mulyanto, M.~Faisal, S.~W.~Prakosa et J.-S.~Leu. Effectiveness of Focal
+Loss for Minority Classification in Network Intrusion Detection Systems. \textit{Symmetry},
+13(1), 4, 2021. doi:10.3390/sym13010004.
+\bibitem{menon} A.~K.~Menon, S.~Jayasumana, A.~S.~Rawat, H.~Jain, A.~Veit et S.~Kumar.
+Long-Tail Learning via Logit Adjustment. \textit{ICLR}, 2021. arXiv:2007.07314.
+\bibitem{lin} T.-Y.~Lin, P.~Goyal, R.~Girshick, K.~He et P.~Dollár. Focal Loss for Dense
+Object Detection. \textit{ICCV}, 2017. arXiv:1708.02002.
+\bibitem{guo} C.~Guo, G.~Pleiss, Y.~Sun et K.~Q.~Weinberger. On Calibration of Modern Neural
+Networks. \textit{ICML}, 2017. arXiv:1706.04599.
+\bibitem{charoen} N.~Charoenphakdee, J.~Vongkulbhisal, N.~Chairatanakul et M.~Sugiyama. On
+Focal Loss for Class-Posterior Probability Estimation: A Theoretical Perspective.
+\textit{CVPR}, 2021.
+\bibitem{kang} B.~Kang \textit{et al.} Decoupling Representation and Classifier for Long-Tailed
+Recognition. \textit{ICLR}, 2020.
+\bibitem{cao} K.~Cao, C.~Wei, A.~Gaidon, N.~Arechiga et T.~Ma. Learning Imbalanced Datasets
+with Label-Distribution-Aware Margin Loss. \textit{NeurIPS}, 2019.
+\bibitem{tavallaee} M.~Tavallaee, E.~Bagheri, W.~Lu et A.~A.~Ghorbani. A Detailed Analysis of
+the KDD CUP 99 Data Set. \textit{IEEE CISDA}, 2009.
+\end{thebibliography}
+
+\end{document}
