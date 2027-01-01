@@ -99,7 +99,24 @@ Mame Lesse : 1 graine (42), modèles scikit-learn.
 10. **Découpage de Bot-IoT** : 70 / 30 ou 80 / 20, version 5 % ?
 11. **Liste minimale de mesures** pour tous, et un critère commun pour dire qu'un écart dépasse le hasard des graines.
 
-## Décisions
+## Décisions proposées (Daniel, 01/01/2027) : à valider par le groupe avant la fusion
+
+Règle de base : on ne compare deux résultats que s'ils ont été obtenus dans les mêmes conditions.
+
+| # | Point | Proposition | Pourquoi |
+|---|---|---|---|
+| 1 | Mesure principale | **F1 macro et erreur équilibrée** (= 1 − rappel macro), toujours avec le **rappel de chaque classe** et le taux de fausses alertes | l'article de Menon vise l'erreur équilibrée ; le rappel par classe est ce que l'article 1 ne publie pas |
+| 2 | Test NSL-KDD | **KDDTest+** ; KDDTest-21 en complément pour les attaques inconnues | standard, comparable à la littérature |
+| 3 | Normalisation | **z-score ajusté sur l'entraînement seul** | ajuster sur le test est une fuite d'information |
+| 4 | Graines | **42, 43, 44** ; moyenne ± écart type | la variation entre graines atteint 4,7 points |
+| 5 | Arrêt anticipé | sur le **F1 macro de validation** | déjà utilisé par deux chaînes |
+| 6 | Catégorie inconnue | colonne `<unknown>` | effet faible, à documenter |
+| 7 | Périmètre | les **3 jeux en binaire** ; NSL-KDD et UNSW-NB15 en multiclasse | conclusions sur plusieurs régimes de déséquilibre |
+| 8 | Lot, taux, patience | **64, 1e-4, 25** (article et Appolinaire) ; 1 024, 1e-3, 10 = variante rapide signalée | cause probable des 3 à 5 points d'écart entre nos chaînes |
+| 9 | Poids de la CE pondérée | **N / (K · N_c)** (inverse de la fréquence) | forme rendue cohérente par le théorème 1 de Menon |
+| 10 | Bot-IoT | version d'Appolinaire (300 000 lignes, tirage stratifié), à documenter | la plus utilisée |
+| 11 | Écart significatif | **« séparés »** : les 3 graines de l'une toutes au-dessus des 3 de l'autre | éviter de prendre du hasard pour un progrès |
+| 12 | Sorties sauvegardées | **logits de validation et de test** pour chaque entraînement | permet de tester l'ajustement des logits et la calibration sans réentraîner |
 
 | Date | Point | Décision |
 |---|---|---|

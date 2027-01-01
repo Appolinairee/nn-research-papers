@@ -13,7 +13,7 @@ nn-research-papers/
 ├── SYNTHESE-EQUIPE.md   → nos résultats côte à côte, mis à jour au fil de l'eau
 ├── commun/              → ce qu'on décide ensemble
 │   └── protocole.md     → prétraitement, validation, métriques, graines (à fixer ensemble)
-├── article/             → le PDF de Mulyanto et al.
+├── article/             → les deux articles : Mulyanto et al. (2021), Menon et al. (2021)
 └── travaux/             → le travail de chacun, autonome (code + résultats)
     ├── appolinaire/     → réseaux codés à la main (DNN, CNN), GBDT, recherche bibliographique
     ├── mame-lesse/      → arbres de décision
